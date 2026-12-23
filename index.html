@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
+<meta name="description" content="Tribe — free, small in-person meetups in Bengaluru. Discover a meetup, request to join, and chat once the host accepts you.">
+<link rel="icon" href="data:,"><title>Tribe — Discover. Request. Meet.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}html{background:#000}
+:root{
+ --foil:linear-gradient(118deg,#6E4A0E 0%,#A97B1F 20%,#F3D98B 40%,#FFF3C4 50%,#D4AF37 62%,#8A5F14 82%,#E9CF8A 100%);
+ --foil-dark:linear-gradient(150deg,#3D2C0C 0%,#1C1405 55%,#2A1E08 100%);
+ --hammer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 0.85 0 0 0 0 0.45 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+ --brush:repeating-linear-gradient(115deg,rgba(255,246,216,.13) 0 2px,transparent 2px 5px);
+ --gold-hi:#FFF3C4;--gold-pale:#F3D98B;--gold:#D4AF37;--gold-mid:#A97B1F;--bronze:#8A5F14;
+ --ink:#F7EBC8;--mut:#D8BE82;--hair:rgba(212,175,55,.28);--r:18px}
+body{font-family:"DM Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.6;color:var(--ink);
+ background:radial-gradient(900px 520px at 50% -12%,rgba(212,175,55,.13),transparent 60%),#000;
+ font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+::placeholder{color:#A98F52}::selection{background:#D4AF37;color:#140E02}a{color:var(--gold-pale)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:3px solid var(--gold-pale);outline-offset:3px;box-shadow:0 0 0 6px rgba(212,175,55,.35)}
+[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr;min-height:100dvh}
+.promo{display:none;padding:56px 48px;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 8%,rgba(212,175,55,.18),transparent 48%),#000;color:var(--ink);border:1px solid rgba(212,175,55,.4)}
+.promo>*{position:relative;z-index:1}
+.promo h1{font-family:"Playfair Display",serif;font-size:68px;line-height:.95;margin:18px 0}
+.promo p{font-size:18px;line-height:1.6;color:#E8D5A0;max-width:46ch}
+.app{background:radial-gradient(760px 420px at 50% -8%,rgba(212,175,55,.12),transparent 62%),#000;position:relative;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+.app::before,.promo::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='.15' stroke-width='1.4'%3E%3Ccircle cx='34' cy='34' r='7'/%3E%3Cpath d='M34 18v6M34 44v6M18 34h6M44 34h6M23 23l4 4M41 41l4 4M45 23l-4 4M27 41l-4 4'/%3E%3Cpath d='M148 128a15 15 0 1 1-13-20 12 12 0 1 0 13 20Z' stroke='%23F3D98B' stroke-opacity='.13'/%3E%3Cpath d='M118 44q14-11 28 0-14 11-28 0Z'/%3E%3Ccircle cx='132' cy='44' r='4.5'/%3E%3Ccircle cx='52' cy='150' r='13' stroke='%23F3D98B' stroke-opacity='.12'/%3E%3Cpath d='M52 143l1.6 4.4L58 149l-4.4 1.6L52 155l-1.6-4.4L46 149l4.4-1.6Z' fill='%23D4AF37' fill-opacity='.17' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:190px 190px}
+@media(min-width:920px){.shell{grid-template-columns:1.05fr .95fr;padding:24px;gap:24px}
+ .promo{display:block;border-radius:32px}.app{border-radius:32px;height:calc(100dvh - 48px);border:1px solid rgba(212,175,55,.5);box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 70px rgba(212,175,55,.16)}}
+.screen{display:none;flex:1;overflow-y:auto;position:relative;z-index:1;padding:26px 22px calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.screen.on{display:block;animation:screenIn .14s ease-out 1}
+@keyframes screenIn{0%{opacity:.72;transform:translateX(1px)}100%{opacity:1;transform:none}}
+.screen::-webkit-scrollbar,.sheet::-webkit-scrollbar,.drawer::-webkit-scrollbar{width:6px}
+.screen::-webkit-scrollbar-thumb,.sheet::-webkit-scrollbar-thumb,.drawer::-webkit-scrollbar-thumb{background:rgba(212,175,55,.45);border-radius:99px}
+.serif{font-family:"Playfair Display",serif}.mut{color:var(--mut);line-height:1.55}.small{font-size:14px;letter-spacing:.01em}
+.logo{font-family:"Playfair Display",serif;font-weight:800;font-size:30px;filter:drop-shadow(0 0 14px rgba(212,175,55,.35))}
+.logo,.promo h1,.hero h2,.meet-title,.stat{background-image:var(--hammer),var(--foil);background-size:180px 180px,cover;
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.logo-sym{display:inline-grid;place-items:center;margin-left:3px;color:var(--gold-pale);-webkit-text-fill-color:var(--gold-pale)}
+.logo-sym .glyph{width:.62em;height:.62em;color:var(--gold-pale)}
+.glyph{width:16px;height:16px;flex:none;vertical-align:-3px;color:var(--gold)}
+.glyph.lg{width:20px;height:20px}.glyph.sm{width:12px;height:12px;vertical-align:-1px}
+.symrow{display:inline-flex;gap:14px;align-items:center}
+.symrow .glyph{width:19px;height:19px;color:var(--gold-pale);filter:drop-shadow(0 0 8px rgba(212,175,55,.55))}
+.symrow .glyph:nth-child(2){color:var(--gold)}
+h2.title{font-family:"Playfair Display",serif;font-weight:600;font-size:34px;line-height:1.08;letter-spacing:-.015em;margin:6px 0 8px;color:var(--ink);display:flex;align-items:center;gap:9px}
+h2.title .glyph{width:19px;height:19px;color:var(--gold-pale)}
+h3.sec{font-family:"Playfair Display",serif;font-weight:600;font-size:22px;margin:26px 0 12px;color:var(--ink);display:flex;align-items:center;gap:9px}
+h3.sec .glyph{color:var(--gold)}p{line-height:1.62}
+.lede{font-size:17.5px;line-height:1.6;color:#F1DFAE;max-width:36ch}
+.btn{border-radius:999px;padding:12px 20px;font-size:15.5px;font-weight:800;position:relative;overflow:hidden;
+ background-image:var(--hammer),var(--foil-dark);background-size:180px 180px,cover;background-color:#141003;
+ color:var(--gold-pale);border:1px solid rgba(212,175,55,.55);box-shadow:inset 0 1px 0 rgba(255,243,196,.25);
+ transition:transform .16s ease,opacity .16s ease}
+.btn.terra,.btn.goldb,.btn.red{background-image:var(--hammer),var(--brush),var(--foil);background-size:180px 180px,cover,cover;
+ background-color:#D4AF37;color:#140E02;border:1px solid var(--gold-pale);
+ box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 24px rgba(212,175,55,.32),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn.terra:hover{background-color:#E9CF8A}
+.btn.ghost{background:rgba(0,0,0,.55);background-image:none;color:var(--gold-pale);border:1px solid rgba(212,175,55,.5);box-shadow:none;min-height:44px;font-size:15px}
+.btn.block{width:100%;padding:16px 22px;font-size:17px;min-height:54px;font-weight:900}
+.btn.sm{padding:10px 16px;font-size:14.5px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn[aria-busy="true"]{opacity:.85;pointer-events:none}
+.btn:active,.chip:active{transform:scale(.97)}
+.textlink{display:block;width:100%;background:none;border:0;color:var(--gold-pale);font-weight:800;font-size:15.5px;padding:12px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.back{background:none;border:0;color:var(--mut);font-weight:900;padding:10px 4px;min-height:44px}
+.back:hover{color:var(--gold-pale)}
+.chip{border:1px solid rgba(212,175,55,.45);background:rgba(0,0,0,.55);border-radius:999px;padding:10px 15px;min-height:44px;font-size:14px;font-weight:700;color:var(--gold-pale);transition:transform .16s ease}
+.chip.sel{background-image:var(--hammer),var(--foil);background-size:180px 180px,cover;background-color:#D4AF37;color:#140E02;border-color:var(--gold-pale)}
+.card{position:relative;background-image:var(--hammer),linear-gradient(150deg,rgba(212,175,55,.14),rgba(212,175,55,.04) 48%,rgba(138,95,20,.13));
+ background-size:180px 180px,cover;background-color:#0A0803;border:1px solid rgba(212,175,55,.38);
+ border-radius:var(--r);padding:19px;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,243,196,.22),0 10px 26px rgba(0,0,0,.6)}
+.meet-card{margin-bottom:14px}
+.meet-title{font-family:"Playfair Display",serif;font-weight:600;font-size:25px;line-height:1.14;letter-spacing:-.01em;margin:12px 0 6px}
+.tag{display:inline-block;background:rgba(212,175,55,.10);border:1px solid rgba(212,175,55,.45);color:var(--gold-pale);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800}
+.free-tag{background:rgba(212,175,55,.16);border-color:rgba(243,217,139,.6);color:var(--gold-hi)}
+.tag.action{background:rgba(212,175,55,.22);border-color:var(--gold-hi);color:var(--gold-hi)}
+.privacy-boundary{border:1px solid rgba(212,175,55,.45);border-radius:var(--r);padding:14px 16px;margin:14px 0;background:rgba(0,0,0,.45)}
+.privacy-boundary b{color:var(--gold-hi)}
+.badge{background-image:var(--hammer),var(--foil);background-size:180px 180px,cover;background-color:#D4AF37;color:#140E02;
+ border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;font-weight:900;padding:0 6px}
+input,select,textarea{width:100%;min-height:48px;border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:13px 15px;background:rgba(0,0,0,.72);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold-pale)}
+textarea{min-height:96px;resize:vertical}label{font-weight:700;font-size:14.5px;display:block;margin:16px 0 6px;color:var(--gold-pale)}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;min-height:24px;flex:none;background:#000;border:1.5px solid rgba(212,175,55,.65);border-radius:6px;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+input[type=checkbox]:checked{background-image:var(--hammer),var(--foil);background-size:180px 180px,cover;background-color:#D4AF37;border-color:var(--gold-hi)}
+input[type=checkbox]:checked::after{content:"✓";color:#140E02;font-weight:900;font-size:15px;line-height:1}
+.checkrow{display:flex;gap:10px;align-items:center;min-height:44px;margin:16px 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
+.err{color:var(--gold-hi);font-size:14px;font-weight:700;min-height:18px;margin-top:6px}
+.err:not(:empty){background:rgba(212,175,55,.14);border:1px solid rgba(243,217,139,.55);border-radius:12px;padding:9px 12px;margin:8px 0}
+input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--gold-hi);box-shadow:0 0 0 2px rgba(243,217,139,.5)}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:420px){.grid2{grid-template-columns:1fr}}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none;
+ background-image:var(--hammer),var(--brush),linear-gradient(140deg,rgba(255,243,196,.55),transparent 55%,rgba(0,0,0,.28));
+ background-size:180px 180px,cover,cover;background-color:#C49A3A;color:#140E02;border:1.5px solid rgba(255,243,196,.75);
+ box-shadow:0 6px 18px rgba(0,0,0,.65),0 0 16px rgba(212,175,55,.30)}
+.avatar.sm{width:36px;height:36px;font-size:13px}.avatar.lg{width:84px;height:84px;font-size:30px}
+.listrow{display:flex;gap:11px;align-items:center;min-height:44px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--hair);padding:15px 2px;color:var(--ink)}
+.listrow:last-child{border-bottom:0}.listrow:hover{background:rgba(212,175,55,.06)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:16px 0;padding:16px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.facts dt{font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#C9B078;margin-bottom:3px}
+.facts dd{margin:0;font-weight:700;line-height:1.4;color:var(--ink)}
+@media(max-width:420px){.facts{grid-template-columns:1fr}}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:32px 26px;color:var(--ink);
+ background-image:var(--hammer),radial-gradient(circle at 90% 0,rgba(212,175,55,.34),transparent 50%),linear-gradient(150deg,#141003,#000 72%);
+ background-size:180px 180px,cover,cover;background-color:#000;border:1px solid rgba(212,175,55,.5)}
+.hero h2{font-family:"Playfair Display",serif;font-size:46px;line-height:1.04;letter-spacing:-.015em;margin:10px 0}
+.hero p{font-size:17.5px;line-height:1.6;color:#E8D5A0;max-width:34ch}
+.stat{font-family:"Playfair Display",serif;font-size:36px;font-weight:800}
+.seatline{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-weight:800;font-size:14.5px}
+.seatbar{flex:1;height:8px;border-radius:99px;background:rgba(212,175,55,.18);overflow:hidden}
+.seatbar i{display:block;height:100%;border-radius:99px;background-image:var(--foil);background-size:cover}
+.seat-pill{display:inline-block;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:900;color:var(--gold-pale)}
+.seat-pill.low,.seat-pill.full{border-color:var(--gold-pale);color:var(--gold-hi);background:rgba(212,175,55,.16)}
+.rsvp-status{font-weight:800;margin:12px 0 0;min-height:24px;color:var(--gold-hi)}
+.banner{border:1px solid rgba(243,217,139,.6);background:rgba(212,175,55,.12);border-radius:var(--r);padding:14px 16px;margin:14px 0;color:var(--ink)}
+.banner b{color:var(--gold-hi)}
+.empty-state{text-align:left}.empty-state b{font-size:18px}
+.thumbbar{position:sticky;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;margin-top:18px;padding:10px;border-radius:22px;
+ background:rgba(0,0,0,.78);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+ border:1px solid rgba(212,175,55,.5);box-shadow:0 16px 36px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,243,196,.30)}
+.thumbbar .btn.block{min-height:56px}.thumbbar .textlink{padding:8px;min-height:44px}
+.sheet .thumbbar{bottom:calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.searchrow{display:flex;align-items:center;gap:8px;margin-top:12px}
+.searchrow input{border-radius:999px;padding-left:18px}
+.minirow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.minirow button{border:0;background:transparent;color:var(--mut);font-weight:800;font-size:13.5px;padding:10px 12px;border-radius:999px;min-height:44px}
+.minirow button:hover{background:rgba(212,175,55,.10);color:var(--gold-pale)}
+.policy-box{max-height:240px;overflow-y:auto;background:rgba(0,0,0,.5);border:1px solid var(--hair);border-radius:var(--r);padding:14px;line-height:1.55}
+summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;color:var(--gold-pale)}
+/* topbar */
+.topbar{display:none;align-items:center;gap:8px;padding:8px 14px 7px;z-index:5;position:relative;
+ background:rgba(0,0,0,.62);backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);
+ border-bottom:1px solid var(--hair);box-shadow:inset 0 1px 0 rgba(255,243,196,.18)}
+.topbar.on{display:flex}
+.iconbtn{width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid rgba(212,175,55,.5);background:rgba(0,0,0,.6);font-size:16px;color:var(--gold-pale);flex:none;position:relative;display:inline-grid;place-items:center}
+.iconbtn .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;font-size:10.5px}
+/* slim fast bottom pill */
+.tabs{display:none;position:absolute;left:50%;transform:translateX(-50%);width:min(252px,calc(100% - 88px));padding:3px;border-radius:999px;z-index:20;
+ bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(0,0,0,.72) 55%);
+ -webkit-backdrop-filter:blur(14px) saturate(165%) brightness(1.08);backdrop-filter:blur(14px) saturate(165%) brightness(1.08);
+ border:1px solid rgba(212,175,55,.55);
+ box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 28px rgba(212,175,55,.18),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.18);
+ -webkit-user-select:none;user-select:none;will-change:transform;backface-visibility:hidden}
+.tabs.on{display:flex}
+.tab-glide{position:absolute;top:3px;bottom:3px;border-radius:999px;z-index:0;pointer-events:none;will-change:left,width;
+ background-image:var(--hammer),var(--brush),var(--foil);background-size:180px 180px,cover,cover;background-color:#D4AF37;
+ border:1px solid var(--gold-hi);box-shadow:0 5px 14px rgba(0,0,0,.28),0 0 18px rgba(212,175,55,.45),inset 0 1px 0 rgba(255,255,255,.8);
+ transition:left .16s ease-out,width .16s ease-out}
+.tabs button{flex:1;border:0;background:transparent;color:#C9B078;border-radius:999px;min-height:44px;padding:3px 2px 2px;gap:0;line-height:1;
+ font-weight:800;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;transition:color .14s ease-out}
+.tabs button .ti{font-size:15px;line-height:1}.tabs button .tl{font-size:9px;letter-spacing:.02em;display:flex;align-items:center;gap:3px}
+.tabs button .ti,.tabs button .tl{transition:transform .16s ease-out}
+.tabs button.sel{color:#140E02}
+.tabs button.sel .badge{background:#140E02;background-image:none;color:var(--gold-pale)}
+.tabs .badge{min-width:15px;height:15px;font-size:9.5px;padding:0 4px}
+.tabs.lens-switching{animation:tabsSwell .28s cubic-bezier(.22,1.3,.36,1)}
+@keyframes tabsSwell{0%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) scale(1.018)}100%{transform:translateX(-50%) scale(1)}}
+.tabs.lens-switching button.sel .ti{transform:scale(1.12)}
+.tabs.lens-switching button.sel .tl{transform:scale(1.04)}
+.tabs.lens-switching button:not(.sel) .ti,.tabs.lens-switching button:not(.sel) .tl{transform:scale(.98)}
+/* slim sidebar drawer, sheet, toast */
+.scrim{display:none;position:absolute;inset:0;background:rgba(0,0,0,.72);z-index:30}.scrim.on{display:block}
+.drawer{position:absolute;top:8px;left:8px;width:min(218px,74%);border-radius:24px;padding:14px 10px;overflow-y:auto;display:none;z-index:31;color:var(--ink);
+ bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(0,0,0,.72) 55%);
+ -webkit-backdrop-filter:blur(16px) saturate(165%) brightness(1.08);backdrop-filter:blur(16px) saturate(165%) brightness(1.08);
+ border:1px solid rgba(212,175,55,.55);box-shadow:18px 18px 40px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.55);
+ will-change:transform,opacity;backface-visibility:hidden}
+.drawer.on{display:block;animation:drawerIn .18s ease-out 1}
+@keyframes drawerIn{from{opacity:.5;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.drawer .avatar.lg{width:42px;height:42px;font-size:17px}
+.drawer button.nav{display:flex;width:100%;gap:8px;align-items:center;border:0;background:transparent;padding:7px 9px;border-radius:12px;
+ font-weight:800;font-size:13.5px;color:var(--ink);text-align:left;min-height:44px;transition:transform .16s ease-out,background .14s ease-out}
+.drawer button.nav:hover{background:rgba(212,175,55,.12)}
+.drawer button.nav .glyph{width:14px;height:14px;color:var(--gold)}
+.drawer button.nav.sel{background-image:var(--hammer),var(--brush),var(--foil);background-size:180px 180px,cover,cover;background-color:#D4AF37;color:#140E02}
+.drawer button.nav.sel .glyph{color:#140E02}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;z-index:32;display:none;color:var(--ink);
+ background:linear-gradient(170deg,rgba(212,175,55,.13),rgba(0,0,0,.90) 55%);
+ backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%);
+ border-top:1px solid rgba(212,175,55,.55);border-radius:24px 24px 0 0;
+ box-shadow:0 -18px 48px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,243,196,.4);
+ padding:12px 18px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet.on{display:block;animation:sheetIn .2s ease-out 1}
+@keyframes sheetIn{from{opacity:.5;transform:translateY(18px)}to{opacity:1;transform:none}}
+.grab{width:46px;height:5px;border-radius:99px;background:rgba(212,175,55,.65);margin:2px auto 14px}
+.sheet-close{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,55,.5);background:rgba(0,0,0,.6);color:var(--gold-pale);font-weight:900;z-index:2}
+.conn-banner{position:absolute;top:calc(10px + max(env(safe-area-inset-top,0px),0px));left:50%;transform:translateX(-50%);
+ z-index:45;max-width:92%;width:fit-content;text-align:center;padding:10px 16px;border-radius:999px;
+ background:rgba(0,0,0,.92);color:var(--gold-hi);border:1px solid rgba(243,217,139,.7);
+ font-weight:800;font-size:14px;line-height:1.4;box-shadow:0 14px 34px rgba(0,0,0,.75)}
+.toast{position:absolute;left:50%;bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ transform:translate(-50%,20px);background:rgba(0,0,0,.88);color:var(--gold-hi);border:1px solid rgba(212,175,55,.6);
+ border-radius:999px;padding:11px 18px;font-weight:800;z-index:60;opacity:0;pointer-events:none;transition:.25s;
+ max-width:92%;width:fit-content;text-align:center;line-height:1.4;overflow-wrap:anywhere;
+ box-shadow:0 14px 34px rgba(0,0,0,.75),0 0 22px rgba(212,175,55,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* chat */
+.bubble{max-width:82%;padding:11px 14px;border-radius:20px;margin:6px 0;line-height:1.45;overflow-wrap:anywhere}
+.bubble.me{margin-left:auto;background-image:var(--hammer),var(--brush),var(--foil);background-size:180px 180px,cover,cover;background-color:#D4AF37;color:#140E02;border-bottom-right-radius:6px}
+.bubble.them{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.38);color:var(--ink);border-bottom-left-radius:6px}
+.bubble .who{font-size:12px;font-weight:900;opacity:.75;display:block}
+.bubble .when{font-size:11.5px;opacity:.65;display:block;margin-top:3px}
+.chatbar{display:flex;gap:8px;position:sticky;bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;
+ padding:8px;border-radius:999px;background:rgba(0,0,0,.78);border:1px solid rgba(212,175,55,.5);
+ backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+ box-shadow:0 16px 36px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,243,196,.30)}
+.chatbar input{flex:1;border-radius:999px;min-width:0}
+/* calm glitch on headings only */
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;opacity:0;white-space:normal}
+.glitch::before{color:var(--gold-hi);-webkit-text-fill-color:var(--gold-hi);animation:gxA 3.6s steps(1) infinite;animation-delay:var(--gx-delay,0s)}
+.glitch::after{color:var(--bronze);-webkit-text-fill-color:var(--bronze);animation:gxB 3.6s steps(1) infinite;animation-delay:var(--gx-delay,0s)}
+@keyframes gxA{0%,89%,97%,100%{opacity:0;transform:none;clip-path:inset(0 0 100% 0)}
+ 90%{opacity:.8;transform:translate(-2px,1px);clip-path:inset(8% 0 56% 0)}
+ 92%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(54% 0 12% 0)}
+ 94%{opacity:.55;transform:translate(-1px,0);clip-path:inset(30% 0 36% 0)}}
+@keyframes gxB{0%,89.5%,97.5%,100%{opacity:0;transform:none;clip-path:inset(0 0 100% 0)}
+ 90.5%{opacity:.75;transform:translate(2px,-1px);clip-path:inset(60% 0 8% 0)}
+ 92.5%{opacity:.75;transform:translate(-2px,1px);clip-path:inset(16% 0 58% 0)}
+ 94.5%{opacity:.5;transform:translate(1px,0);clip-path:inset(42% 0 24% 0)}}
+@media(max-width:520px){.screen{padding:20px 18px calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ h2.title{font-size:30px}.hero h2{font-size:38px}.meet-title{font-size:23px}.card{padding:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+ .glitch::before,.glitch::after{display:none}.btn:active,.chip:active{transform:none}}
+@media(prefers-reduced-transparency:reduce){.tabs,.drawer,.chatbar,.thumbbar,.sheet,.topbar{background:#0A0803;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ===== First screen only: duller, darker gold (trial) ===== */
+#scr-splash,body:has(#scr-splash.on) .promo{
+ --foil:linear-gradient(118deg,#3E2D0B 0%,#5C4514 22%,#7E6530 42%,#8F7642 50%,#725627 62%,#49370E 82%,#7A6130 100%);
+ --brush:repeating-linear-gradient(115deg,rgba(255,246,216,.025) 0 2px,transparent 2px 5px);
+ --gold-hi:#9C8252;--gold-pale:#9A7F45;--gold:#6E5522;--gold-mid:#554012;--bronze:#42320F}
+body:has(#scr-splash.on) .promo{--ink:#D9C491;--mut:#B39B62;--hair:rgba(110,85,34,.28);border-color:rgba(110,85,34,.45)}
+body:has(#scr-splash.on) .promo p{color:#C3AB72}
+body:has(#scr-splash.on) .promo .facts dt{color:#A68B4E}
+body:has(#scr-splash.on) .promo .logo{filter:drop-shadow(0 0 6px rgba(110,85,34,.14))}
+#scr-splash .logo{filter:drop-shadow(0 0 6px rgba(110,85,34,.12))}
+#scr-splash .symrow .glyph{filter:drop-shadow(0 0 3px rgba(110,85,34,.16))}
+#scr-splash .thumbbar{border-color:rgba(110,85,34,.34);box-shadow:0 16px 36px rgba(0,0,0,.7),inset 0 1px 0 rgba(156,130,82,.10)}
+#scr-splash .btn.terra{background-color:#6E5522!important;box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 8px rgba(110,85,34,.08),inset 0 1px 0 rgba(255,255,255,.16)!important}
+#scr-splash .btn.terra:hover{background-color:#7A6130!important}
+#scr-splash button:focus-visible{outline-color:var(--gold-pale);box-shadow:0 0 0 6px rgba(110,85,34,.22)}
+/* ===== First screen only: pure black background ===== */
+body:has(#scr-splash.on){background:#000}
+body:has(#scr-splash.on) .app{background:#000;box-shadow:none}
+body:has(#scr-splash.on) .promo{background:#000}
+body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{content:none;display:none;background:none}
+#scr-splash{background:#000}
+.splash{display:flex;flex-direction:column;min-height:calc(100dvh - 190px);padding-top:9vh;text-align:center}
+@media(max-width:520px){.splash{min-height:calc(100dvh - 170px)}}
+.splash-cta{margin-top:auto;width:100%;margin-left:auto;margin-right:auto}
+#scr-splash .splash-cta{max-width:292px;padding:7px;border-radius:19px;gap:2px;display:grid}
+#scr-splash .splash-cta .btn.terra.block{min-height:44px;padding:10px 16px;font-size:15px}
+#scr-splash .splash-cta .textlink{min-height:44px;padding:6px 10px;font-size:14px}
+/* ===== First screen only: Tribe top-to-bottom, heads facing right ===== */
+#scr-splash .logo.big{writing-mode:horizontal-tb;white-space:nowrap;width:max-content;align-self:center;text-align:center;line-height:1.05;
+ font-size:clamp(62px,20vw,104px);letter-spacing:0;text-indent:0;transform:rotate(90deg);margin:.82em auto}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></g><circle cx="10.4" cy="11.4" r=".9" fill="currentColor"/><circle cx="13.6" cy="11.4" r=".9" fill="currentColor"/><path d="M10.2 14.2q1.8 1.2 3.6 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+<symbol id="g-sun-plain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></g></symbol>
+<symbol id="g-moon" viewBox="0 0 24 24"><path d="M19.5 15.5A8.5 8.5 0 1 1 8.5 4.5a7 7 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17.5 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z" fill="currentColor"/></symbol>
+<symbol id="g-eye" viewBox="0 0 24 24"><path d="M2.5 12Q12 4.8 21.5 12Q12 19.2 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 2.8v2M5 5l1.4 1.4M19 5l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="g-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 15 18 9Z"/><path d="M10.2 20a2 2 0 0 0 3.6 0"/></g></symbol>
+</defs></svg>
+<div class="shell">
+<aside class="promo"><div class="logo">Tribe<span class="logo-sym"><svg class="glyph lg" aria-hidden="true"><use href="#g-sun"></use></svg></span></div>
+<h1>Discover.<br>Request.<br><em>Meet.</em></h1>
+<p>Small, free, in-person meetups hosted by real people near you in Bengaluru. Request to join — the exact spot and group chat open only once the host accepts you.</p>
+<dl class="facts"><div><dt>How it works</dt><dd>Discover → Request → Get accepted → Meet</dd></div>
+<div><dt>Where</dt><dd>Your neighbourhood — Bengaluru first</dd></div>
+<div><dt>Cost</dt><dd>Free to join, free to host. Always.</dd></div>
+<div><dt>Safety</dt><dd>Host approval, private location, block &amp; report</dd></div></dl>
+<p class="small" id="promoStatus" style="margin-top:28px"></p></aside>
+
+<main class="app" id="app">
+<div class="conn-banner" id="connBanner" role="status" aria-live="polite" hidden></div>
+<!-- FIRST SCREEN (unchanged trial design) -->
+<section class="screen on" id="scr-splash"><div class="splash"><div><span class="symrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#g-sun-plain"></use></svg><svg class="glyph" aria-hidden="true"><use href="#g-moon"></use></svg><svg class="glyph" aria-hidden="true"><use href="#g-eye"></use></svg></span></div><div class="logo big serif">Tribe</div>
+<div class="splash-cta thumbbar"><button class="btn terra block" onclick="enterApp()">See meetups near you</button>
+<button class="textlink" onclick="go('signup')">Create a free account</button></div></div></section>
+
+<!-- LANDING -->
+<section class="screen" id="scr-landing"><button class="back" onclick="go('splash')">← Back</button>
+<div class="hero"><div><span class="symrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#g-sun"></use></svg><svg class="glyph" aria-hidden="true"><use href="#g-moon"></use></svg><svg class="glyph" aria-hidden="true"><use href="#g-eye"></use></svg></span></div>
+<h2>Your people are already nearby.</h2><p>New to Bengaluru, or just new to your area? Join a small meetup this week and leave with familiar faces.</p>
+<div class="row" style="margin-top:16px"><span class="tag" id="landCount"></span><span class="tag">Bengaluru first</span></div></div>
+<div id="landingBanner"></div>
+<dl class="facts">
+<div><dt>How it works</dt><dd>Discover a card, request to join, host accepts</dd></div>
+<div><dt>Cost</dt><dd>Free to join and host — no tickets, no tokens</dd></div>
+<div><dt>Private by design</dt><dd>Exact spot &amp; chat only after acceptance</dd></div>
+<div><dt>Safety</dt><dd>Host approval, block &amp; report</dd></div></dl>
+<div class="thumbbar"><button class="btn terra block" onclick="go('signup')">Create free account</button>
+<button class="textlink" onclick="go('login')">I already have an account</button></div></section>
+
+<!-- LOGIN -->
+<section class="screen" id="scr-login"><button class="back" onclick="go('landing')">← Back</button>
+<h2 class="title">Welcome back</h2><p class="mut">Log in to discover meetups near you.</p>
+<div id="loginBanner"></div>
+<label for="liEmail">Email</label><input id="liEmail" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="liErr">
+<label for="liPass">Password</label><input id="liPass" type="password" placeholder="Your password" autocomplete="current-password" aria-describedby="liErr">
+<div class="err" id="liErr" role="alert"></div>
+<div class="thumbbar"><button class="btn terra block" id="loginBtn" onclick="doLogin()">Log in</button></div>
+<button class="textlink" onclick="go('reset')">Forgot password?</button>
+<p class="mut small" style="text-align:center">New here? <a href="#" onclick="go('signup');return false" style="font-weight:800">Create an account</a></p></section>
+
+<!-- SIGNUP (email + password, verification by email) -->
+<section class="screen" id="scr-signup"><button class="back" onclick="go('landing')">← Back</button>
+<h2 class="title">Join Tribe</h2><p class="lede">Free to join, free to host. We email you a verification link to confirm your account.</p>
+<div id="signupBanner"></div>
+<label for="suName">Your name</label><input id="suName" placeholder="e.g. Bharat" maxlength="40" autocomplete="name" aria-describedby="suErr">
+<label for="suEmail">Email</label><input id="suEmail" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="suErr">
+<label for="suPass">Password</label><input id="suPass" type="password" placeholder="At least 8 characters" autocomplete="new-password" aria-describedby="suErr">
+<label class="checkrow"><input type="checkbox" id="suAge"><span>I am 18 or older, and I agree to the <a href="#" onclick="openSheet('terms');return false">Terms</a> and <a href="#" onclick="openSheet('privacypolicy');return false">Privacy Policy</a>.</span></label>
+<div class="err" id="suErr" role="alert"></div>
+<div class="thumbbar"><button class="btn terra block" id="signupBtn" onclick="doSignup()">Create free account</button></div>
+<p class="mut small" style="text-align:center">Already have an account? <a href="#" onclick="go('login');return false" style="font-weight:800">Log in</a></p></section>
+
+<!-- PASSWORD RESET -->
+<section class="screen" id="scr-reset"><button class="back" onclick="go('login')">← Back</button>
+<h2 class="title">Reset password</h2><p class="mut">Enter your account email and we will send you a secure reset link.</p>
+<div id="resetBanner"></div>
+<label for="rsEmail">Email</label><input id="rsEmail" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="rsErr">
+<div class="err" id="rsErr" role="alert"></div>
+<div class="thumbbar"><button class="btn terra block" id="resetBtn" onclick="doReset()">Email me a reset link</button></div></section>
+
+<!-- PROFILE SETUP -->
+<section class="screen" id="scr-onboard"><h2 class="title">Make Tribe yours</h2>
+<p class="lede">A short profile helps hosts decide who to accept. Initials only — no photos needed.</p>
+<label for="obNick">What should people call you?</label><input id="obNick" placeholder="e.g. Bharat" maxlength="40" aria-describedby="obErr">
+<label for="obBio">Short bio</label><textarea id="obBio" maxlength="240" placeholder="New to Indiranagar, here for coffee and book clubs."></textarea>
+<label for="obArea">Neighbourhood</label><input id="obArea" placeholder="e.g. Indiranagar" maxlength="60">
+<h3 class="sec">Pick at least 2 interests</h3><div class="wrap" id="obInterests"></div>
+<label class="checkrow"><input type="checkbox" id="obAge"><span>I am 18 or older, and I agree to the <a href="#" onclick="openSheet('terms');return false">Terms</a> and <a href="#" onclick="openSheet('privacypolicy');return false">Privacy Policy</a>.</span></label>
+<div class="err" id="obErr" role="alert"></div>
+<div class="thumbbar"><button class="btn terra block" id="onboardBtn" onclick="finishOnboard()">Save profile &amp; explore</button></div></section>
+
+<!-- TOPBAR -->
+<header class="topbar" id="topbar"><button class="iconbtn" aria-label="Open menu" onclick="toggleDrawer(true)">☰</button>
+<div class="logo grow" style="font-size:21px">Tribe<span class="logo-sym"><svg class="glyph lg" aria-hidden="true"><use href="#g-sun"></use></svg></span></div>
+<button class="iconbtn" aria-label="Notifications" onclick="openPage('notifications')"><svg class="glyph lg" aria-hidden="true"><use href="#g-bell"></use></svg><span class="badge" id="bellBadge" hidden></span></button>
+<button class="btn ghost sm" onclick="openCreate()" aria-label="Create a meetup">+ Create</button></header>
+
+<!-- DISCOVER (cards, no map) -->
+<section class="screen" id="scr-discover">
+<h2 class="title" style="margin-bottom:2px">Discover</h2>
+<p class="mut small" style="margin:2px 0"><span id="discoverArea">Bengaluru</span> · <span id="discoverCount" aria-live="polite"></span></p>
+<div id="discoverBanner"></div>
+<div id="discoverFilters" hidden>
+<div class="searchrow"><input id="search" type="search" enterkeyhint="search" aria-label="Search meetups" placeholder="Search coffee, books, walks…" oninput="renderDiscover()"></div>
+<div class="wrap" id="catChips" style="margin:12px 0" role="group" aria-label="Filter by category"></div>
+</div>
+<div id="meetupList"></div>
+</section>
+
+<!-- CHATS -->
+<section class="screen" id="scr-chats"><h2 class="title">Chats</h2><p class="mut small" id="chatCount"></p>
+<div id="chatsBanner"></div><div id="chatList"></div>
+<p class="mut small">One group chat per meetup, open only to the host and accepted participants. It closes immediately on cancellation or at the meetup end time (IST), and pauses if material details change.</p></section>
+
+<section class="screen" id="scr-thread"><button class="back" onclick="showTab('chats')">← All chats</button>
+<div class="row"><div class="avatar" id="thAvatar">T</div><div class="grow"><b id="thTitle"></b><div class="mut small" id="thSub"></div></div>
+<button class="iconbtn" aria-label="Meetup details" onclick="openDetail(currentChatMeetup)">i</button></div>
+<div id="thClosed"></div>
+<div id="thMsgs" style="margin-top:14px"></div>
+<div class="chatbar" id="chatBar"><input id="thInput" aria-label="Message the group" placeholder="Message the group…" onkeydown="if(event.key==='Enter')sendMsg()">
+<button class="btn terra" id="sendBtn" onclick="sendMsg()">Send</button></div>
+<div class="minirow" style="margin-top:10px"><button onclick="leaveCurrentChat(this)">Leave meetup</button>
+<button onclick="reportCurrentChat()">Report</button></div></section>
+
+<!-- GENERIC PAGE -->
+<section class="screen" id="scr-page"><button class="back" onclick="showTab(lastTab)">← Back</button><div id="pageBody"></div></section>
+
+<!-- DRAWER -->
+<div class="scrim" id="scrim" onclick="closeOverlays()"></div>
+<nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+<div class="row"><div class="avatar lg" id="drawerAvatar">✦</div><div class="grow"><b id="drawerName" style="font-size:15px">Guest</b>
+<div class="mut small" id="drawerSub">Bengaluru</div></div></div>
+<div style="margin-top:14px" id="drawerNav">
+<button class="nav" data-nav="legal" onclick="closeOverlays();openSheet('legal')">§ Legal &amp; Help <span class="grow"></span><span class="mut">›</span></button>
+<button class="nav" data-nav="settings" onclick="openPage('settings')">⚙ Settings</button>
+</div><hr style="border:0;border-top:1px solid var(--hair);margin:12px 0">
+<button class="nav" id="drawerAuth" onclick="drawerAuthAction()">↩ Log in</button>
+<p class="mut small" style="margin-top:14px">Free to join. Free to host. No tickets, no tokens ✦</p></nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details panel" tabindex="-1"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<nav class="tabs" id="tabs" aria-label="Main tabs" role="tablist">
+<button role="tab" data-tab="discover" class="sel" aria-label="Discover tab" aria-selected="true" onclick="showTab('discover')"><span class="ti" aria-hidden="true">◎</span><span class="tl">Discover</span></button>
+<button role="tab" data-tab="chats" aria-label="Chats tab" aria-selected="false" onclick="showTab('chats')"><span class="ti" aria-hidden="true">✉</span><span class="tl">Chats <span class="badge" id="chatBadge" hidden></span></span></button>
+<button role="tab" data-tab="host" aria-label="Host tab" aria-selected="false" onclick="showTab('host')"><span class="ti" aria-hidden="true">✦</span><span class="tl">Host <span class="badge" id="hostBadge" hidden></span></span></button>
+<button role="tab" data-tab="profile" aria-label="Profile tab" aria-selected="false" onclick="showTab('profile')"><span class="ti" aria-hidden="true">◉</span><span class="tl">Profile</span></button></nav>
+</main></div>
+<script>
+/* =====================================================================
+   TRIBE — view-only preview build.
+
+   No backend is connected and no external service is used by this
+   page: there are no accounts, meetups, requests or chats behind it
+   yet, and nothing typed here is saved or shared. The screens show
+   the intended core flow — Discover -> Request -> Get accepted ->
+   Meet -> Chat — with honest empty states and disabled actions
+   wherever a live backend would be required. No sample meetups or
+   fake people are shown as real.
+
+   Tribe goes online only in a future build once its backend is set
+   up and connected; until then this preview stays view-only.
+   ===================================================================== */
+var $=function(id){return document.getElementById(id)};
+var BACKEND_READY = false; /* view-only preview: backend not connected */
+
+var CATS=["All","Coffee","Outdoors","Books","Games","Food","Fitness","Music","Other"];
+var INTERESTS=["Coffee","Books","Trekking","Board games","Photography","Music","Food","Running","Art","Startups"];
+var state={user:null,profile:null,meetups:[],myRequests:{},hostRequests:[],participants:{},
+ notifications:[],blocks:{},chatReads:{},unreadByMeetup:{},cat:"All",tab:"discover",
+ myInterests:[],loading:false,profileNames:{},page:null,loadError:null};
+var lastTab="discover",currentChatMeetup=null,currentMessages=[],editingMeetupId=null,reportTarget=null,currentDetailId=null;
+
+/* Duplicate-tap guard for actions (cancel/block/leave/etc). */
+var inFlight={};
+function beginAction(key,btn,label){
+ if(inFlight[key])return false;inFlight[key]=true;
+ if(btn){btn.disabled=true;btn.setAttribute("aria-busy","true");
+  if(label){btn.dataset.label=btn.textContent;btn.textContent=label}}
+ return true}
+function endAction(key,btn){delete inFlight[key];
+ if(btn&&document.contains(btn)){btn.disabled=false;btn.removeAttribute("aria-busy");
+  if(btn.dataset.label)btn.textContent=btn.dataset.label}}
+/* Material-edit cutoff: with accepted/reconfirm participants,
+   material edits are rejected once the start is under 2 hours away. */
+var MATERIAL_EDIT_CUTOFF_MS=2*60*60*1000;
+var MATERIAL_EDIT_TOO_CLOSE_MSG="Too close to the start to change material details. "+
+ "People are already accepted or waiting to reconfirm, and the meetup starts in less than 2 hours, "+
+ "so this edit was rejected and nothing was saved. Keep the original details, or cancel this meetup and create a new one.";
+function showConnNotice(msg){var b=$("connBanner");if(b){b.textContent=msg;b.hidden=false}}
+function hideConnNotice(){var b=$("connBanner");if(b&&navigator.onLine)b.hidden=true}
+function loadErrorHTML(){
+ return state.loadError?'<div class="banner" role="alert"><b>Something could not load.</b>'+
+  '<div class="mut small" style="margin:4px 0 10px">'+esc(state.loadError)+'</div>'+
+  '<button class="btn ghost sm" onclick="retryLoad(this)">Try again</button></div>':""}
+async function retryLoad(btn){
+ if(!beginAction("retry-load",btn,"Trying again…"))return;
+ await loadAll();rerenderVisiblePage();endAction("retry-load",btn)}
+var REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* Preview state only: meetup lists stay empty until a backend is
+   connected, so discovery and chat show honest empty states. */
+var CHAT_PAGE_SIZE=50,NOTIF_LIMIT=30;
+var cardCache={at:0,rows:null,hasMore:false,loadingMore:false};
+var chatHasMore=false,chatCursor=null,chatLoadingOlder=false;
+function invalidateCardCache(){cardCache.at=0;cardCache.rows=null;cardCache.hasMore=false}
+/* Clear every piece of private rendering state + DOM. */
+function clearLocalCaches(){
+ invalidateCardCache();
+ state.meetups=[];state.profile=null;
+ state.myRequests={};state.hostRequests=[];state.notifications=[];state.blocks={};
+ state.chatReads={};state.unreadByMeetup={};state.profileNames={};state.myInterests=[];
+ currentMessages=[];currentChatMeetup=null;chatHasMore=false;chatCursor=null;
+ editingMeetupId=null;reportTarget=null;currentDetailId=null;
+ state.loadError=null;
+ ["thMsgs","thClosed","sheetBody","pageBody","chatList","meetupList"].forEach(function(id){
+  var el=$(id);if(el)el.innerHTML=""});
+ var inp=$("thInput");if(inp)inp.value=""}
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function qid(id){return String(id==null?"":id).replace(/[^A-Za-z0-9-]/g,"")}
+function initialOf(name){var m=String(name||"").trim().match(/[A-Za-z0-9]/);return m?m[0].toUpperCase():"✦"}
+function avatarHTML(name,cls){return '<span class="avatar '+(cls||"")+'" role="img" aria-label="'+esc(name||"Tribe member")+'">'+initialOf(name)+"</span>"}
+function glyph(n,cls){return '<svg class="glyph '+(cls||"")+'" aria-hidden="true"><use href="#'+n+'"></use></svg>'}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);
+ t._h=setTimeout(function(){t.classList.remove("on")},Math.min(5600,2800+String(m).length*35))}
+function announce(m){var el=$("live");if(el){el.textContent="";setTimeout(function(){el.textContent=m},30)}}
+function myName(){return (state.profile&&(state.profile.display_name||state.profile.full_name||state.profile.name))||"Guest"}
+function isHost(m){return !!(state.user&&m&&String(m.host_id)===String(state.user.id))}
+function myRequest(m){return m?state.myRequests[m.id]||null:null}
+function myStatus(m){var r=myRequest(m);return r?r.status:null}
+function reconfirmDeadline(m){var r=myRequest(m);return r&&r.reconfirm_expires_at?r.reconfirm_expires_at:null}
+function isReconfirmExpired(m){
+ var r=myRequest(m);if(!r||r.status!=="reconfirm")return false;
+ var deadline=r.reconfirm_expires_at?new Date(r.reconfirm_expires_at).getTime():NaN;
+ return isCancelled(m)||isStarted(m)||(!isNaN(deadline)&&deadline<=Date.now())}
+function effectiveMyStatus(m){
+ if(myStatus(m)==="reconfirm"&&isReconfirmExpired(m))return "expired";
+ return myStatus(m)}
+function effectiveRequestStatus(r,m){
+ if(!r)return null;
+ if(r.status!=="reconfirm")return r.status;
+ var deadline=r.reconfirm_expires_at?new Date(r.reconfirm_expires_at).getTime():NaN;
+ if((m&&(isCancelled(m)||isStarted(m)))||(!isNaN(deadline)&&deadline<=Date.now()))
+  return "expired";
+ return r.status}
+/* Accepted or still-reconfirming participants: confirmed_count covers
+   reserved seats, hostRequests covers either status explicitly in
+   case the count lags. Expired reconfirmations no longer count. */
+function hasAcceptedOrReconfirmParticipants(m){
+ if(!m)return false;
+ if((m.confirmed_count||0)>0)return true;
+ return state.hostRequests.some(function(r){
+  return String(r.meetup_id)===String(m.id)&&
+   ["approved","accepted","reconfirm"].indexOf(effectiveRequestStatus(r,m))>-1})}
+/* Either the current start or the proposed new start inside the
+   2-hour window blocks a material edit (moving it earlier gives
+   people under 2 hours to reconfirm; moving it later still changes
+   plans they are about to act on). */
+function materialEditTooClose(m,nextStartsMs){
+ if(!hasAcceptedOrReconfirmParticipants(m))return false;
+ var starts=[new Date(m.starts_at).getTime(),nextStartsMs]
+  .filter(function(t){return typeof t==="number"&&!isNaN(t)});
+ return !!starts.length&&Math.min.apply(null,starts)<Date.now()+MATERIAL_EDIT_CUTOFF_MS}
+function isApproved(m){return isHost(m)||myStatus(m)==="approved"}
+function isEnded(m){return !!(m.ends_at&&new Date(m.ends_at).getTime()<=Date.now())}
+function isStarted(m){return !!(m.starts_at&&new Date(m.starts_at).getTime()<=Date.now())}
+function isCancelled(m){return m.status==="cancelled"}
+function isFull(m){return (m.confirmed_count||0)>=(m.capacity||0)}
+function requestStateLabel(status){
+ return {pending:"Request sent — waiting for host",approved:"Accepted",accepted:"Accepted",
+  rejected:"Declined by host",withdrawn:"Request withdrawn",left:"You left",
+  removed:"Removed by host",reconfirm:"Action needed — reconfirm new details",
+  expired:"Expired — seat released"}[status]||"No request"}
+function hostRequestStateLabel(status){
+ return {pending:"Pending",approved:"Accepted",accepted:"Accepted",rejected:"Declined",
+  withdrawn:"Withdrawn",left:"Left",removed:"Removed",
+  reconfirm:"Waiting to reconfirm",expired:"Expired — seat released"}[status]||status}
+function fmtWhen(m){
+ var s=new Date(m.starts_at),e=new Date(m.ends_at);
+ if(isNaN(s))return "";
+ var tz="Asia/Kolkata";
+ var d=s.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",timeZone:tz});
+ var t1=s.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone:tz});
+ if(isNaN(e))return d+" · "+t1+" IST";
+ var t2=e.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone:tz});
+ var sameDay=s.toLocaleDateString("en-CA",{timeZone:tz})===e.toLocaleDateString("en-CA",{timeZone:tz});
+ var endDay=sameDay?"":e.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",timeZone:tz})+" ";
+ return d+" · "+t1+"–"+endDay+t2+" IST"}
+function fmtTime(iso){var d=new Date(iso);if(isNaN(d))return "";
+ return d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST"}
+function pendingBannerHTML(){
+ return '<div class="banner" role="status"><b>Backend setup pending — Tribe is not online yet.</b>'+
+ '<div class="mut small" style="margin-top:4px">This is a view-only preview. Accounts, meetups, requests and chats '+
+ 'switch on once Tribe’s backend is connected in a future build. Until then nothing here is saved or shared, '+
+ 'and no sample meetups are shown as real.</div></div>'}
+function setBanner(id){var el=$(id);if(el)el.innerHTML=BACKEND_READY?"":pendingBannerHTML()}
+function requireBackend(){if(BACKEND_READY)return true;openSetupSheet();return false}
+function requireUser(){if(!requireBackend())return false;
+ if(state.user)return true;toast("Log in or create a free account first ✦");go("login");return false}
+function openSetupSheet(){
+ openSheetHTML('<h2 class="title">Not online yet</h2>'+
+ '<p class="mut">Tribe’s backend has not been connected yet, so accounts, meetups, requests and chats cannot be saved or shared between people. This preview is view-only.</p>'+
+ '<p class="mut">Once the backend is set up and connected in a future build, these same screens become fully live — no redesign needed.</p>'+
+ '<div class="thumbbar"><button class="btn terra block" onclick="closeOverlays()">Got it</button></div>')}
+function fieldError(inputId,errId,msg){var i=$(inputId),e=$(errId);
+ if(i){i.setAttribute("aria-invalid","true");i.focus()}if(e)e.textContent=msg}
+function clearErr(errId){var e=$(errId);if(e)e.textContent=""}
+function busy(btnId,on,label){var b=$(btnId);if(!b)return;
+ if(on){b.dataset.label=b.textContent;b.textContent=label||"Please wait…";b.disabled=true;b.setAttribute("aria-busy","true")}
+ else{b.textContent=b.dataset.label||b.textContent;b.disabled=!BACKEND_READY;b.removeAttribute("aria-busy")}}
+
+/* ---------- navigation ---------- */
+function go(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
+ var el=$("scr-"+id);if(el)el.classList.add("on");closeOverlays();decorateHeadings()}
+function enterApp(){
+ showTab("discover");
+ toast("Backend setup pending — Tribe is not online yet.")}
+function showTab(t){
+ if(t==="host"){openPage("host");return}
+ if(t==="profile"){openPage("profile");return}
+ lastTab=t;state.tab=t;state.page=t;
+ $("topbar").classList.add("on");$("tabs").classList.add("on");
+ go(t);syncTabs(t);
+ if(t==="discover")renderDiscover();
+ if(t==="chats")renderChats();
+ requestAnimationFrame(positionGlide)}
+function syncTabs(t){document.querySelectorAll("#tabs button").forEach(function(b){
+ var on=b.dataset.tab===t;b.classList.toggle("sel",on);b.setAttribute("aria-selected",on?"true":"false")});
+ document.querySelectorAll("#drawerNav .nav").forEach(function(b){
+  b.classList.toggle("sel",b.dataset.nav===t)});
+ var tabs=$("tabs");if(tabs&&!REDUCED.matches){tabs.classList.remove("lens-switching");void tabs.offsetWidth;tabs.classList.add("lens-switching")}
+ requestAnimationFrame(positionGlide)}
+function positionGlide(){var tabs=$("tabs");if(!tabs||!tabs.classList.contains("on"))return;
+ var sel=tabs.querySelector("button.sel");if(!sel)return;
+ var glide=tabs.querySelector(".tab-glide");
+ if(!glide){glide=document.createElement("span");glide.className="tab-glide";tabs.insertBefore(glide,tabs.firstChild)}
+ glide.style.left=sel.offsetLeft+"px";glide.style.width=sel.offsetWidth+"px"}
+window.addEventListener("resize",positionGlide);
+function toggleDrawer(open){var d=$("drawer");d.classList.toggle("on",open);
+ $("scrim").classList.toggle("on",open||$("sheet").classList.contains("on"));
+ d.setAttribute("aria-hidden",open?"false":"true")}
+/* Sheet focus: remember the opener, focus into the sheet on open,
+   trap Tab inside while open, and return focus on close. */
+var sheetOpener=null;
+function closeOverlays(){
+ var sheet=$("sheet"),wasOpen=sheet.classList.contains("on");
+ toggleDrawer(false);sheet.classList.remove("on");$("scrim").classList.remove("on");
+ if(wasOpen&&sheetOpener){
+  var target=sheetOpener;sheetOpener=null;
+  if(document.contains(target)&&target.getClientRects().length)
+   target.focus({preventScroll:true})}}
+function openSheetHTML(html){
+ var sheet=$("sheet");
+ if(!sheet.classList.contains("on")){
+  var active=document.activeElement;
+  sheetOpener=(active&&active!==document.body&&!sheet.contains(active))?active:null}
+ $("sheetBody").innerHTML='<button class="sheet-close" aria-label="Close" onclick="closeOverlays()">×</button>'+html;
+ $("scrim").classList.add("on");sheet.classList.add("on");decorateHeadings();
+ var firstField=sheet.querySelector("input:not([type=hidden]),select,textarea");
+ if(firstField)firstField.focus({preventScroll:true});
+ else sheet.focus({preventScroll:true})}
+document.addEventListener("keydown",function(e){
+ var sheet=$("sheet");
+ if(e.key==="Escape"){closeOverlays();return}
+ if(e.key!=="Tab"||!sheet.classList.contains("on"))return;
+ var items=Array.prototype.filter.call(
+  sheet.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1'])"),
+  function(el){return el.getClientRects().length>0});
+ if(!items.length){e.preventDefault();sheet.focus({preventScroll:true});return}
+ var first=items[0],last=items[items.length-1];
+ if(e.shiftKey&&(document.activeElement===first||!sheet.contains(document.activeElement))){
+  e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&(document.activeElement===last||!sheet.contains(document.activeElement))){
+  e.preventDefault();first.focus()}});
+
+/* calm glitch on headings, phase-shifted */
+var gxCount=0;
+function decorateHeadings(){document.querySelectorAll("h2.title:not(.glitch)").forEach(function(h){
+ var text=h.textContent.trim();if(!text)return;
+ h.classList.add("glitch");h.setAttribute("data-text",text);
+ h.style.setProperty("--gx-delay",(-(gxCount++%5)*0.72)+"s")})}
+
+/* ---------- preview data (none until the backend connects) ---------- */
+
+/* Discovery pages: upcoming published cards only, one page at a time.
+   Fetching PAGE+1 rows tells us hasMore without a count query. */
+
+/* Reuse the in-memory public cards for ~60s; force=true after any
+   invalidation. This is the local/edge-cacheable payload — nothing
+   private ever passes through here. */
+
+/* Meetups the user hosts or has a request on may sit beyond the loaded
+   discovery pages (or be cancelled/ended). Fetch just those card rows
+   fresh — involvement itself comes from join_requests, never cached. */
+
+async function refreshCards(){renderDiscover();renderChats()}
+async function loadMoreMeetups(){requireBackend()}
+async function refreshMyRequests(){}
+async function refreshHostRequests(){}
+async function refreshProfile(){}
+async function ensureMeetupLoaded(){}
+async function loadAll(){renderAll()}
+
+async function loadProfileNames(){}
+function profileName(id,fallback){var p=state.profileNames[id];
+ return (p&&(p.display_name||p.full_name||p.name))||fallback||"Tribe member"}
+function hostName(m){return m.host_name||profileName(m.host_id,"Host")}
+
+function rerenderVisiblePage(){
+ if(!$("scr-page").classList.contains("on"))return;
+ if(state.page==="host")pageHost();
+ else if(state.page==="profile")pageProfile();
+ else if(state.page==="notifications")pageNotifications()}
+/* Cancellation, removal, leaving and reconfirmation revoke private
+   rendering immediately. The exact address/chat DOM is removed,
+   not merely hidden. */
+function purgePrivateAccess(meetupId,message){
+ if(String(currentChatMeetup)===String(meetupId)){
+  currentMessages=[];currentChatMeetup=null;chatHasMore=false;chatCursor=null;
+  $("thMsgs").innerHTML="";$("thClosed").innerHTML="";
+  $("chatBar").style.display="none";
+  if($("scr-thread").classList.contains("on"))showTab("chats")}
+ if(String(currentDetailId)===String(meetupId)){
+  currentDetailId=null;closeOverlays()}
+ delete state.unreadByMeetup[meetupId];updateBadges();
+ if(message){toast(message);announce(message)}
+ renderDiscover();renderChats();rerenderVisiblePage()}
+/* Cancellation/end is closure, not revocation: hide the exact spot
+   and disable sending immediately, but keep authorised chat history
+   read-only under the retention rule. */
+function closeMeetupAccess(meetupId,message){
+ if(String(currentDetailId)===String(meetupId)){
+  currentDetailId=null;closeOverlays()}
+ if(String(currentChatMeetup)===String(meetupId)){
+  var m=findMeetup(meetupId);
+  $("chatBar").style.display="none";
+  $("thClosed").innerHTML='<div class="banner"><b>'+
+   (m&&isCancelled(m)?"This meetup was cancelled.":"This meetup has ended.")+"</b>"+
+   '<div class="mut small">The group chat is read-only now. Past messages are kept for a limited time for safety and moderation.</div></div>'}
+ if(message){toast(message);announce(message)}
+ renderDiscover();renderChats();rerenderVisiblePage()}
+
+window.addEventListener("offline",function(){
+ showConnNotice("You are offline. Tribe will reconnect when your internet returns.")});
+window.addEventListener("online",function(){
+ hideConnNotice();toast("Back online ✦")});
+
+/* ---------- 18+ attestation (preview state) ---------- */
+/* Tribe is 18+: the checkbox on signup/onboarding records the
+   attestation once accounts exist. No birth year is collected. */
+function adultAttested(){return !!(state.profile&&state.profile.adult_attested_at)}
+function pendingAdultAttestation(){
+ var md=state.user&&state.user.user_metadata;
+ return md&&md.adult_attested_at?md.adult_attested_at:null}
+
+/* ---------- auth (disabled in preview) ---------- */
+function doLogin(){requireBackend()}
+function doSignup(){requireBackend()}
+function doReset(){requireBackend()}
+
+function logout(){
+ state.user=null;clearLocalCaches();closeOverlays();
+ $("topbar").classList.remove("on");$("tabs").classList.remove("on");
+ syncIdentity();renderDiscover();renderChats();
+ go("landing");toast("Logged out. See you soon ✦")}
+function drawerAuthAction(){closeOverlays();
+ if(state.user)logout();else go("login")}
+function syncIdentity(){
+ $("drawerName").textContent=state.user?myName():"Not logged in";
+ $("drawerAvatar").textContent=initialOf(state.user?myName():"✦");
+ var area=state.profile&&(state.profile.neighbourhood||state.profile.area);
+ $("drawerSub").textContent=(area?area+", ":"")+"Bengaluru";
+ $("drawerAuth").textContent=state.user?"↩ Log out":"↩ Log in";
+ $("discoverArea").textContent=area?area+", Bengaluru":"Bengaluru";
+ updateBadges()}
+function updateBadges(){
+ var unreadChats=Object.keys(state.unreadByMeetup).reduce(function(s,k){return s+state.unreadByMeetup[k]},0);
+ var pending=state.hostRequests.filter(function(r){return r.status==="pending"}).length;
+ var unreadNotifs=state.notifications.filter(function(n){return !n.is_read&&!n.read_at}).length;
+ [["chatBadge",unreadChats],["hostBadge",pending],
+  ["bellBadge",unreadNotifs]].forEach(function(pair){
+   var el=$(pair[0]);if(!el)return;el.hidden=!pair[1];el.textContent=pair[1]||""})}
+
+/* ---------- discover ---------- */
+function visibleMeetups(){
+ var q=($("search").value||"").toLowerCase().trim();
+ return state.meetups.filter(function(m){
+  /* Active discovery only: cancelled, ended and already-started
+     meetups are removed. Full meetups stay visible but clearly
+     closed, so a reopened seat is understandable (no waitlist). */
+  if(isCancelled(m)||isEnded(m)||isStarted(m))return false;
+  if(state.blocks[m.host_id]&&!isHost(m))return false;
+  if(state.cat!=="All"&&m.category!==state.cat)return false;
+  if(q){var hay=(m.title+" "+m.category+" "+m.neighbourhood+" "+hostName(m)+" "+(m.description||"")).toLowerCase();
+   if(hay.indexOf(q)<0)return false}
+  return true})}
+function setCat(c){state.cat=c;renderDiscover()}
+function clearFilters(){state.cat="All";$("search").value="";renderDiscover()}
+function statusTag(m){
+ if(isCancelled(m))return '<span class="tag">Meetup cancelled</span>';
+ if(isEnded(m))return '<span class="tag">Meetup ended</span>';
+ if(isStarted(m))return '<span class="tag">Started — requests closed</span>';
+ if(isHost(m))return '<span class="tag free-tag">You host this</span>';
+ var s=effectiveMyStatus(m);
+ if(s==="expired")return '<span class="tag">Expired — seat released</span>';
+ if(s==="reconfirm")return '<span class="tag action">Action needed — reconfirm by '+
+  esc(reconfirmDeadline(m)?fmtTime(reconfirmDeadline(m)):"deadline")+'</span>';
+ if(s==="approved")return '<span class="tag free-tag">Accepted ✓</span>';
+ if(s==="pending")return '<span class="tag">Request sent — waiting for host</span>';
+ if(s==="rejected")return '<span class="tag">Declined by host</span>';
+ if(s==="withdrawn")return '<span class="tag">Request withdrawn</span>';
+ if(s==="left")return '<span class="tag">You left</span>';
+ if(s==="removed")return '<span class="tag">Removed by host</span>';
+ if(isFull(m))return '<span class="tag">Meetup full — requests closed</span>';
+ return '<span class="tag">Requests open — host approves</span>'}
+function seatHTML(m){
+ var taken=m.confirmed_count||0,cap=m.capacity||0,left=Math.max(0,cap-taken);
+ var pct=cap?Math.min(100,Math.round(taken/cap*100)):0;
+ var label=isCancelled(m)?"Meetup cancelled — requests closed":
+  isEnded(m)?"Meetup ended — requests closed":
+  isStarted(m)?"Started — requests closed · "+taken+" of "+cap+" guests confirmed":
+  left===0?"Meetup full — "+taken+" of "+cap+" guest spots taken · no waitlist":
+   taken+" of "+cap+" guests confirmed · "+left+" spot"+(left===1?"":"s")+" left · requests open";
+ return '<div class="seatline"><span class="seatbar" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'+
+  '<span class="seat-pill'+(left===0?" full":left<=2?" low":"")+'">'+esc(label)+"</span></div>"}
+function requestButtonHTML(m,block){
+ var cls="btn terra"+(block?" block":" sm");
+ if(!BACKEND_READY)return '<button class="'+cls+'" disabled>'+
+   "Backend setup pending</button>";
+ if(isCancelled(m))return '<button class="'+cls+'" disabled>Meetup cancelled</button>';
+ if(isEnded(m))return '<button class="'+cls+'" disabled>Meetup ended</button>';
+ if(isHost(m))return '<button class="'+cls+'" onclick="openPage(\'host\')">Manage requests</button>';
+ var s=effectiveMyStatus(m);
+ if(s==="expired")return '<button class="'+cls+'" disabled>Expired — seat released</button>';
+ if(s==="reconfirm")return '<button class="'+cls+'" onclick="openDetail(\''+qid(m.id)+'\')">Review changes &amp; reconfirm</button>';
+ if(s==="approved")return '<button class="'+cls+'" onclick="openChatFor(\''+qid(m.id)+'\')">Open group chat</button>';
+ if(s==="pending")return '<button class="btn ghost'+(block?" block":" sm")+'" disabled>Request sent — waiting for host</button>';
+ if(s==="rejected")return '<button class="'+cls+'" disabled>Declined by host</button>';
+ if(s==="removed")return '<button class="'+cls+'" disabled>Removed by host</button>';
+ if(isStarted(m))return '<button class="'+cls+'" disabled>Started — requests closed</button>';
+ if(isFull(m))return '<button class="'+cls+'" disabled>Meetup full — requests closed</button>';
+ return '<button class="'+cls+'" onclick="requestToJoin(\''+qid(m.id)+'\',this)">'+
+  (s==="withdrawn"||s==="left"?"Request again":"Request to join")+"</button>"}
+function meetupCard(m){
+ return '<article class="card meet-card">'+
+ '<div class="row wrap"><span class="tag">'+esc(m.category)+'</span>'+statusTag(m)+
+ '<span class="tag free-tag">Free</span></div>'+
+ '<div class="meet-title">'+esc(m.title)+"</div>"+
+ '<div class="mut small">'+esc(fmtWhen(m))+" · Public area: "+esc(m.neighbourhood)+
+ ' <span aria-label="Exact location private until accepted">· exact spot &amp; chat private until accepted</span></div>'+
+ '<p class="mut" style="margin:8px 0">'+esc(m.description||"")+"</p>"+
+ '<div class="row">'+avatarHTML(hostName(m),"sm")+'<div class="grow small"><b>Hosted by '+esc(hostName(m))+"</b></div></div>"+
+ seatHTML(m)+
+ '<div class="row" style="margin-top:14px"><button class="btn ghost grow" onclick="openDetail(\''+qid(m.id)+'\')">Details</button>'+
+ '<span class="grow">'+requestButtonHTML(m,true)+"</span></div></article>"}
+function renderDiscover(){
+ setBanner("discoverBanner");
+ /* Search + category chips only earn their place when there are
+    meetups to filter: hidden while backend-pending, logged out, or
+    with no active meetups. A search/filter that merely matches
+    nothing keeps them visible so it can be cleared. */
+ var filterable=BACKEND_READY&&state.user?state.meetups.filter(function(m){
+  return !isCancelled(m)&&!isEnded(m)&&!isStarted(m)&&
+   !(state.blocks[m.host_id]&&!isHost(m))}).length:0;
+ $("discoverFilters").hidden=!filterable;
+ $("catChips").innerHTML=CATS.map(function(c){
+  return '<button class="chip'+(state.cat===c?" sel":"")+'" aria-pressed="'+(state.cat===c)+
+   '" onclick="setCat(\''+c+'\')">'+c+"</button>"}).join("");
+ var list=visibleMeetups();
+ $("discoverCount").textContent=!BACKEND_READY?"not online yet":
+  !state.user?"members only — log in to see meetups":
+  state.loading?"loading…":list.length+(cardCache.hasMore?"+":"")+
+  " upcoming meetup"+(list.length===1&&!cardCache.hasMore?"":"s");
+ $("landCount").textContent=!BACKEND_READY?"Backend setup pending":
+  state.meetups.filter(function(m){return !isCancelled(m)&&!isEnded(m)}).length+" meetups in Bengaluru";
+ if(!BACKEND_READY){
+  $("meetupList").innerHTML='<div class="card empty-state"><b>No meetups to show yet — honestly.</b>'+
+   '<p class="mut">Tribe is not online until its backend is connected, so we are not filling this page with sample meetups pretending to be real people.</p>'+
+   '<button class="btn terra" onclick="openCreate()">Preview creating a meetup</button></div>';return}
+ if(!state.user){ /* login wall — no guest browsing */
+  $("meetupList").innerHTML='<div class="card empty-state"><b>Meetups are for members.</b>'+
+   '<p class="mut">Log in or create a free account to see meetups near you. Tribe is 18+, free to join and free to host.</p>'+
+   '<button class="btn terra" onclick="go(\'login\')">Log in</button> '+
+   '<button class="btn ghost" onclick="go(\'signup\')">Create free account</button></div>';return}
+ if(state.loading&&!state.meetups.length){
+  $("meetupList").innerHTML='<div class="card empty-state"><b>Loading meetups…</b></div>';return}
+ if(state.loadError&&!list.length){
+  /* A failed load is an error, never an empty state. */
+  $("meetupList").innerHTML=loadErrorHTML();return}
+ if(!list.length){
+  var filtered=state.cat!=="All"||$("search").value.trim();
+  $("meetupList").innerHTML='<div class="card empty-state"><b>'+
+   (filtered?"No meetups match that search.":"No upcoming meetups yet.")+"</b>"+
+   '<p class="mut">'+(filtered?"Try another category, or clear the search.":
+    "Be the first host in your neighbourhood — it is free, and you approve every person who joins.")+"</p>"+
+   (filtered?'<button class="btn ghost" onclick="clearFilters()">Clear search &amp; filters</button> ':"")+
+   '<button class="btn terra" onclick="openCreate()">+ Create a meetup</button>'+
+   (cardCache.hasMore?'<p class="mut small">Search and filters check the meetups loaded so far.</p>'+
+    '<button class="btn ghost block" onclick="loadMoreMeetups(this)">Load more meetups</button>':"")+
+   '</div>';return}
+ $("meetupList").innerHTML=loadErrorHTML()+list.map(meetupCard).join("")+
+  (cardCache.hasMore?'<button class="btn ghost block" onclick="loadMoreMeetups(this)">Load more meetups</button>':"")}
+function findMeetup(id){return state.meetups.find(function(m){return String(m.id)===String(id)})}
+
+/* ---------- meetup detail + private location ---------- */
+async function openDetail(id){
+ var m=findMeetup(id);if(!m)return;
+ currentDetailId=id;
+ var s=effectiveMyStatus(m);
+ var deadline=reconfirmDeadline(m);
+ var statusLine=isCancelled(m)?"Meetup cancelled. Requests and chat are closed, and the exact spot is hidden.":
+  isEnded(m)?"Meetup ended. Requests and chat are closed, and the exact spot is hidden.":
+  s==="expired"?"Expired — the reconfirmation deadline passed and your seat was released. The new exact spot and chat stay private.":
+  s==="reconfirm"?"Action needed: the host changed material details. Your seat is reserved until "+
+   (deadline?fmtTime(deadline):"the deadline")+
+   " (earlier of 24 hours or meetup start), but the new exact spot, private instructions and chat are hidden until you reconfirm or leave.":
+  isHost(m)?"You host this meetup. Exact spot and chat are open to you.":
+  s==="approved"?"Accepted ✓ Exact spot and group chat are open below.":
+  s==="pending"?"Request sent — waiting for host. The exact spot and chat open only if the host accepts you.":
+  s==="rejected"?"Declined by host. The exact spot and chat stay private.":
+  s==="removed"?"Removed by host. Exact spot and chat access have ended.":
+  s==="withdrawn"?"Request withdrawn. You may request again while requests are open.":
+  s==="left"?"You left this meetup. You may request again while requests are open.":
+  isStarted(m)?"This meetup has started, so new requests are closed.":
+  isFull(m)?"Meetup full — requests are closed. There is no waitlist and pending requests are not promoted automatically.":
+  "Requests are open. Host approval is required; there is no waitlist or automatic promotion.";
+ var actions="";
+ if(s==="reconfirm"&&!isCancelled(m)&&!isEnded(m)&&!isStarted(m))
+  actions+='<button class="btn terra block" onclick="confirmParticipation(\''+qid(m.id)+'\',this)">Confirm new details by '+
+   esc(deadline?fmtTime(deadline):"deadline")+'</button>'+
+   '<button class="textlink" onclick="leaveMeetup(\''+qid(m.id)+'\',this)">Leave instead</button>';
+ else if(isApproved(m)&&!isCancelled(m)&&!isEnded(m))
+  actions+='<button class="btn terra block" onclick="openChatFor(\''+qid(m.id)+'\')">Open group chat</button>';
+ else actions+=requestButtonHTML(m,true);
+ if(s==="pending"&&!isCancelled(m)&&!isEnded(m))
+  actions+='<button class="textlink" onclick="leaveMeetup(\''+qid(m.id)+'\',this)">Withdraw request</button>';
+ if(s==="approved"&&!isHost(m)&&!isCancelled(m)&&!isEnded(m))
+  actions+='<button class="textlink" onclick="leaveMeetup(\''+qid(m.id)+'\',this)">Leave meetup</button>';
+ if(isHost(m)&&!isCancelled(m)&&!isEnded(m))
+  actions+='<div class="row" style="margin-top:10px"><button class="btn ghost grow" onclick="openCreate(\''+qid(m.id)+'\')">Edit meetup</button>'+
+   '<button class="btn ghost grow" onclick="cancelMeetup(\''+qid(m.id)+'\')">Cancel meetup</button></div>';
+ var privacy=isApproved(m)&&!isCancelled(m)&&!isEnded(m)?
+  '<div class="privacy-boundary"><b>Private access open</b><div class="mut small">You can see the exact spot, host instructions and group chat because '+(isHost(m)?"you host this meetup.":"the host accepted you.")+'</div></div>':
+  '<div class="privacy-boundary"><b>Privacy boundary</b><div class="mut small">Public: '+esc(m.neighbourhood)+
+  ' neighbourhood only. Private until host acceptance: exact address, host instructions and group chat.</div></div>';
+ openSheetHTML(
+  '<div class="row wrap"><span class="tag">'+esc(m.category)+"</span>"+statusTag(m)+
+  '<span class="tag free-tag">Free</span></div>'+
+  '<h2 class="title" style="margin-top:12px">'+esc(m.title)+"</h2>"+
+  '<dl class="facts"><div><dt>When</dt><dd>'+esc(fmtWhen(m))+"</dd></div>"+
+  '<div><dt>Public area</dt><dd>'+esc(m.neighbourhood)+", Bengaluru</dd></div>"+
+  '<div><dt>Host</dt><dd>'+esc(hostName(m))+"</dd></div>"+
+  '<div><dt>Guests</dt><dd>'+(m.confirmed_count||0)+" of "+(m.capacity||0)+
+  " accepted/reserved (host not counted)</dd></div></dl>"+
+  '<p>'+esc(m.description||"")+"</p>"+seatHTML(m)+
+  '<p class="rsvp-status" role="status">'+esc(statusLine)+"</p>"+privacy+
+  '<div id="privateLocation"></div><div id="participantList"></div>'+
+  '<div class="thumbbar">'+actions+"</div>"+
+  (isHost(m)?"":'<div class="minirow"><button onclick="reportMeetup(\''+qid(m.id)+'\')">Report</button>'+
+   '<button onclick="blockUser(\''+qid(m.host_id)+'\',\''+esc(hostName(m)).replace(/'/g,"")+'\')">Block host</button></div>'));
+}
+
+function requestToJoin(id,btn){requireBackend()}
+function confirmParticipation(id,btn){requireBackend()}
+function leaveMeetup(id,btn){requireBackend()}
+function cancelMeetup(id){requireBackend()}
+
+/* ---------- create / edit meetup ---------- */
+function openCreate(editId){
+ state.page="create";editingMeetupId=editId||null;
+ var m=editId?findMeetup(editId):null;
+ if(editId&&!m)return;
+ $("topbar").classList.add("on");$("tabs").classList.add("on");syncTabs("host");
+ var d=m?new Date(m.starts_at):null,e=m?new Date(m.ends_at):null;
+ function dateVal(x){return x?x.toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"}):""}
+ function timeVal(x){return x?x.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Kolkata"}):""}
+ $("pageBody").innerHTML=
+  '<h2 class="title">'+(m?"Edit meetup":"Create a meetup")+"</h2>"+
+  '<p class="lede">Free to host. You approve every person — the exact spot stays private until you accept them.</p>'+
+  (m&&hasAcceptedOrReconfirmParticipants(m)?
+   (materialEditTooClose(m)?
+    '<div class="banner" role="status"><b>Too close to change material details</b><div class="mut small">This meetup starts in less than 2 hours and people are already accepted or waiting to reconfirm, so changes to the date, start/end time, public neighbourhood, exact address or private instructions will be rejected — even fixing a typo in the exact address. Keep the original details, or cancel this meetup and create a new one. Non-material edits (title, description, category, guest spots) can still be saved.</div></div>'
+    :'<div class="banner" role="status"><b>Material-change protection</b><div class="mut small">Changing the date, start/end time, public neighbourhood, exact address or private instructions after people are accepted hides the new exact spot and pauses chat until each person reconfirms or leaves. Their seat stays reserved until the earlier of 24 hours or meetup start; after that it is released as Expired. That trade-off applies even when you are only fixing a typo in the exact address. Once the start is less than 2 hours away, material edits are rejected instead — you would have to keep the original or cancel and recreate.</div></div>')
+   :"")+
+  (BACKEND_READY?"":pendingBannerHTML())+
+  '<label for="cmTitle">Meetup title</label><input id="cmTitle" maxlength="80" placeholder="e.g. Indiranagar Coffee Crawl" value="'+esc(m?m.title:"")+'">'+
+  '<label for="cmDesc">Description</label><textarea id="cmDesc" maxlength="600" placeholder="What will you do? Who is it for? What should people bring?">'+esc(m?m.description||"":"")+"</textarea>"+
+  '<label for="cmCat">Category</label><select id="cmCat">'+
+   CATS.slice(1).map(function(c){return '<option'+(m&&m.category===c?" selected":"")+">"+c+"</option>"}).join("")+"</select>"+
+  '<div class="grid2"><div><label for="cmDate">Date (IST)</label><input id="cmDate" type="date" value="'+dateVal(d)+'"></div>'+
+  '<div><label for="cmArea">Neighbourhood (public)</label><input id="cmArea" maxlength="60" placeholder="e.g. Indiranagar" value="'+esc(m?m.neighbourhood:"")+'"></div></div>'+
+  '<div class="grid2"><div><label for="cmStart">Start time (IST)</label><input id="cmStart" type="time" value="'+timeVal(d)+'"></div>'+
+  '<div><label for="cmEnd">End time (IST)</label><input id="cmEnd" type="time" value="'+timeVal(e)+'"></div></div>'+
+  '<label for="cmExact">Exact meeting point (private)</label>'+
+  '<input id="cmExact" maxlength="240" placeholder="Café name, street address, landmark…" value="">'+
+  '<p class="mut small">Only you and accepted participants ever see this. '+(m?"Leave blank to keep the current exact spot. Changing it — even fixing a typo — counts as a material change and triggers reconfirmation: the new spot and chat pause until each accepted person reconfirms or leaves.":"")+"</p>"+
+  '<label for="cmInstructions">Private instructions (optional)</label>'+
+  '<textarea id="cmInstructions" maxlength="500" placeholder="'+(m?"Leave blank to keep current private instructions. Type new instructions to replace them.":"e.g. Meet near the blue gate; ask for Bharat.")+'"></textarea>'+
+  '<p class="mut small">Private instructions are shown only with the exact spot after acceptance. '+(m?"Changing them triggers reconfirmation.":"")+"</p>"+
+  '<label for="cmCap">Guest spots (you, the host, are not counted)</label>'+
+  '<input id="cmCap" type="number" min="1" max="50" step="1" value="'+(m?m.capacity:8)+'">'+
+  '<div class="err" id="cmErr" role="alert"></div>'+
+  '<div class="thumbbar"><button class="btn terra block" id="publishBtn" '+(BACKEND_READY?"":"disabled")+
+   ' onclick="publishMeetup()">'+(BACKEND_READY?(m?"Save changes":"Publish meetup"):
+    "Backend setup pending")+"</button></div>";
+ go("page")}
+function publishMeetup(){requireBackend()}
+
+/* ---------- group chat (host + approved only) ---------- */
+function myChatMeetups(){
+ return state.meetups.filter(function(m){
+  return isApproved(m)||effectiveMyStatus(m)==="reconfirm"})
+  .sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)})}
+function renderChats(){
+ setBanner("chatsBanner");
+ var chats=myChatMeetups();
+ var active=chats.filter(function(m){return isApproved(m)&&!isEnded(m)&&!isCancelled(m)});
+ var closed=chats.filter(function(m){return !isApproved(m)||isEnded(m)||isCancelled(m)});
+ $("chatCount").textContent=!BACKEND_READY?"Not online yet":
+  !state.user?"Log in to see your group chats":
+  active.length+" active chat"+(active.length===1?"":"s");
+ if(!BACKEND_READY){
+  $("chatList").innerHTML='<div class="card empty-state"><b>Chats switch on with the backend.</b>'+
+   '<p class="mut">When Tribe is online, a group chat appears here only after a host accepts you — never before.</p></div>';return}
+ if(!state.user){
+  $("chatList").innerHTML='<div class="card empty-state"><b>Log in to see your chats.</b>'+
+   '<p class="mut">Group chats are private to each meetup’s host and accepted participants.</p>'+
+   '<button class="btn terra" onclick="go(\'login\')">Log in</button></div>';return}
+ if(state.loadError&&!chats.length){
+  $("chatList").innerHTML=loadErrorHTML();return}
+ if(!chats.length){
+  $("chatList").innerHTML='<div class="card empty-state"><b>No group chats yet.</b>'+
+   '<p class="mut">Request to join a meetup — once the host accepts you, its group chat opens here.</p>'+
+   '<button class="btn terra" onclick="showTab(\'discover\')">Discover meetups</button></div>';return}
+ function row(m){
+  var unread=state.unreadByMeetup[m.id]||0;
+  var paused=effectiveMyStatus(m)==="reconfirm"&&!isCancelled(m)&&!isEnded(m);
+  var sub=isCancelled(m)?"Meetup cancelled — chat read-only":isEnded(m)?"Meetup ended — chat read-only":
+   paused?"Paused — reconfirm by "+(reconfirmDeadline(m)?fmtTime(reconfirmDeadline(m)):"deadline")+" to reopen chat":
+   fmtWhen(m)+" · "+m.neighbourhood;
+  return '<button class="listrow" onclick="'+(paused?"openDetail":"openChatFor")+'(\''+qid(m.id)+'\')">'+avatarHTML(m.title,"sm")+
+   '<span class="grow"><b>'+esc(m.title)+'</b><br><span class="mut small">'+esc(sub)+"</span></span>"+
+   (unread?'<span class="badge" aria-label="'+unread+' unread">'+unread+"</span>":"")+"<span>›</span></button>"}
+ $("chatList").innerHTML=loadErrorHTML()+active.map(row).join("")+
+  (closed.length?'<h3 class="sec">Paused or closed</h3>'+closed.map(row).join(""):"")}
+function openChatFor(id){requireBackend()}
+/* Messages live only in the open thread's rendering state and are
+   purged on logout/leave. */
+
+async function loadOlderMessages(){requireBackend()}
+function renderMessages(mode){
+ var box=$("thMsgs");if(!box)return;
+ if(!currentMessages.length){
+  box.innerHTML='<div class="card empty-state"><b>No messages yet.</b>'+
+   '<p class="mut small">Say hello and plan the details — where to gather, what to bring.</p></div>';return}
+ box.innerHTML=(chatHasMore?
+   '<button class="btn ghost block" style="margin-bottom:10px" onclick="loadOlderMessages(this)">Load earlier messages</button>':"")+
+  currentMessages.map(function(msg){
+  var mine=state.user&&String(msg.sender_id)===String(state.user.id);
+  var who=mine?"You":(msg.sender_name||profileName(msg.sender_id));
+  return '<div class="bubble '+(mine?"me":"them")+'"><span class="who">'+esc(who)+"</span>"+
+   esc(msg.body||msg.content||"")+'<span class="when">'+esc(fmtTime(msg.created_at))+"</span></div>"}).join("");
+ if(mode==="bottom"){var scr=$("scr-thread");scr.scrollTop=scr.scrollHeight}}
+function sendMsg(){requireBackend()}
+
+function leaveCurrentChat(btn){if(currentChatMeetup)leaveMeetup(currentChatMeetup,btn)}
+function reportCurrentChat(){if(currentChatMeetup)reportMeetup(currentChatMeetup)}
+
+/* ---------- report / block ---------- */
+function reportMeetup(id){requireBackend()}
+
+function blockUser(userId,name){requireBackend()}
+
+function unblock(userId,btn){requireBackend()}
+
+/* ---------- pages: host / profile / notifications / settings ---------- */
+function openPage(kind){
+ state.page=kind;closeOverlays();$("topbar").classList.add("on");$("tabs").classList.add("on");
+ syncTabs(kind==="host"?"host":kind==="profile"?"profile":kind);
+ if(kind==="host")pageHost();
+ else if(kind==="profile")pageProfile();
+ else if(kind==="notifications")pageNotifications();
+ else if(kind==="settings")pageSettings();
+ go("page");decorateHeadings()}
+function guestGate(title,body){
+ return '<h2 class="title">'+esc(title)+'</h2>'+(BACKEND_READY?"":pendingBannerHTML())+
+  '<div class="card empty-state"><b>'+esc(body)+"</b>"+
+  '<p class="mut">Your account keeps your requests, chats and hosted meetups private and in sync across devices.</p>'+
+  '<button class="btn terra" onclick="go(\'login\')">Log in</button> '+
+  '<button class="btn ghost" onclick="go(\'signup\')">Create free account</button></div>'}
+function pageHost(){
+ if(!state.user){$("pageBody").innerHTML=guestGate("Host dashboard","Log in to host meetups and approve requests.");return}
+ var mine=state.meetups.filter(isHost);
+ var pending=state.hostRequests.filter(function(r){return r.status==="pending"});
+ var approved=state.hostRequests.filter(function(r){return r.status==="approved"});
+ var reconfirming=state.hostRequests.filter(function(r){
+  return effectiveRequestStatus(r,findMeetup(r.meetup_id))==="reconfirm"});
+ var history=state.hostRequests.filter(function(r){
+  return ["rejected","removed","withdrawn","left","expired"]
+   .indexOf(effectiveRequestStatus(r,findMeetup(r.meetup_id)))>-1});
+ function reqRow(r,actions){
+  var m=findMeetup(r.meetup_id);var p=state.profileNames[r.user_id];
+  var eff=effectiveRequestStatus(r,m);
+  var sub=(m?m.title:"Meetup")+" · "+hostRequestStateLabel(eff)+
+   (eff==="reconfirm"&&r.reconfirm_expires_at?" by "+fmtTime(r.reconfirm_expires_at):"")+
+   " · requested "+fmtTime(r.created_at)+
+   (p&&(p.neighbourhood||p.area)?" · "+(p.neighbourhood||p.area):"");
+  var bio=p&&p.bio?'<div class="mut small">'+esc(p.bio)+"</div>":"";
+  return '<div class="card" style="margin-bottom:10px"><div class="row">'+
+   avatarHTML(profileName(r.user_id),"sm")+'<div class="grow"><b>'+esc(profileName(r.user_id))+
+   '</b> <span class="tag'+(eff==="reconfirm"?" action":"")+'">'+esc(hostRequestStateLabel(eff))+'</span>'+
+   '<div class="mut small">'+esc(sub)+"</div>"+bio+"</div></div>"+actions+"</div>"}
+ $("pageBody").innerHTML='<h2 class="title">Host dashboard</h2>'+loadErrorHTML()+
+  '<p class="mut">You approve every person. Exact spot and chat open only to people you accept. A seat is confirmed only once the system confirms it — never by the tap alone.</p>'+
+  '<button class="btn terra block" onclick="openCreate()">+ Create a meetup</button>'+
+  '<h3 class="sec">Pending requests'+(pending.length?' <span class="badge">'+pending.length+"</span>":"")+"</h3>"+
+  (pending.length?'<p class="mut small">Pending means not accepted and no seat reserved. If a seat opens, requests reopen for new people; pending requests are never auto-promoted and there is no waitlist.</p>'+
+    pending.map(function(r){
+    var m=findMeetup(r.meetup_id),full=m&&isFull(m),closed=m&&(isCancelled(m)||isEnded(m)||isStarted(m));
+    return reqRow(r,'<div class="row" style="margin-top:12px">'+
+     (closed?'<button class="btn terra grow" disabled>'+(isCancelled(m)?"Meetup cancelled":isEnded(m)?"Meetup ended":"Started — closed")+'</button>':
+      full?'<button class="btn terra grow" disabled>Meetup full — cannot accept</button>':
+      '<button class="btn terra grow" onclick="decideRequest(\''+qid(r.id)+'\',\'approved\',this)">Accept</button>')+
+     '<button class="btn ghost grow" onclick="decideRequest(\''+qid(r.id)+'\',\'rejected\',this)">Decline</button></div>')}).join("")
+   :'<div class="card empty-state"><b>No pending requests.</b><p class="mut small">When someone requests to join your meetup, they appear here and you get a notification.</p></div>')+
+  (reconfirming.length?'<h3 class="sec">Waiting to reconfirm</h3>'+
+   '<p class="mut small">Material details changed. Their seat stays reserved until the deadline shown, but the new exact spot and chat are paused until they reconfirm or leave. After the deadline: Expired — seat released.</p>'+
+   reconfirming.map(function(r){return reqRow(r,"")}).join(""):"")+
+  '<h3 class="sec">Accepted participants</h3>'+
+  (approved.length?approved.map(function(r){
+    return reqRow(r,'<div class="row" style="margin-top:12px">'+
+     '<button class="btn ghost grow" onclick="openChatFor(\''+qid(r.meetup_id)+'\')">Open chat</button>'+
+     '<button class="btn ghost grow" onclick="removeParticipant(\''+qid(r.meetup_id)+'\',\''+qid(r.user_id)+'\',this)">Remove</button></div>')}).join("")
+   :'<p class="mut small">Nobody accepted yet. Accepted participants will be listed here.</p>')+
+  (history.length?'<h3 class="sec">Declined, removed, left or expired</h3>'+
+   history.map(function(r){return reqRow(r,"")}).join(""):"")+
+  '<h3 class="sec">Your meetups</h3>'+
+  (mine.length?mine.map(function(m){
+    return '<div class="card meet-card"><div class="row wrap"><span class="tag">'+esc(m.category)+"</span>"+statusTag(m)+"</div>"+
+     '<div class="meet-title">'+esc(m.title)+"</div>"+
+     '<div class="mut small">'+esc(fmtWhen(m))+" · "+esc(m.neighbourhood)+"</div>"+seatHTML(m)+
+     '<div class="row" style="margin-top:12px"><button class="btn ghost grow" onclick="openDetail(\''+qid(m.id)+'\')">Details</button>'+
+     (isCancelled(m)||isEnded(m)?"":
+      '<button class="btn ghost grow" onclick="openCreate(\''+qid(m.id)+'\')">Edit</button>'+
+      '<button class="btn ghost grow" onclick="cancelMeetup(\''+qid(m.id)+'\')">Cancel</button>')+
+     "</div></div>"}).join("")
+   :'<div class="card empty-state"><b>You have not hosted yet.</b><p class="mut small">Create a small meetup in your neighbourhood — coffee, a walk, a book club.</p></div>')}
+function removeParticipant(meetupId,userId,btn){requireBackend()}
+function decideRequest(requestId,decision,btn){requireBackend()}
+function meetupMiniRow(m){
+ return '<button class="listrow" onclick="openDetail(\''+qid(m.id)+'\')">'+avatarHTML(m.title,"sm")+
+  '<span class="grow"><b>'+esc(m.title)+'</b><br><span class="mut small">'+
+  esc(fmtWhen(m))+" · "+esc(m.neighbourhood)+"</span></span>"+statusTag(m)+"</button>"}
+function pageProfile(){
+ if(!state.user){$("pageBody").innerHTML=guestGate("Profile","Log in to see your profile and meetups.");return}
+ var p=state.profile||{};
+ var hosted=state.meetups.filter(isHost);
+ var myMeetups=state.meetups.filter(function(m){return !isHost(m)&&myStatus(m)});
+ var upcoming=state.meetups.filter(function(m){
+  return (isApproved(m)||effectiveMyStatus(m)==="reconfirm")&&!isEnded(m)&&!isCancelled(m)});
+ var past=state.meetups.filter(function(m){
+  return (isApproved(m)||effectiveMyStatus(m)==="reconfirm")&&(isEnded(m)||isCancelled(m))});
+ var attended=Object.keys(state.myRequests).filter(function(k){
+   return state.myRequests[k].status==="approved"}).length;
+ var interests=p.interests||[];
+ $("pageBody").innerHTML='<h2 class="title">Profile</h2>'+loadErrorHTML()+
+  '<div class="card"><div class="row">'+avatarHTML(myName(),"lg")+
+  '<div class="grow"><b style="font-size:20px">'+esc(myName())+"</b>"+
+  '<div class="mut small">'+esc((p.neighbourhood||p.area||"Bengaluru"))+", Bengaluru</div>"+
+  (p.bio?'<div class="mut small" style="margin-top:4px">'+esc(p.bio)+"</div>":"")+"</div></div>"+
+  (interests.length?'<div class="wrap" style="margin-top:14px">'+
+    interests.map(function(i){return '<span class="tag">'+esc(i)+"</span>"}).join("")+"</div>":"")+
+  '<div class="facts"><div><dt>Hosted</dt><dd><span class="stat">'+hosted.length+"</span></dd></div>"+
+  '<div><dt>Confirmed meetups</dt><dd><span class="stat">'+attended+"</span></dd></div></div>"+
+  '<button class="btn ghost block" onclick="editProfile()">Edit profile</button></div>'+
+  '<h3 class="sec">Your requests</h3>'+
+  (myMeetups.length?myMeetups.map(meetupMiniRow).join(""):
+   '<p class="mut small">No requests yet. Request sent, Accepted, Declined, Withdrawn, Removed, Expired/seat released, full, cancelled and ended states will stay visible here.</p>')+
+  '<h3 class="sec">Upcoming</h3>'+
+  (upcoming.length?upcoming.map(meetupMiniRow).join(""):'<p class="mut small">Nothing upcoming. Discover a meetup or host your own.</p>')+
+  '<h3 class="sec">Hosted by you</h3>'+
+  (hosted.length?hosted.map(meetupMiniRow).join(""):'<p class="mut small">You have not hosted a meetup yet.</p>')+
+  '<button class="btn terra block" style="margin-top:12px" onclick="openCreate()">+ Create a meetup</button>'+
+  '<h3 class="sec">Past</h3>'+
+  (past.length?past.map(meetupMiniRow).join(""):'<p class="mut small">Past and cancelled meetups will appear here. Their chats stay closed.</p>')}
+function editProfile(){
+ state.page="editprofile";var p=state.profile||{};state.myInterests=(p.interests||[]).slice();
+ $("pageBody").innerHTML='<h2 class="title">Edit profile</h2>'+
+  '<label for="pfName">Name</label><input id="pfName" maxlength="40" value="'+esc(myName())+'">'+
+  '<label for="pfBio">Short bio</label><textarea id="pfBio" maxlength="240">'+esc(p.bio||"")+"</textarea>"+
+  '<label for="pfArea">Neighbourhood</label><input id="pfArea" maxlength="60" value="'+esc(p.neighbourhood||p.area||"")+'">'+
+  '<h3 class="sec">Interests (pick at least 2)</h3><div class="wrap" id="pfInterests"></div>'+
+  (adultAttested()?"":'<label class="checkrow"><input type="checkbox" id="pfAge"><span>I am 18 or older, and I agree to the Terms and Privacy Policy.</span></label>')+
+  '<div class="err" id="pfErr" role="alert"></div>'+
+  '<div class="thumbbar"><button class="btn terra block" id="pfBtn" onclick="saveProfile()">Save profile</button></div>';
+ renderInterestChips("pfInterests");go("page")}
+function saveProfile(){requireBackend()}
+function pageNotifications(){
+ if(!state.user){$("pageBody").innerHTML=guestGate("Notifications","Log in to see your notifications.");return}
+ var list=state.notifications;
+ $("pageBody").innerHTML='<h2 class="title">Notifications</h2>'+loadErrorHTML()+
+  (list.length?'<button class="btn ghost sm" onclick="markAllRead(this)">Mark all read</button>':"")+
+  (list.length?list.map(function(n){
+    var unread=!n.is_read&&!n.read_at;
+    return '<button class="listrow" onclick="openNotification(\''+qid(n.id)+'\',\''+qid(n.meetup_id||"")+'\')">'+
+     '<span class="avatar sm">'+(unread?"✦":"○")+'</span><span class="grow"><b>'+esc(n.title||"Update")+"</b>"+
+     (n.body?'<br><span class="mut small">'+esc(n.body)+"</span>":"")+
+     '<br><span class="mut small">'+esc(fmtTime(n.created_at))+"</span></span>"+
+     (unread?'<span class="badge">new</span>':"")+"</button>"}).join("")
+   :(state.loadError?"":'<div class="card empty-state"><b>No notifications yet.</b>'+
+    '<p class="mut small">Request decisions, new join requests and cancellations will appear here.</p></div>'))}
+
+function openNotification(id,meetupId){requireBackend()}
+function markAllRead(btn){requireBackend()}
+function pageSettings(){
+ var blockedIds=Object.keys(state.blocks);
+ $("pageBody").innerHTML='<h2 class="title">Settings</h2>'+(BACKEND_READY?"":pendingBannerHTML())+
+  '<button class="listrow" onclick="openPage(\'profile\')"><span class="avatar sm">◉</span><span class="grow"><b>Profile</b><br><span class="mut small">Name, bio, neighbourhood, interests</span></span><span>›</span></button>'+
+  '<button class="listrow" onclick="openPage(\'notifications\')"><span class="avatar sm"><svg class="glyph" style="color:#140E02" aria-hidden="true"><use href="#g-bell"></use></svg></span><span class="grow"><b>Notifications</b><br><span class="mut small">Requests, acceptances, cancellations</span></span><span>›</span></button>'+
+  '<button class="listrow" onclick="openSheet(\'legal\')"><span class="avatar sm">§</span><span class="grow"><b>Legal &amp; Help</b><br><span class="mut small">Terms, privacy, safety, support</span></span><span>›</span></button>'+
+  '<h3 class="sec">Blocked people</h3>'+
+  (blockedIds.length?blockedIds.map(function(id){
+    return '<div class="listrow">'+avatarHTML(profileName(id),"sm")+
+     '<span class="grow"><b>'+esc(profileName(id))+'</b></span>'+
+     '<button class="btn ghost sm" onclick="unblock(\''+qid(id)+'\',this)">Unblock</button></div>'}).join("")
+   :'<p class="mut small">You have not blocked anyone.</p>')+
+  '<h3 class="sec">Account</h3>'+
+  (state.user?
+   '<button class="btn ghost block" onclick="logout()">Log out</button>'+
+   '<p class="mut small" style="margin-top:12px">Account deletion removes your profile, requests and messages according to the privacy policy. '+
+   'It switches on with the backend’s deletion function — until then, contact support from Legal &amp; Help and we will delete your data manually.</p>'+
+   '<button class="btn ghost block" disabled>Delete account (backend setup pending)</button>'
+   :'<button class="btn terra block" onclick="go(\'login\')">Log in</button>')}
+
+/* ---------- legal & help (one grouped entry) ---------- */
+function openSheet(kind){
+ if(kind==="legal"){
+  openSheetHTML('<h2 class="title">Legal &amp; Help</h2>'+
+   '<div class="minirow" style="justify-content:flex-start">'+
+   '<button onclick="openSheet(\'terms\')">Terms</button>'+
+   '<button onclick="openSheet(\'privacypolicy\')">Privacy Policy</button>'+
+   '<button onclick="openSheet(\'safety\')">Safety</button>'+
+   '<button onclick="openSheet(\'help\')">Help &amp; support</button></div>'+
+   '<p class="mut">Tribe is for adults (18+). Meetups are free. The exact meeting point and group chat are private to the host and accepted participants.</p>');return}
+ if(kind==="terms"){
+  openSheetHTML('<h2 class="title">Terms</h2><div class="policy-box">'+
+   '<p><b>1. Who can use Tribe.</b> Adults aged 18 or older, starting in Bengaluru, India.</p>'+
+   '<p><b>2. Free meetups.</b> Hosting and joining are free. No tickets, tokens or payments on Tribe. You pay for your own food, travel and purchases at a meetup.</p>'+
+   '<p><b>3. Host approval.</b> Every meetup requires host approval. Hosts may accept or reject requests and may cancel a meetup.</p>'+
+   '<p><b>4. Respect.</b> No harassment, spam, scams or unsafe behaviour. Report and block tools are available on every meetup.</p>'+
+   '<p><b>5. Your responsibility.</b> Meet in public places, tell someone where you are going, and use your judgement. In an emergency call 112.</p>'+
+   '<p class="mut small">Final legal text to be confirmed before public launch.</p></div>');return}
+ if(kind==="privacypolicy"){
+  openSheetHTML('<h2 class="title">Privacy Policy</h2><div class="policy-box">'+
+   '<p><b>What is public:</b> your name, initials, bio, neighbourhood, interests, and meetup title, category, time, neighbourhood and description.</p>'+
+   '<p><b>What is private:</b> the exact meeting point and group chat — visible only to the host and accepted participants, enforced by private-access rules.</p>'+
+   '<p><b>Chats close</b> when a meetup ends or is cancelled. Closed chats are retained for a limited period for safety and moderation, then deleted.</p>'+
+   '<p><b>Your data:</b> you can edit your profile anytime and request account deletion from Settings.</p>'+
+   '<p class="mut small">Final legal text and grievance contact to be confirmed before public launch.</p></div>');return}
+ if(kind==="safety"){
+  openSheetHTML('<h2 class="title">Safety</h2>'+
+   '<p class="mut">Meet in a public place, keep the first meetup in a group, tell a friend where you are going, and trust your instincts — you can leave anytime.</p>'+
+   '<p class="mut">Use Report and Block on any meetup. Hosts approve every participant before the exact spot is shared.</p>'+
+   '<a class="btn red block" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="tel:112">Emergency? Call 112</a>');return}
+ if(kind==="help"){
+  openSheetHTML('<h2 class="title">Help &amp; support</h2>'+
+   '<details><summary>Is Tribe really free?</summary><p class="mut">Yes. Free to join, free to host. No tickets, no tokens. You only pay for your own coffee, food or travel.</p></details>'+
+   '<details><summary>Why can’t I see the exact location?</summary><p class="mut">For safety, only the neighbourhood is public. The exact spot and group chat open after the host accepts your request.</p></details>'+
+   '<details><summary>What happens when a meetup ends or is cancelled?</summary><p class="mut">Requests stop, the exact spot is hidden, and the group chat closes immediately for new messages.</p></details>'+
+   '<details><summary>What if the host changes material details?</summary><p class="mut">If the date, time, area, exact address or private instructions change — even fixing a typo in the exact address — your seat stays reserved until the earlier of 24 hours or meetup start, but the new exact spot and chat stay hidden until you reconfirm or leave. After the deadline, your state becomes Expired and the seat is released. If the meetup starts in less than 2 hours, material edits are rejected instead: the host must keep the original details or cancel and create a new meetup.</p></details>'+
+   '<details><summary>Is there a waitlist?</summary><p class="mut">No. When a meetup is full, requests close. If a seat opens before the meetup starts, requests reopen for new people; pending requests are not promoted automatically.</p></details>'+
+   '<details><summary>How do I host?</summary><p class="mut">Tap + Create, add the details and exact spot, publish, then approve requests from your Host dashboard.</p></details>'+
+   '<p class="mut small" style="margin-top:14px">Support contact will be published here at launch.</p>');return}}
+
+/* ---------- onboarding interests ---------- */
+function renderInterestChips(elId){
+ var el=$(elId);if(!el)return;
+ el.innerHTML=INTERESTS.map(function(i){
+  var sel=state.myInterests.indexOf(i)>-1;
+  return '<button class="chip'+(sel?" sel":"")+'" aria-pressed="'+sel+
+   '" onclick="toggleInterest(\''+i+"','"+elId+'\')">'+i+"</button>"}).join("")}
+function toggleInterest(i,elId){
+ var k=state.myInterests.indexOf(i);
+ if(k>-1)state.myInterests.splice(k,1);else state.myInterests.push(i);
+ renderInterestChips(elId)}
+function renderOnboard(){renderInterestChips("obInterests");
+ var age=$("obAge");
+ if(age){age.checked=adultAttested()||!!pendingAdultAttestation();
+  age.disabled=adultAttested()}}
+function finishOnboard(){requireBackend()}
+
+/* ---------- init ---------- */
+function renderAll(){renderDiscover();renderChats();syncIdentity();
+ ["landingBanner","loginBanner","signupBanner","resetBanner"].forEach(setBanner);
+ $("promoStatus").textContent=
+  "Backend setup pending — Tribe is not online yet. This is a view-only preview; no sample data is shown as real.";
+ ["loginBtn","signupBtn","resetBtn","onboardBtn"].forEach(function(id){
+  var b=$(id);if(b)b.disabled=!BACKEND_READY})}
+function init(){
+ renderAll();decorateHeadings();
+ if(!navigator.onLine)
+  showConnNotice("You are offline. Tribe will reconnect when your internet returns.")}
+
+init();
+</script></body></html>

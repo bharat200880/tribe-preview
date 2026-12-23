@@ -4,7 +4,7 @@
 <meta name="description" content="Tribe — free, small in-person meetups in Bengaluru. Discover a meetup, request to join, and chat once the host accepts you.">
 <link rel="icon" href="data:,"><title>Tribe — Discover. Request. Meet.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0}html{background:#000}
 :root{
@@ -13,12 +13,12 @@
  --hammer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.32' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 0.85 0 0 0 0 0.45 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
  --brush:repeating-linear-gradient(115deg,rgba(255,246,216,.13) 0 2px,transparent 2px 5px);
  --gold-hi:#FFF3C4;--gold-pale:#F3D98B;--gold:#D4AF37;--gold-mid:#A97B1F;--bronze:#8A5F14;
- --ink:#F7EBC8;--mut:#D8BE82;--hair:rgba(212,175,55,.28);--r:18px}
-body{font-family:"DM Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.6;color:var(--ink);
+ --ink:#FFFDF8;--mut:#DDBB66;--hair:rgba(212,175,55,.28);--r:18px}
+body{font-family:"DM Sans",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);
  background:radial-gradient(900px 520px at 50% -12%,rgba(212,175,55,.13),transparent 60%),#000;
  font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased;
  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}em,i{font-style:normal}button{cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
 ::placeholder{color:#A98F52}::selection{background:#D4AF37;color:#140E02}a{color:var(--gold-pale)}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
  outline:3px solid var(--gold-pale);outline-offset:3px;box-shadow:0 0 0 6px rgba(212,175,55,.35)}
@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 .promo{display:none;padding:56px 48px;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 8%,rgba(212,175,55,.18),transparent 48%),#000;color:var(--ink);border:1px solid rgba(212,175,55,.4)}
 .promo>*{position:relative;z-index:1}
 .promo h1{font-family:"Playfair Display",serif;font-size:68px;line-height:.95;margin:18px 0}
-.promo p{font-size:18px;line-height:1.6;color:#E8D5A0;max-width:46ch}
+.promo p{font-size:19px;line-height:1.55;color:#E6C87A;max-width:46ch}
 .app{background:radial-gradient(760px 420px at 50% -8%,rgba(212,175,55,.12),transparent 62%),#000;position:relative;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
 .app::before,.promo::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='.15' stroke-width='1.4'%3E%3Ccircle cx='34' cy='34' r='7'/%3E%3Cpath d='M34 18v6M34 44v6M18 34h6M44 34h6M23 23l4 4M41 41l4 4M45 23l-4 4M27 41l-4 4'/%3E%3Cpath d='M148 128a15 15 0 1 1-13-20 12 12 0 1 0 13 20Z' stroke='%23F3D98B' stroke-opacity='.13'/%3E%3Cpath d='M118 44q14-11 28 0-14 11-28 0Z'/%3E%3Ccircle cx='132' cy='44' r='4.5'/%3E%3Ccircle cx='52' cy='150' r='13' stroke='%23F3D98B' stroke-opacity='.12'/%3E%3Cpath d='M52 143l1.6 4.4L58 149l-4.4 1.6L52 155l-1.6-4.4L46 149l4.4-1.6Z' fill='%23D4AF37' fill-opacity='.17' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
@@ -41,7 +41,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 .screen::-webkit-scrollbar-thumb,.sheet::-webkit-scrollbar-thumb,.drawer::-webkit-scrollbar-thumb{background:rgba(212,175,55,.45);border-radius:99px}
 .serif{font-family:"Playfair Display",serif}.mut{color:var(--mut);line-height:1.55}.small{font-size:14px;letter-spacing:.01em}
 .logo{font-family:"Playfair Display",serif;font-weight:800;font-size:30px;filter:drop-shadow(0 0 14px rgba(212,175,55,.35))}
-.logo,.promo h1,.hero h2,.meet-title,.stat{background-image:var(--hammer),var(--foil);background-size:180px 180px,cover;
+.logo,.promo h1,.hero h2,.meet-title{background-image:var(--hammer),var(--foil);background-size:180px 180px,cover;
  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .logo-sym{display:inline-grid;place-items:center;margin-left:3px;color:var(--gold-pale);-webkit-text-fill-color:var(--gold-pale)}
 .logo-sym .glyph{width:.62em;height:.62em;color:var(--gold-pale)}
@@ -50,11 +50,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 .symrow{display:inline-flex;gap:14px;align-items:center}
 .symrow .glyph{width:19px;height:19px;color:var(--gold-pale);filter:drop-shadow(0 0 8px rgba(212,175,55,.55))}
 .symrow .glyph:nth-child(2){color:var(--gold)}
-h2.title{font-family:"Playfair Display",serif;font-weight:600;font-size:34px;line-height:1.08;letter-spacing:-.015em;margin:6px 0 8px;color:var(--ink);display:flex;align-items:center;gap:9px}
+h2.title{font-family:"Playfair Display",serif;font-weight:800;font-size:41px;line-height:1.08;letter-spacing:-.015em;margin:6px 0 8px;color:var(--ink);display:flex;align-items:center;gap:9px}
 h2.title .glyph{width:19px;height:19px;color:var(--gold-pale)}
-h3.sec{font-family:"Playfair Display",serif;font-weight:600;font-size:22px;margin:26px 0 12px;color:var(--ink);display:flex;align-items:center;gap:9px}
+h3.sec{font-family:"Playfair Display",serif;font-weight:800;font-size:25px;margin:26px 0 12px;color:var(--ink);display:flex;align-items:center;gap:9px}
 h3.sec .glyph{color:var(--gold)}p{line-height:1.62}
-.lede{font-size:17.5px;line-height:1.6;color:#F1DFAE;max-width:36ch}
+.lede{font-size:19px;line-height:1.55;color:var(--gold-pale);max-width:38ch}
 .btn{border-radius:999px;padding:12px 20px;font-size:15.5px;font-weight:800;position:relative;overflow:hidden;
  background-image:var(--hammer),var(--foil-dark);background-size:180px 180px,cover;background-color:#141003;
  color:var(--gold-pale);border:1px solid rgba(212,175,55,.55);box-shadow:inset 0 1px 0 rgba(255,243,196,.25);
@@ -64,7 +64,7 @@ h3.sec .glyph{color:var(--gold)}p{line-height:1.62}
  box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 24px rgba(212,175,55,.32),inset 0 1px 0 rgba(255,255,255,.65)}
 .btn.terra:hover{background-color:#E9CF8A}
 .btn.ghost{background:rgba(0,0,0,.55);background-image:none;color:var(--gold-pale);border:1px solid rgba(212,175,55,.5);box-shadow:none;min-height:44px;font-size:15px}
-.btn.block{width:100%;padding:16px 22px;font-size:17px;min-height:54px;font-weight:900}
+.btn.block{width:100%;padding:16px 22px;font-size:18px;min-height:58px;font-weight:900}
 .btn.sm{padding:10px 16px;font-size:14.5px;min-height:44px}
 .btn:disabled{opacity:.45;cursor:not-allowed}.btn[aria-busy="true"]{opacity:.85;pointer-events:none}
 .btn:active,.chip:active{transform:scale(.97)}
@@ -76,9 +76,12 @@ h3.sec .glyph{color:var(--gold)}p{line-height:1.62}
 .card{position:relative;background-image:var(--hammer),linear-gradient(150deg,rgba(212,175,55,.14),rgba(212,175,55,.04) 48%,rgba(138,95,20,.13));
  background-size:180px 180px,cover;background-color:#0A0803;border:1px solid rgba(212,175,55,.38);
  border-radius:var(--r);padding:19px;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,243,196,.22),0 10px 26px rgba(0,0,0,.6)}
-.meet-card{margin-bottom:14px}
-.meet-title{font-family:"Playfair Display",serif;font-weight:600;font-size:25px;line-height:1.14;letter-spacing:-.01em;margin:12px 0 6px}
-.tag{display:inline-block;background:rgba(212,175,55,.10);border:1px solid rgba(212,175,55,.45);color:var(--gold-pale);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800}
+.meet-card{margin-bottom:16px}
+.meet-card:nth-of-type(even){margin-left:16px;border-radius:26px}
+.meet-card:nth-of-type(odd){margin-right:16px}
+.meet-card:nth-of-type(even) .meet-title{font-size:31px}
+.meet-title{font-family:"Playfair Display",serif;font-weight:600;font-size:28px;line-height:1.14;letter-spacing:-.01em;margin:12px 0 6px}
+.tag{display:inline-block;background:rgba(212,175,55,.10);border:1px solid rgba(212,175,55,.45);color:var(--gold-pale);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800}
 .free-tag{background:rgba(212,175,55,.16);border-color:rgba(243,217,139,.6);color:var(--gold-hi)}
 .tag.action{background:rgba(212,175,55,.22);border-color:var(--gold-hi);color:var(--gold-hi)}
 .privacy-boundary{border:1px solid rgba(212,175,55,.45);border-radius:var(--r);padding:14px 16px;margin:14px 0;background:rgba(0,0,0,.45)}
@@ -105,15 +108,14 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
 .listrow{display:flex;gap:11px;align-items:center;min-height:44px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--hair);padding:15px 2px;color:var(--ink)}
 .listrow:last-child{border-bottom:0}.listrow:hover{background:rgba(212,175,55,.06)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:16px 0;padding:16px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.facts dt{font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#C9B078;margin-bottom:3px}
-.facts dd{margin:0;font-weight:700;line-height:1.4;color:var(--ink)}
+.facts dt{font-size:14px;font-weight:800;color:var(--gold);margin-bottom:3px}
+.facts dd{margin:0;font-weight:700;font-size:17.5px;line-height:1.4;color:var(--ink)}
 @media(max-width:420px){.facts{grid-template-columns:1fr}}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:32px 26px;color:var(--ink);
  background-image:var(--hammer),radial-gradient(circle at 90% 0,rgba(212,175,55,.34),transparent 50%),linear-gradient(150deg,#141003,#000 72%);
  background-size:180px 180px,cover,cover;background-color:#000;border:1px solid rgba(212,175,55,.5)}
-.hero h2{font-family:"Playfair Display",serif;font-size:46px;line-height:1.04;letter-spacing:-.015em;margin:10px 0}
-.hero p{font-size:17.5px;line-height:1.6;color:#E8D5A0;max-width:34ch}
-.stat{font-family:"Playfair Display",serif;font-size:36px;font-weight:800}
+.hero h2{font-family:"Playfair Display",serif;font-weight:800;font-size:50px;line-height:1.04;letter-spacing:-.015em;margin:10px 0}
+.hero p{font-size:18.5px;line-height:1.55;color:#E6C87A;max-width:34ch}
 .seatline{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-weight:800;font-size:14.5px}
 .seatbar{flex:1;height:8px;border-radius:99px;background:rgba(212,175,55,.18);overflow:hidden}
 .seatbar i{display:block;height:100%;border-radius:99px;background-image:var(--foil);background-size:cover}
@@ -122,7 +124,8 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
 .rsvp-status{font-weight:800;margin:12px 0 0;min-height:24px;color:var(--gold-hi)}
 .banner{border:1px solid rgba(243,217,139,.6);background:rgba(212,175,55,.12);border-radius:var(--r);padding:14px 16px;margin:14px 0;color:var(--ink)}
 .banner b{color:var(--gold-hi)}
-.empty-state{text-align:left}.empty-state b{font-size:18px}
+.empty-state{text-align:left}.empty-state b{font-size:21px;line-height:1.3}
+.brandline{margin:16px 0 2px}
 .thumbbar{position:sticky;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;margin-top:18px;padding:10px;border-radius:22px;
  background:rgba(0,0,0,.78);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
  border:1px solid rgba(212,175,55,.5);box-shadow:0 16px 36px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,243,196,.30)}
@@ -155,9 +158,9 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:p
  background-image:var(--hammer),var(--brush),var(--foil);background-size:180px 180px,cover,cover;background-color:#D4AF37;
  border:1px solid var(--gold-hi);box-shadow:0 5px 14px rgba(0,0,0,.28),0 0 18px rgba(212,175,55,.45),inset 0 1px 0 rgba(255,255,255,.8);
  transition:left .16s ease-out,width .16s ease-out}
-.tabs button{flex:1;border:0;background:transparent;color:#C9B078;border-radius:999px;min-height:44px;padding:3px 2px 2px;gap:0;line-height:1;
+.tabs button{flex:1;border:0;background:transparent;color:#DDBB66;border-radius:999px;min-height:44px;padding:3px 2px 2px;gap:0;line-height:1;
  font-weight:800;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;transition:color .14s ease-out}
-.tabs button .ti{font-size:15px;line-height:1}.tabs button .tl{font-size:9px;letter-spacing:.02em;display:flex;align-items:center;gap:3px}
+.tabs button .ti{font-size:15px;line-height:1}.tabs button .tl{font-size:10px;letter-spacing:.02em;display:flex;align-items:center;gap:3px}
 .tabs button .ti,.tabs button .tl{transition:transform .16s ease-out}
 .tabs button.sel{color:#140E02}
 .tabs button.sel .badge{background:#140E02;background-image:none;color:var(--gold-pale)}
@@ -229,7 +232,7 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:p
  92.5%{opacity:.75;transform:translate(-2px,1px);clip-path:inset(16% 0 58% 0)}
  94.5%{opacity:.5;transform:translate(1px,0);clip-path:inset(42% 0 24% 0)}}
 @media(max-width:520px){.screen{padding:20px 18px calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- h2.title{font-size:30px}.hero h2{font-size:38px}.meet-title{font-size:23px}.card{padding:17px}}
+ h2.title{font-size:35px}.hero h2{font-size:41px}.meet-title{font-size:25px}.meet-card:nth-of-type(even) .meet-title{font-size:27px}.card{padding:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
  .glitch::before,.glitch::after{display:none}.btn:active,.chip:active{transform:none}}
 @media(prefers-reduced-transparency:reduce){.tabs,.drawer,.chatbar,.thumbbar,.sheet,.topbar{background:#0A0803;-webkit-backdrop-filter:none;backdrop-filter:none}}
@@ -274,12 +277,12 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 </defs></svg>
 <div class="shell">
 <aside class="promo"><div class="logo">Tribe<span class="logo-sym"><svg class="glyph lg" aria-hidden="true"><use href="#g-sun"></use></svg></span></div>
-<h1>Discover.<br>Request.<br><em>Meet.</em></h1>
-<p>Small, free, in-person meetups hosted by real people near you in Bengaluru. Request to join — the exact spot and group chat open only once the host accepts you.</p>
-<dl class="facts"><div><dt>How it works</dt><dd>Discover → Request → Get accepted → Meet</dd></div>
-<div><dt>Where</dt><dd>Your neighbourhood — Bengaluru first</dd></div>
-<div><dt>Cost</dt><dd>Free to join, free to host. Always.</dd></div>
-<div><dt>Safety</dt><dd>Host approval, private location, block &amp; report</dd></div></dl>
+<h1>Discover.<br>Request.<br>Meet.</h1>
+<p>Tribe is free. Small in-person meetups in Bengaluru, hosted by real people. Request to join — the exact spot and group chat open only after the host accepts you.</p>
+<dl class="facts"><div><dt>Cost</dt><dd>Free to join. Free to host.</dd></div>
+<div><dt>How it works</dt><dd>Discover → Request → Host accepts → Meet</dd></div>
+<div><dt>Where</dt><dd>Bengaluru, your neighbourhood first</dd></div>
+<div><dt>Safety</dt><dd>Host approval. Exact spot stays private.</dd></div></dl>
 <p class="small" id="promoStatus" style="margin-top:28px"></p></aside>
 
 <main class="app" id="app">
@@ -292,58 +295,58 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 <!-- LANDING -->
 <section class="screen" id="scr-landing"><button class="back" onclick="go('splash')">← Back</button>
 <div class="hero"><div><span class="symrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#g-sun"></use></svg><svg class="glyph" aria-hidden="true"><use href="#g-moon"></use></svg><svg class="glyph" aria-hidden="true"><use href="#g-eye"></use></svg></span></div>
-<h2>Your people are already nearby.</h2><p>New to Bengaluru, or just new to your area? Join a small meetup this week and leave with familiar faces.</p>
-<div class="row" style="margin-top:16px"><span class="tag" id="landCount"></span><span class="tag">Bengaluru first</span></div></div>
+<div class="logo brandline">Tribe</div><h2>Meet people near you, in person.</h2><p>Tribe lists small free meetups in Bengaluru. Request to join — the host accepts you before the exact spot or chat opens.</p>
+<div class="row" style="margin-top:16px"><span class="tag free-tag">Free</span><span class="tag">Bengaluru</span><span class="tag">18+</span></div></div>
 <div id="landingBanner"></div>
 <dl class="facts">
-<div><dt>How it works</dt><dd>Discover a card, request to join, host accepts</dd></div>
-<div><dt>Cost</dt><dd>Free to join and host — no tickets, no tokens</dd></div>
-<div><dt>Private by design</dt><dd>Exact spot &amp; chat only after acceptance</dd></div>
-<div><dt>Safety</dt><dd>Host approval, block &amp; report</dd></div></dl>
-<div class="thumbbar"><button class="btn terra block" onclick="go('signup')">Create free account</button>
-<button class="textlink" onclick="go('login')">I already have an account</button></div></section>
+<div><dt>Cost</dt><dd>Free. No tickets, no tokens.</dd></div>
+<div><dt>How it works</dt><dd>Pick a meetup, request, host accepts</dd></div>
+<div><dt>Private</dt><dd>Exact spot &amp; chat only after acceptance</dd></div>
+<div><dt>Safety</dt><dd>Block &amp; report on every meetup</dd></div></dl>
+<div class="thumbbar"><button class="btn terra block" onclick="go('signup')">Create my free account</button>
+<button class="textlink" onclick="go('login')">I already have an account — log in</button></div></section>
 
 <!-- LOGIN -->
 <section class="screen" id="scr-login"><button class="back" onclick="go('landing')">← Back</button>
-<h2 class="title">Welcome back</h2><p class="mut">Log in to discover meetups near you.</p>
+<div class="logo brandline">Tribe</div><h2 class="title">Log in to Tribe</h2><p class="lede">See free meetups near you, your requests and your chats.</p>
 <div id="loginBanner"></div>
 <label for="liEmail">Email</label><input id="liEmail" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="liErr">
 <label for="liPass">Password</label><input id="liPass" type="password" placeholder="Your password" autocomplete="current-password" aria-describedby="liErr">
 <div class="err" id="liErr" role="alert"></div>
-<div class="thumbbar"><button class="btn terra block" id="loginBtn" onclick="doLogin()">Log in</button></div>
+<div class="thumbbar"><button class="btn terra block" id="loginBtn" onclick="doLogin()">Log in to Tribe</button></div>
 <button class="textlink" onclick="go('reset')">Forgot password?</button>
 <p class="mut small" style="text-align:center">New here? <a href="#" onclick="go('signup');return false" style="font-weight:800">Create an account</a></p></section>
 
 <!-- SIGNUP (email + password, verification by email) -->
 <section class="screen" id="scr-signup"><button class="back" onclick="go('landing')">← Back</button>
-<h2 class="title">Join Tribe</h2><p class="lede">Free to join, free to host. We email you a verification link to confirm your account.</p>
+<div class="logo brandline">Tribe</div><h2 class="title">Join Tribe — free</h2><p class="lede">Request small meetups near you, or host your own. Free either way. We email you a verification link.</p>
 <div id="signupBanner"></div>
 <label for="suName">Your name</label><input id="suName" placeholder="e.g. Bharat" maxlength="40" autocomplete="name" aria-describedby="suErr">
 <label for="suEmail">Email</label><input id="suEmail" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="suErr">
 <label for="suPass">Password</label><input id="suPass" type="password" placeholder="At least 8 characters" autocomplete="new-password" aria-describedby="suErr">
 <label class="checkrow"><input type="checkbox" id="suAge"><span>I am 18 or older, and I agree to the <a href="#" onclick="openSheet('terms');return false">Terms</a> and <a href="#" onclick="openSheet('privacypolicy');return false">Privacy Policy</a>.</span></label>
 <div class="err" id="suErr" role="alert"></div>
-<div class="thumbbar"><button class="btn terra block" id="signupBtn" onclick="doSignup()">Create free account</button></div>
+<div class="thumbbar"><button class="btn terra block" id="signupBtn" onclick="doSignup()">Create my free account</button></div>
 <p class="mut small" style="text-align:center">Already have an account? <a href="#" onclick="go('login');return false" style="font-weight:800">Log in</a></p></section>
 
 <!-- PASSWORD RESET -->
 <section class="screen" id="scr-reset"><button class="back" onclick="go('login')">← Back</button>
-<h2 class="title">Reset password</h2><p class="mut">Enter your account email and we will send you a secure reset link.</p>
+<div class="logo brandline">Tribe</div><h2 class="title">Reset your password</h2><p class="lede">Enter your email. We send you a reset link.</p>
 <div id="resetBanner"></div>
 <label for="rsEmail">Email</label><input id="rsEmail" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="rsErr">
 <div class="err" id="rsErr" role="alert"></div>
 <div class="thumbbar"><button class="btn terra block" id="resetBtn" onclick="doReset()">Email me a reset link</button></div></section>
 
 <!-- PROFILE SETUP -->
-<section class="screen" id="scr-onboard"><h2 class="title">Make Tribe yours</h2>
-<p class="lede">A short profile helps hosts decide who to accept. Initials only — no photos needed.</p>
+<section class="screen" id="scr-onboard"><div class="logo brandline">Tribe</div><h2 class="title">Your Tribe profile</h2>
+<p class="lede">Hosts see this when you request to join. Initials only — no photo needed.</p>
 <label for="obNick">What should people call you?</label><input id="obNick" placeholder="e.g. Bharat" maxlength="40" aria-describedby="obErr">
 <label for="obBio">Short bio</label><textarea id="obBio" maxlength="240" placeholder="New to Indiranagar, here for coffee and book clubs."></textarea>
 <label for="obArea">Neighbourhood</label><input id="obArea" placeholder="e.g. Indiranagar" maxlength="60">
 <h3 class="sec">Pick at least 2 interests</h3><div class="wrap" id="obInterests"></div>
 <label class="checkrow"><input type="checkbox" id="obAge"><span>I am 18 or older, and I agree to the <a href="#" onclick="openSheet('terms');return false">Terms</a> and <a href="#" onclick="openSheet('privacypolicy');return false">Privacy Policy</a>.</span></label>
 <div class="err" id="obErr" role="alert"></div>
-<div class="thumbbar"><button class="btn terra block" id="onboardBtn" onclick="finishOnboard()">Save profile &amp; explore</button></div></section>
+<div class="thumbbar"><button class="btn terra block" id="onboardBtn" onclick="finishOnboard()">Save my profile and see meetups</button></div></section>
 
 <!-- TOPBAR -->
 <header class="topbar" id="topbar"><button class="iconbtn" aria-label="Open menu" onclick="toggleDrawer(true)">☰</button>
@@ -353,8 +356,8 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 
 <!-- DISCOVER (cards, no map) -->
 <section class="screen" id="scr-discover">
-<h2 class="title" style="margin-bottom:2px">Discover</h2>
-<p class="mut small" style="margin:2px 0"><span id="discoverArea">Bengaluru</span> · <span id="discoverCount" aria-live="polite"></span></p>
+<h2 class="title" style="margin-bottom:2px">Meetups near you</h2>
+<p class="mut" style="margin:2px 0">Free · <span id="discoverArea">Bengaluru</span> · <span id="discoverCount" aria-live="polite"></span></p>
 <div id="discoverBanner"></div>
 <div id="discoverFilters" hidden>
 <div class="searchrow"><input id="search" type="search" enterkeyhint="search" aria-label="Search meetups" placeholder="Search coffee, books, walks…" oninput="renderDiscover()"></div>
@@ -366,7 +369,7 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 <!-- CHATS -->
 <section class="screen" id="scr-chats"><h2 class="title">Chats</h2><p class="mut small" id="chatCount"></p>
 <div id="chatsBanner"></div><div id="chatList"></div>
-<p class="mut small">One group chat per meetup, open only to the host and accepted participants. It closes immediately on cancellation or at the meetup end time (IST), and pauses if material details change.</p></section>
+<p class="mut">One chat per meetup — host and accepted people only. It closes when the meetup ends or is cancelled.</p></section>
 
 <section class="screen" id="scr-thread"><button class="back" onclick="showTab('chats')">← All chats</button>
 <div class="row"><div class="avatar" id="thAvatar">T</div><div class="grow"><b id="thTitle"></b><div class="mut small" id="thSub"></div></div>
@@ -391,7 +394,7 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 <button class="nav" data-nav="settings" onclick="openPage('settings')">⚙ Settings</button>
 </div><hr style="border:0;border-top:1px solid var(--hair);margin:12px 0">
 <button class="nav" id="drawerAuth" onclick="drawerAuthAction()">↩ Log in</button>
-<p class="mut small" style="margin-top:14px">Free to join. Free to host. No tickets, no tokens ✦</p></nav>
+<p class="mut small" style="margin-top:14px">Tribe is free ✦</p></nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details panel" tabindex="-1"><div class="grab"></div><div id="sheetBody"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -448,9 +451,7 @@ function endAction(key,btn){delete inFlight[key];
 /* Material-edit cutoff: with accepted/reconfirm participants,
    material edits are rejected once the start is under 2 hours away. */
 var MATERIAL_EDIT_CUTOFF_MS=2*60*60*1000;
-var MATERIAL_EDIT_TOO_CLOSE_MSG="Too close to the start to change material details. "+
- "People are already accepted or waiting to reconfirm, and the meetup starts in less than 2 hours, "+
- "so this edit was rejected and nothing was saved. Keep the original details, or cancel this meetup and create a new one.";
+var MATERIAL_EDIT_TOO_CLOSE_MSG="Too close to the start: people are accepted and the meetup starts in under 2 hours, so this change was rejected. Keep the original details, or cancel and create a new meetup.";
 function showConnNotice(msg){var b=$("connBanner");if(b){b.textContent=msg;b.hidden=false}}
 function hideConnNotice(){var b=$("connBanner");if(b&&navigator.onLine)b.hidden=true}
 function loadErrorHTML(){
@@ -554,19 +555,17 @@ function fmtWhen(m){
 function fmtTime(iso){var d=new Date(iso);if(isNaN(d))return "";
  return d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST"}
 function pendingBannerHTML(){
- return '<div class="banner" role="status"><b>Status: frontend scaffold — backend BLOCKED / NOT TESTED.</b>'+
- '<div class="mut small" style="margin-top:4px">Tribe is not online yet. This view-only preview has its screens '+
- 'and page guards prepared, but no backend is connected or tested, so accounts, meetups, requests and chats do not '+
- 'work yet. Nothing here is saved or shared, and no sample meetups are shown as real.</div></div>'}
+ return '<div class="banner" role="status"><b>Tribe is not online yet — backend BLOCKED / NOT TESTED.</b>'+
+ '<div class="mut" style="margin-top:4px">Accounts, meetups, requests and chats do not work yet. Nothing you type is saved, and no fake meetups are shown.</div></div>'}
 function setBanner(id){var el=$(id);if(el)el.innerHTML=BACKEND_READY?"":pendingBannerHTML()}
 function requireBackend(){if(BACKEND_READY)return true;openSetupSheet();return false}
 function requireUser(){if(!requireBackend())return false;
  if(state.user)return true;toast("Log in or create a free account first ✦");go("login");return false}
 function openSetupSheet(){
- openSheetHTML('<h2 class="title">Not online yet</h2>'+
- '<p class="mut"><b>Status: frontend scaffold, guards prepared. Backend: BLOCKED / NOT TESTED.</b></p>'+
- '<p class="mut">No backend is connected, so accounts, meetups, requests and chats cannot be saved or shared between people. This preview is view-only, and the backend still has to be set up and tested before any of it can go live.</p>'+
- '<div class="thumbbar"><button class="btn terra block" onclick="closeOverlays()">Got it</button></div>')}
+ openSheetHTML('<div class="logo brandline">Tribe</div><h2 class="title">Tribe is not online yet</h2>'+
+ '<p class="lede"><b>Backend: BLOCKED / NOT TESTED.</b></p>'+
+ '<p class="mut">This is a preview of the screens. Accounts, meetups, requests and chats cannot be saved or shared yet.</p>'+
+ '<div class="thumbbar"><button class="btn terra block" onclick="closeOverlays()">Got it — back to the preview</button></div>')}
 function fieldError(inputId,errId,msg){var i=$(inputId),e=$(errId);
  if(i){i.setAttribute("aria-invalid","true");i.focus()}if(e)e.textContent=msg}
 function clearErr(errId){var e=$(errId);if(e)e.textContent=""}
@@ -579,7 +578,7 @@ function go(id){document.querySelectorAll(".screen").forEach(function(s){s.class
  var el=$("scr-"+id);if(el)el.classList.add("on");closeOverlays();decorateHeadings()}
 function enterApp(){
  showTab("discover");
- toast("Frontend scaffold only — backend BLOCKED / NOT TESTED. Tribe is not online yet.")}
+ toast("Preview only — backend BLOCKED / NOT TESTED.")}
 function showTab(t){
  if(t==="host"){openPage("host");return}
  if(t==="profile"){openPage("profile");return}
@@ -808,16 +807,15 @@ function requestButtonHTML(m,block){
   (s==="withdrawn"||s==="left"?"Request again":"Request to join")+"</button>"}
 function meetupCard(m){
  return '<article class="card meet-card">'+
- '<div class="row wrap"><span class="tag">'+esc(m.category)+'</span>'+statusTag(m)+
- '<span class="tag free-tag">Free</span></div>'+
+ '<div class="row wrap"><span class="tag free-tag">Free</span><span class="tag">'+esc(m.category)+'</span>'+statusTag(m)+'</div>'+
  '<div class="meet-title">'+esc(m.title)+"</div>"+
  '<div class="mut small">'+esc(fmtWhen(m))+" · Public area: "+esc(m.neighbourhood)+
  ' <span aria-label="Exact location private until accepted">· exact spot &amp; chat private until accepted</span></div>'+
  '<p class="mut" style="margin:8px 0">'+esc(m.description||"")+"</p>"+
  '<div class="row">'+avatarHTML(hostName(m),"sm")+'<div class="grow small"><b>Hosted by '+esc(hostName(m))+"</b></div></div>"+
  seatHTML(m)+
- '<div class="row" style="margin-top:14px"><button class="btn ghost grow" onclick="openDetail(\''+qid(m.id)+'\')">Details</button>'+
- '<span class="grow">'+requestButtonHTML(m,true)+"</span></div></article>"}
+ '<div style="margin-top:14px">'+requestButtonHTML(m,true)+
+ '<button class="textlink" onclick="openDetail(\''+qid(m.id)+'\')">See meetup details</button></div></article>'}
 function renderDiscover(){
  setBanner("discoverBanner");
  /* Search + category chips only earn their place when there are
@@ -832,21 +830,19 @@ function renderDiscover(){
   return '<button class="chip'+(state.cat===c?" sel":"")+'" aria-pressed="'+(state.cat===c)+
    '" onclick="setCat(\''+c+'\')">'+c+"</button>"}).join("");
  var list=visibleMeetups();
- $("discoverCount").textContent=!BACKEND_READY?"frontend scaffold · backend BLOCKED / NOT TESTED":
+ $("discoverCount").textContent=!BACKEND_READY?"preview · backend BLOCKED / NOT TESTED":
   !state.user?"members only — log in to see meetups":
   state.loading?"loading…":list.length+(cardCache.hasMore?"+":"")+
   " upcoming meetup"+(list.length===1&&!cardCache.hasMore?"":"s");
- $("landCount").textContent=!BACKEND_READY?"Backend BLOCKED / NOT TESTED":
-  state.meetups.filter(function(m){return !isCancelled(m)&&!isEnded(m)}).length+" meetups in Bengaluru";
  if(!BACKEND_READY){
-  $("meetupList").innerHTML='<div class="card empty-state"><b>No meetups to show yet — honestly.</b>'+
-   '<p class="mut">This is a frontend scaffold with guards prepared; the backend is BLOCKED / NOT TESTED, so we are not filling this page with sample meetups pretending to be real people.</p>'+
-   '<button class="btn terra" onclick="openCreate()">Preview creating a meetup</button></div>';return}
+  $("meetupList").innerHTML='<div class="card empty-state"><b>No meetups yet.</b>'+
+   '<p class="mut">The backend is BLOCKED / NOT TESTED, so Tribe shows no fake meetups or fake people here.</p>'+
+   '<button class="btn terra block" onclick="openCreate()">See how hosting works</button></div>';return}
  if(!state.user){ /* login wall — no guest browsing */
   $("meetupList").innerHTML='<div class="card empty-state"><b>Meetups are for members.</b>'+
-   '<p class="mut">Log in or create a free account to see meetups near you. Tribe is 18+, free to join and free to host.</p>'+
-   '<button class="btn terra" onclick="go(\'login\')">Log in</button> '+
-   '<button class="btn ghost" onclick="go(\'signup\')">Create free account</button></div>';return}
+   '<p class="mut">Tribe is 18+ and free. Log in to see meetups near you.</p>'+
+   '<button class="btn terra block" onclick="go(\'login\')">Log in to Tribe</button>'+
+   '<button class="textlink" onclick="go(\'signup\')">New here? Create my free account</button></div>';return}
  if(state.loading&&!state.meetups.length){
   $("meetupList").innerHTML='<div class="card empty-state"><b>Loading meetups…</b></div>';return}
  if(state.loadError&&!list.length){
@@ -857,9 +853,9 @@ function renderDiscover(){
   $("meetupList").innerHTML='<div class="card empty-state"><b>'+
    (filtered?"No meetups match that search.":"No upcoming meetups yet.")+"</b>"+
    '<p class="mut">'+(filtered?"Try another category, or clear the search.":
-    "Be the first host in your neighbourhood — it is free, and you approve every person who joins.")+"</p>"+
+    "Host the first one in your neighbourhood — free, and you approve everyone.")+"</p>"+
    (filtered?'<button class="btn ghost" onclick="clearFilters()">Clear search &amp; filters</button> ':"")+
-   '<button class="btn terra" onclick="openCreate()">+ Create a meetup</button>'+
+   '<button class="btn terra block" onclick="openCreate()">Create a free meetup</button>'+
    (cardCache.hasMore?'<p class="mut small">Search and filters check the meetups loaded so far.</p>'+
     '<button class="btn ghost block" onclick="loadMoreMeetups(this)">Load more meetups</button>':"")+
    '</div>';return}
@@ -906,11 +902,10 @@ async function openDetail(id){
    '<button class="btn ghost grow" onclick="cancelMeetup(\''+qid(m.id)+'\')">Cancel meetup</button></div>';
  var privacy=isApproved(m)&&!isCancelled(m)&&!isEnded(m)?
   '<div class="privacy-boundary"><b>Private access open</b><div class="mut small">You can see the exact spot, host instructions and group chat because '+(isHost(m)?"you host this meetup.":"the host accepted you.")+'</div></div>':
-  '<div class="privacy-boundary"><b>Privacy boundary</b><div class="mut small">Public: '+esc(m.neighbourhood)+
-  ' neighbourhood only. Private until host acceptance: exact address, host instructions and group chat.</div></div>';
+  '<div class="privacy-boundary"><b>Exact spot stays private</b><div class="mut">Public: '+esc(m.neighbourhood)+
+  ' only. Exact address and group chat open after the host accepts you.</div></div>';
  openSheetHTML(
-  '<div class="row wrap"><span class="tag">'+esc(m.category)+"</span>"+statusTag(m)+
-  '<span class="tag free-tag">Free</span></div>'+
+  '<div class="row wrap"><span class="tag free-tag">Free</span><span class="tag">'+esc(m.category)+"</span>"+statusTag(m)+'</div>'+
   '<h2 class="title" style="margin-top:12px">'+esc(m.title)+"</h2>"+
   '<dl class="facts"><div><dt>When</dt><dd>'+esc(fmtWhen(m))+"</dd></div>"+
   '<div><dt>Public area</dt><dd>'+esc(m.neighbourhood)+", Bengaluru</dd></div>"+
@@ -940,12 +935,12 @@ function openCreate(editId){
  function dateVal(x){return x?x.toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"}):""}
  function timeVal(x){return x?x.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Kolkata"}):""}
  $("pageBody").innerHTML=
-  '<h2 class="title">'+(m?"Edit meetup":"Create a meetup")+"</h2>"+
-  '<p class="lede">Free to host. You approve every person — the exact spot stays private until you accept them.</p>'+
+  '<h2 class="title">'+(m?"Edit your meetup":"Host a free meetup")+"</h2>"+
+  '<p class="lede">Free to host. You approve everyone; the exact spot stays private until you accept them.</p>'+
   (m&&hasAcceptedOrReconfirmParticipants(m)?
    (materialEditTooClose(m)?
-    '<div class="banner" role="status"><b>Too close to change material details</b><div class="mut small">This meetup starts in less than 2 hours and people are already accepted or waiting to reconfirm, so changes to the date, start/end time, public neighbourhood, exact address or private instructions will be rejected — even fixing a typo in the exact address. Keep the original details, or cancel this meetup and create a new one. Non-material edits (title, description, category, guest spots) can still be saved.</div></div>'
-    :'<div class="banner" role="status"><b>Material-change protection</b><div class="mut small">Changing the date, start/end time, public neighbourhood, exact address or private instructions after people are accepted hides the new exact spot and pauses chat until each person reconfirms or leaves. Their seat stays reserved until the earlier of 24 hours or meetup start; after that it is released as Expired. That trade-off applies even when you are only fixing a typo in the exact address. Once the start is less than 2 hours away, material edits are rejected instead — you would have to keep the original or cancel and recreate.</div></div>')
+    '<div class="banner" role="status"><b>Too close to change key details</b><div class="mut">Starts in under 2 hours with people accepted, so date, time, area, exact address and instructions cannot change — even a typo fix. Keep the original, or cancel and recreate. Title, description, category and spots can still change.</div></div>'
+    :'<div class="banner" role="status"><b>Changing key details?</b><div class="mut">Date, time, area, exact address or instructions changing — even a typo fix — hides the new spot and pauses chat until each accepted person reconfirms or leaves. Seats hold until 24 hours or the start, then expire. Under 2 hours to start, these changes are rejected.</div></div>')
    :"")+
   (BACKEND_READY?"":pendingBannerHTML())+
   '<label for="cmTitle">Meetup title</label><input id="cmTitle" maxlength="80" placeholder="e.g. Indiranagar Coffee Crawl" value="'+esc(m?m.title:"")+'">'+
@@ -958,15 +953,15 @@ function openCreate(editId){
   '<div><label for="cmEnd">End time (IST)</label><input id="cmEnd" type="time" value="'+timeVal(e)+'"></div></div>'+
   '<label for="cmExact">Exact meeting point (private)</label>'+
   '<input id="cmExact" maxlength="240" placeholder="Café name, street address, landmark…" value="">'+
-  '<p class="mut small">Only you and accepted participants ever see this. '+(m?"Leave blank to keep the current exact spot. Changing it — even fixing a typo — counts as a material change and triggers reconfirmation: the new spot and chat pause until each accepted person reconfirms or leaves.":"")+"</p>"+
+  '<p class="mut small">Only you and accepted people see this. '+(m?"Leave blank to keep it. Changing it pauses the spot and chat until everyone reconfirms.":"")+"</p>"+
   '<label for="cmInstructions">Private instructions (optional)</label>'+
   '<textarea id="cmInstructions" maxlength="500" placeholder="'+(m?"Leave blank to keep current private instructions. Type new instructions to replace them.":"e.g. Meet near the blue gate; ask for Bharat.")+'"></textarea>'+
-  '<p class="mut small">Private instructions are shown only with the exact spot after acceptance. '+(m?"Changing them triggers reconfirmation.":"")+"</p>"+
+  '<p class="mut small">Shown only after acceptance. '+(m?"Changing them triggers reconfirmation.":"")+"</p>"+
   '<label for="cmCap">Guest spots (you, the host, are not counted)</label>'+
   '<input id="cmCap" type="number" min="1" max="50" step="1" value="'+(m?m.capacity:8)+'">'+
   '<div class="err" id="cmErr" role="alert"></div>'+
   '<div class="thumbbar"><button class="btn terra block" id="publishBtn" '+(BACKEND_READY?"":"disabled")+
-   ' onclick="publishMeetup()">'+(BACKEND_READY?(m?"Save changes":"Publish meetup"):
+   ' onclick="publishMeetup()">'+(BACKEND_READY?(m?"Save my changes":"Publish my free meetup"):
     "Not available — backend BLOCKED / NOT TESTED")+"</button></div>";
  go("page")}
 function publishMeetup(){requireBackend()}
@@ -981,22 +976,22 @@ function renderChats(){
  var chats=myChatMeetups();
  var active=chats.filter(function(m){return isApproved(m)&&!isEnded(m)&&!isCancelled(m)});
  var closed=chats.filter(function(m){return !isApproved(m)||isEnded(m)||isCancelled(m)});
- $("chatCount").textContent=!BACKEND_READY?"Frontend scaffold · backend BLOCKED / NOT TESTED":
+ $("chatCount").textContent=!BACKEND_READY?"Preview · backend BLOCKED / NOT TESTED":
   !state.user?"Log in to see your group chats":
   active.length+" active chat"+(active.length===1?"":"s");
  if(!BACKEND_READY){
-  $("chatList").innerHTML='<div class="card empty-state"><b>Chats are not available yet.</b>'+
-   '<p class="mut">When Tribe is online, a group chat appears here only after a host accepts you — never before.</p></div>';return}
+  $("chatList").innerHTML='<div class="card empty-state"><b>No chats yet.</b>'+
+   '<p class="mut">A group chat appears here only after a host accepts you — never before.</p></div>';return}
  if(!state.user){
   $("chatList").innerHTML='<div class="card empty-state"><b>Log in to see your chats.</b>'+
-   '<p class="mut">Group chats are private to each meetup’s host and accepted participants.</p>'+
-   '<button class="btn terra" onclick="go(\'login\')">Log in</button></div>';return}
+   '<p class="mut">Chats are private to each meetup’s host and accepted people.</p>'+
+   '<button class="btn terra block" onclick="go(\'login\')">Log in to Tribe</button></div>';return}
  if(state.loadError&&!chats.length){
   $("chatList").innerHTML=loadErrorHTML();return}
  if(!chats.length){
   $("chatList").innerHTML='<div class="card empty-state"><b>No group chats yet.</b>'+
-   '<p class="mut">Request to join a meetup — once the host accepts you, its group chat opens here.</p>'+
-   '<button class="btn terra" onclick="showTab(\'discover\')">Discover meetups</button></div>';return}
+   '<p class="mut">Request a meetup. Once the host accepts you, its chat opens here.</p>'+
+   '<button class="btn terra block" onclick="showTab(\'discover\')">See free meetups near me</button></div>';return}
  function row(m){
   var unread=state.unreadByMeetup[m.id]||0;
   var paused=effectiveMyStatus(m)==="reconfirm"&&!isCancelled(m)&&!isEnded(m);
@@ -1050,9 +1045,9 @@ function openPage(kind){
 function guestGate(title,body){
  return '<h2 class="title">'+esc(title)+'</h2>'+(BACKEND_READY?"":pendingBannerHTML())+
   '<div class="card empty-state"><b>'+esc(body)+"</b>"+
-  '<p class="mut">Your account keeps your requests, chats and hosted meetups private and in sync across devices.</p>'+
-  '<button class="btn terra" onclick="go(\'login\')">Log in</button> '+
-  '<button class="btn ghost" onclick="go(\'signup\')">Create free account</button></div>'}
+  '<p class="mut">Your account keeps your requests and chats private.</p>'+
+  '<button class="btn terra block" onclick="go(\'login\')">Log in to Tribe</button>'+
+  '<button class="textlink" onclick="go(\'signup\')">New here? Create my free account</button></div>'}
 function pageHost(){
  if(!state.user){$("pageBody").innerHTML=guestGate("Host dashboard","Log in to host meetups and approve requests.");return}
  var mine=state.meetups.filter(isHost);
@@ -1075,11 +1070,11 @@ function pageHost(){
    avatarHTML(profileName(r.user_id),"sm")+'<div class="grow"><b>'+esc(profileName(r.user_id))+
    '</b> <span class="tag'+(eff==="reconfirm"?" action":"")+'">'+esc(hostRequestStateLabel(eff))+'</span>'+
    '<div class="mut small">'+esc(sub)+"</div>"+bio+"</div></div>"+actions+"</div>"}
- $("pageBody").innerHTML='<h2 class="title">Host dashboard</h2>'+loadErrorHTML()+
-  '<p class="mut">You approve every person. Exact spot and chat open only to people you accept. A seat is confirmed only once the system confirms it — never by the tap alone.</p>'+
-  '<button class="btn terra block" onclick="openCreate()">+ Create a meetup</button>'+
+ $("pageBody").innerHTML='<h2 class="title">Host on Tribe</h2>'+loadErrorHTML()+
+  '<p class="lede">Free to host. You approve everyone; exact spot and chat open only to people you accept.</p>'+
+  '<button class="btn terra block" onclick="openCreate()">Create a free meetup</button>'+
   '<h3 class="sec">Pending requests'+(pending.length?' <span class="badge">'+pending.length+"</span>":"")+"</h3>"+
-  (pending.length?'<p class="mut small">Pending means not accepted and no seat reserved. If a seat opens, requests reopen for new people; pending requests are never auto-promoted and there is no waitlist.</p>'+
+  (pending.length?'<p class="mut">Pending = not accepted, no seat held. No waitlist, no auto-promotion.</p>'+
     pending.map(function(r){
     var m=findMeetup(r.meetup_id),full=m&&isFull(m),closed=m&&(isCancelled(m)||isEnded(m)||isStarted(m));
     return reqRow(r,'<div class="row" style="margin-top:12px">'+
@@ -1087,16 +1082,16 @@ function pageHost(){
       full?'<button class="btn terra grow" disabled>Meetup full — cannot accept</button>':
       '<button class="btn terra grow" onclick="decideRequest(\''+qid(r.id)+'\',\'approved\',this)">Accept</button>')+
      '<button class="btn ghost grow" onclick="decideRequest(\''+qid(r.id)+'\',\'rejected\',this)">Decline</button></div>')}).join("")
-   :'<div class="card empty-state"><b>No pending requests.</b><p class="mut small">When someone requests to join your meetup, they appear here and you get a notification.</p></div>')+
+   :'<div class="card empty-state"><b>No pending requests.</b><p class="mut">New requests appear here, with a notification.</p></div>')+
   (reconfirming.length?'<h3 class="sec">Waiting to reconfirm</h3>'+
-   '<p class="mut small">Material details changed. Their seat stays reserved until the deadline shown, but the new exact spot and chat are paused until they reconfirm or leave. After the deadline: Expired — seat released.</p>'+
+   '<p class="mut">Key details changed. Seats hold until the deadline; spot and chat stay paused until they reconfirm or leave.</p>'+
    reconfirming.map(function(r){return reqRow(r,"")}).join(""):"")+
   '<h3 class="sec">Accepted participants</h3>'+
   (approved.length?approved.map(function(r){
     return reqRow(r,'<div class="row" style="margin-top:12px">'+
      '<button class="btn ghost grow" onclick="openChatFor(\''+qid(r.meetup_id)+'\')">Open chat</button>'+
      '<button class="btn ghost grow" onclick="removeParticipant(\''+qid(r.meetup_id)+'\',\''+qid(r.user_id)+'\',this)">Remove</button></div>')}).join("")
-   :'<p class="mut small">Nobody accepted yet. Accepted participants will be listed here.</p>')+
+   :'<p class="mut">Nobody accepted yet.</p>')+
   (history.length?'<h3 class="sec">Declined, removed, left or expired</h3>'+
    history.map(function(r){return reqRow(r,"")}).join(""):"")+
   '<h3 class="sec">Your meetups</h3>'+
@@ -1109,7 +1104,7 @@ function pageHost(){
       '<button class="btn ghost grow" onclick="openCreate(\''+qid(m.id)+'\')">Edit</button>'+
       '<button class="btn ghost grow" onclick="cancelMeetup(\''+qid(m.id)+'\')">Cancel</button>')+
      "</div></div>"}).join("")
-   :'<div class="card empty-state"><b>You have not hosted yet.</b><p class="mut small">Create a small meetup in your neighbourhood — coffee, a walk, a book club.</p></div>')}
+   :'<div class="card empty-state"><b>You have not hosted yet.</b><p class="mut">Start small — coffee, a walk, a book club.</p></div>')}
 function removeParticipant(meetupId,userId,btn){requireBackend()}
 function decideRequest(requestId,decision,btn){requireBackend()}
 function meetupMiniRow(m){
@@ -1125,8 +1120,6 @@ function pageProfile(){
   return (isApproved(m)||effectiveMyStatus(m)==="reconfirm")&&!isEnded(m)&&!isCancelled(m)});
  var past=state.meetups.filter(function(m){
   return (isApproved(m)||effectiveMyStatus(m)==="reconfirm")&&(isEnded(m)||isCancelled(m))});
- var attended=Object.keys(state.myRequests).filter(function(k){
-   return state.myRequests[k].status==="approved"}).length;
  var interests=p.interests||[];
  $("pageBody").innerHTML='<h2 class="title">Profile</h2>'+loadErrorHTML()+
   '<div class="card"><div class="row">'+avatarHTML(myName(),"lg")+
@@ -1135,19 +1128,17 @@ function pageProfile(){
   (p.bio?'<div class="mut small" style="margin-top:4px">'+esc(p.bio)+"</div>":"")+"</div></div>"+
   (interests.length?'<div class="wrap" style="margin-top:14px">'+
     interests.map(function(i){return '<span class="tag">'+esc(i)+"</span>"}).join("")+"</div>":"")+
-  '<div class="facts"><div><dt>Hosted</dt><dd><span class="stat">'+hosted.length+"</span></dd></div>"+
-  '<div><dt>Confirmed meetups</dt><dd><span class="stat">'+attended+"</span></dd></div></div>"+
-  '<button class="btn ghost block" onclick="editProfile()">Edit profile</button></div>'+
+  '<button class="btn ghost block" style="margin-top:16px" onclick="editProfile()">Edit my profile</button></div>'+
   '<h3 class="sec">Your requests</h3>'+
   (myMeetups.length?myMeetups.map(meetupMiniRow).join(""):
-   '<p class="mut small">No requests yet. Request sent, Accepted, Declined, Withdrawn, Removed, Expired/seat released, full, cancelled and ended states will stay visible here.</p>')+
+   '<p class="mut">No requests yet. Every request and its outcome stays listed here.</p>')+
   '<h3 class="sec">Upcoming</h3>'+
-  (upcoming.length?upcoming.map(meetupMiniRow).join(""):'<p class="mut small">Nothing upcoming. Discover a meetup or host your own.</p>')+
+  (upcoming.length?upcoming.map(meetupMiniRow).join(""):'<p class="mut">Nothing upcoming. Find a meetup or host one.</p>')+
   '<h3 class="sec">Hosted by you</h3>'+
-  (hosted.length?hosted.map(meetupMiniRow).join(""):'<p class="mut small">You have not hosted a meetup yet.</p>')+
-  '<button class="btn terra block" style="margin-top:12px" onclick="openCreate()">+ Create a meetup</button>'+
+  (hosted.length?hosted.map(meetupMiniRow).join(""):'<p class="mut">You have not hosted yet.</p>')+
+  '<button class="btn terra block" style="margin-top:12px" onclick="openCreate()">Create a free meetup</button>'+
   '<h3 class="sec">Past</h3>'+
-  (past.length?past.map(meetupMiniRow).join(""):'<p class="mut small">Past and cancelled meetups will appear here. Their chats stay closed.</p>')}
+  (past.length?past.map(meetupMiniRow).join(""):'<p class="mut">Past and cancelled meetups appear here. Their chats stay closed.</p>')}
 function editProfile(){
  state.page="editprofile";var p=state.profile||{};state.myInterests=(p.interests||[]).slice();
  $("pageBody").innerHTML='<h2 class="title">Edit profile</h2>'+
@@ -1157,7 +1148,7 @@ function editProfile(){
   '<h3 class="sec">Interests (pick at least 2)</h3><div class="wrap" id="pfInterests"></div>'+
   (adultAttested()?"":'<label class="checkrow"><input type="checkbox" id="pfAge"><span>I am 18 or older, and I agree to the Terms and Privacy Policy.</span></label>')+
   '<div class="err" id="pfErr" role="alert"></div>'+
-  '<div class="thumbbar"><button class="btn terra block" id="pfBtn" onclick="saveProfile()">Save profile</button></div>';
+  '<div class="thumbbar"><button class="btn terra block" id="pfBtn" onclick="saveProfile()">Save my profile</button></div>';
  renderInterestChips("pfInterests");go("page")}
 function saveProfile(){requireBackend()}
 function pageNotifications(){
@@ -1173,7 +1164,7 @@ function pageNotifications(){
      '<br><span class="mut small">'+esc(fmtTime(n.created_at))+"</span></span>"+
      (unread?'<span class="badge">new</span>':"")+"</button>"}).join("")
    :(state.loadError?"":'<div class="card empty-state"><b>No notifications yet.</b>'+
-    '<p class="mut small">Request decisions, new join requests and cancellations will appear here.</p></div>'))}
+    '<p class="mut">Request decisions and cancellations appear here.</p></div>'))}
 
 function openNotification(id,meetupId){requireBackend()}
 function markAllRead(btn){requireBackend()}
@@ -1192,53 +1183,51 @@ function pageSettings(){
   '<h3 class="sec">Account</h3>'+
   (state.user?
    '<button class="btn ghost block" onclick="logout()">Log out</button>'+
-   '<p class="mut small" style="margin-top:12px"><b>Account deletion — draft, not available yet.</b> '+
-   'There is no working deletion function and no support or grievance contact available yet, so no deletion '+
-   'request can be made or promised right now. This section is a draft placeholder until the backend is '+
-   'connected and tested and a real contact is published.</p>'+
+   '<p class="mut" style="margin-top:12px"><b>Account deletion — draft, not available yet.</b> '+
+   'No deletion function and no support contact exist yet, so no deletion can be requested or promised right now.</p>'+
    '<button class="btn ghost block" disabled>Delete account (draft — not available)</button>'
    :'<button class="btn terra block" onclick="go(\'login\')">Log in</button>')}
 
 /* ---------- legal & help (one grouped entry) ---------- */
 function openSheet(kind){
  if(kind==="legal"){
-  openSheetHTML('<h2 class="title">Legal &amp; Help</h2>'+
+  openSheetHTML('<div class="logo brandline">Tribe</div><h2 class="title">Legal &amp; Help</h2>'+
    '<div class="minirow" style="justify-content:flex-start">'+
    '<button onclick="openSheet(\'terms\')">Terms</button>'+
    '<button onclick="openSheet(\'privacypolicy\')">Privacy Policy</button>'+
    '<button onclick="openSheet(\'safety\')">Safety</button>'+
    '<button onclick="openSheet(\'help\')">Help &amp; support</button></div>'+
-   '<p class="mut">Tribe is for adults (18+). Meetups are free. The exact meeting point and group chat are private to the host and accepted participants.</p>');return}
+   '<p class="lede">Tribe is 18+ and free. Exact spot and chat are private to the host and accepted people.</p>');return}
  if(kind==="terms"){
   openSheetHTML('<h2 class="title">Terms</h2><div class="policy-box">'+
    '<p><b>1. Who can use Tribe.</b> Adults aged 18 or older, starting in Bengaluru, India.</p>'+
-   '<p><b>2. Free meetups.</b> Hosting and joining are free. No tickets, tokens or payments on Tribe. You pay for your own food, travel and purchases at a meetup.</p>'+
+   '<p><b>2. Free.</b> Hosting and joining cost nothing. No tickets or tokens. You pay for your own food and travel.</p>'+
    '<p><b>3. Host approval.</b> Every meetup requires host approval. Hosts may accept or reject requests and may cancel a meetup.</p>'+
-   '<p><b>4. Respect.</b> No harassment, spam, scams or unsafe behaviour. Report and block tools are available on every meetup.</p>'+
-   '<p><b>5. Your responsibility.</b> Meet in public places, tell someone where you are going, and use your judgement. In an emergency call 112.</p>'+
+   '<p><b>4. Respect.</b> No harassment, spam or scams. Report and block are on every meetup.</p>'+
+   '<p><b>5. Your safety.</b> Meet in public, tell someone where you are going. Emergency: call 112.</p>'+
    '<p class="mut small"><b>Draft — not final.</b> Final legal text, and a support/grievance contact, are not available yet and must be confirmed before public launch.</p></div>');return}
  if(kind==="privacypolicy"){
   openSheetHTML('<h2 class="title">Privacy Policy</h2><div class="policy-box">'+
-   '<p><b>What is public:</b> your name, initials, bio, neighbourhood, interests, and meetup title, category, time, neighbourhood and description.</p>'+
-   '<p><b>What is private:</b> the exact meeting point and group chat — visible only to the host and accepted participants, enforced by private-access rules.</p>'+
-   '<p><b>Chats close</b> when a meetup ends or is cancelled. Closed chats are retained for a limited period for safety and moderation, then deleted.</p>'+
-   '<p><b>Fonts (external service):</b> this preview loads its Playfair Display and DM Sans typefaces from Google Fonts, so when the page opens your browser contacts Google’s font servers, which may receive your IP address and browser/device details under Google’s own privacy policy. This preview has no Tribe account or meetup data to send.</p>'+
+   '<p><b>Public:</b> name, initials, bio, neighbourhood, interests, and each meetup’s title, time, area and description.</p>'+
+   '<p><b>Private:</b> exact meeting point and group chat — host and accepted people only.</p>'+
+   '<p><b>Chats close</b> when a meetup ends or is cancelled, are kept briefly for safety, then deleted.</p>'+
+   '<p><b>Fonts:</b> this preview loads Playfair Display and DM Sans from Google Fonts, so your browser contacts Google’s servers, which may receive your IP and device details under Google’s policy. There is no Tribe account data to send.</p>'+
    '<p><b>Your data:</b> profile editing and account deletion are draft features — not available yet in this preview.</p>'+
    '<p class="mut small"><b>Draft — not final.</b> Final legal text and a support/grievance contact are not available yet and must be confirmed before public launch.</p></div>');return}
  if(kind==="safety"){
   openSheetHTML('<h2 class="title">Safety</h2>'+
-   '<p class="mut">Meet in a public place, keep the first meetup in a group, tell a friend where you are going, and trust your instincts — you can leave anytime.</p>'+
-   '<p class="mut">Use Report and Block on any meetup. Hosts approve every participant before the exact spot is shared.</p>'+
+   '<p class="lede">Meet in public. Tell a friend where you are going. Leave anytime.</p>'+
+   '<p class="mut">Hosts approve everyone before the exact spot is shared. Report and Block are on every meetup.</p>'+
    '<a class="btn red block" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="tel:112">Emergency? Call 112</a>');return}
  if(kind==="help"){
   openSheetHTML('<h2 class="title">Help &amp; support</h2>'+
-   '<details><summary>Is Tribe really free?</summary><p class="mut">Yes. Free to join, free to host. No tickets, no tokens. You only pay for your own coffee, food or travel.</p></details>'+
-   '<details><summary>Why can’t I see the exact location?</summary><p class="mut">For safety, only the neighbourhood is public. The exact spot and group chat open after the host accepts your request.</p></details>'+
-   '<details><summary>What happens when a meetup ends or is cancelled?</summary><p class="mut">Requests stop, the exact spot is hidden, and the group chat closes immediately for new messages.</p></details>'+
-   '<details><summary>What if the host changes material details?</summary><p class="mut">If the date, time, area, exact address or private instructions change — even fixing a typo in the exact address — your seat stays reserved until the earlier of 24 hours or meetup start, but the new exact spot and chat stay hidden until you reconfirm or leave. After the deadline, your state becomes Expired and the seat is released. If the meetup starts in less than 2 hours, material edits are rejected instead: the host must keep the original details or cancel and create a new meetup.</p></details>'+
-   '<details><summary>Is there a waitlist?</summary><p class="mut">No. When a meetup is full, requests close. If a seat opens before the meetup starts, requests reopen for new people; pending requests are not promoted automatically.</p></details>'+
-   '<details><summary>How do I host?</summary><p class="mut">Tap + Create, add the details and exact spot, publish, then approve requests from your Host dashboard.</p></details>'+
-   '<p class="mut small" style="margin-top:14px"><b>Support/grievance contact: not available yet.</b> There is no working support channel right now, including for account deletion, which is also draft and not available.</p>');return}}
+   '<details><summary>Is Tribe really free?</summary><p class="mut">Yes — join and host free. You pay only for your own coffee, food or travel.</p></details>'+
+   '<details><summary>Why can’t I see the exact location?</summary><p class="mut">Only the neighbourhood is public. Exact spot and chat open after the host accepts you.</p></details>'+
+   '<details><summary>When a meetup ends or is cancelled?</summary><p class="mut">Requests stop, the exact spot hides, and chat closes at once.</p></details>'+
+   '<details><summary>What if key details change?</summary><p class="mut">Date, time, area, exact address or instructions changing — even a typo fix — holds your seat until 24 hours or the start, but hides the new spot and chat until you reconfirm or leave. Then it expires. Under 2 hours to start, such changes are rejected.</p></details>'+
+   '<details><summary>Is there a waitlist?</summary><p class="mut">No. Full means requests close. A freed seat reopens requests; nobody is auto-promoted.</p></details>'+
+   '<details><summary>How do I host?</summary><p class="mut">Tap + Create, add details and the exact spot, publish free, then approve requests in Host.</p></details>'+
+   '<p class="mut" style="margin-top:14px"><b>Support contact: not available yet</b> — including for account deletion, which is draft only.</p>');return}}
 
 /* ---------- onboarding interests ---------- */
 function renderInterestChips(elId){
@@ -1261,7 +1250,7 @@ function finishOnboard(){requireBackend()}
 function renderAll(){renderDiscover();renderChats();syncIdentity();
  ["landingBanner","loginBanner","signupBanner","resetBanner"].forEach(setBanner);
  $("promoStatus").textContent=
-  "Status: frontend scaffold, guards prepared. Backend: BLOCKED / NOT TESTED — Tribe is not online yet, and no sample data is shown as real.";
+  "Backend BLOCKED / NOT TESTED — Tribe is not online yet. No fake data is shown as real.";
  ["loginBtn","signupBtn","resetBtn","onboardBtn"].forEach(function(id){
   var b=$(id);if(b)b.disabled=!BACKEND_READY})}
 function init(){

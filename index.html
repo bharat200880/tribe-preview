@@ -296,13 +296,13 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 <section class="screen" id="scr-landing"><button class="back" onclick="go('splash')">← Back</button>
 <div class="hero"><div><span class="symrow" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#g-sun"></use></svg><svg class="glyph" aria-hidden="true"><use href="#g-moon"></use></svg><svg class="glyph" aria-hidden="true"><use href="#g-eye"></use></svg></span></div>
 <div class="logo brandline">Tribe</div><h2>Meet people near you, in person.</h2><p>Tribe lists small free meetups in Bengaluru. Request to join — the host accepts you before the exact spot or chat opens.</p>
-<div class="row" style="margin-top:16px"><span class="tag free-tag">Free</span><span class="tag">Bengaluru</span><span class="tag">18+</span></div></div>
+<div class="row" style="margin-top:16px"><span class="tag free-tag">Free</span><span class="tag">Bengaluru</span><span class="tag">18+ planned</span></div></div>
 <div id="landingBanner"></div>
 <dl class="facts">
 <div><dt>Cost</dt><dd>Free. No tickets, no tokens.</dd></div>
 <div><dt>How it works</dt><dd>Pick a meetup, request, host accepts</dd></div>
 <div><dt>Private</dt><dd>Exact spot &amp; chat only after acceptance</dd></div>
-<div><dt>Safety</dt><dd>Block &amp; report on every meetup</dd></div></dl>
+<div><dt>Safety</dt><dd>Report &amp; block planned — not live in this preview</dd></div></dl>
 <div class="thumbbar"><button class="btn terra block" onclick="go('signup')">Create my free account</button>
 <button class="textlink" onclick="go('login')">I already have an account — log in</button></div></section>
 
@@ -324,7 +324,7 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 <label for="suName">Your name</label><input id="suName" placeholder="e.g. Bharat" maxlength="40" autocomplete="name" aria-describedby="suErr">
 <label for="suEmail">Email</label><input id="suEmail" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="suErr">
 <label for="suPass">Password</label><input id="suPass" type="password" placeholder="At least 8 characters" autocomplete="new-password" aria-describedby="suErr">
-<label class="checkrow"><input type="checkbox" id="suAge"><span>I am 18 or older, and I agree to the <a href="#" onclick="openSheet('terms');return false">Terms</a> and <a href="#" onclick="openSheet('privacypolicy');return false">Privacy Policy</a>.</span></label>
+<label class="checkrow"><input type="checkbox" id="suAge"><span>I am 18 or older (self-declared — Tribe does not verify my age), and I agree to the <a href="#" onclick="openSheet('terms');return false">Terms</a> and <a href="#" onclick="openSheet('privacypolicy');return false">Privacy Policy</a>.</span></label>
 <div class="err" id="suErr" role="alert"></div>
 <div class="thumbbar"><button class="btn terra block" id="signupBtn" onclick="doSignup()">Create my free account</button></div>
 <p class="mut small" style="text-align:center">Already have an account? <a href="#" onclick="go('login');return false" style="font-weight:800">Log in</a></p></section>
@@ -344,7 +344,7 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 <label for="obBio">Short bio</label><textarea id="obBio" maxlength="240" placeholder="New to Indiranagar, here for coffee and book clubs."></textarea>
 <label for="obArea">Neighbourhood</label><input id="obArea" placeholder="e.g. Indiranagar" maxlength="60">
 <h3 class="sec">Pick at least 2 interests</h3><div class="wrap" id="obInterests"></div>
-<label class="checkrow"><input type="checkbox" id="obAge"><span>I am 18 or older, and I agree to the <a href="#" onclick="openSheet('terms');return false">Terms</a> and <a href="#" onclick="openSheet('privacypolicy');return false">Privacy Policy</a>.</span></label>
+<label class="checkrow"><input type="checkbox" id="obAge"><span>I am 18 or older (self-declared — Tribe does not verify my age), and I agree to the <a href="#" onclick="openSheet('terms');return false">Terms</a> and <a href="#" onclick="openSheet('privacypolicy');return false">Privacy Policy</a>.</span></label>
 <div class="err" id="obErr" role="alert"></div>
 <div class="thumbbar"><button class="btn terra block" id="onboardBtn" onclick="finishOnboard()">Save my profile and see meetups</button></div></section>
 
@@ -369,7 +369,7 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 <!-- CHATS -->
 <section class="screen" id="scr-chats"><h2 class="title">Chats</h2><p class="mut small" id="chatCount"></p>
 <div id="chatsBanner"></div><div id="chatList"></div>
-<p class="mut">One chat per meetup — host and accepted people only. It closes when the meetup ends or is cancelled.</p></section>
+<p class="mut">One chat per meetup — host and accepted people only. Planned rule, not live yet: when a meetup ends or is cancelled, sending stops at once, history stays read-only for 30 days, then it is permanently deleted.</p></section>
 
 <section class="screen" id="scr-thread"><button class="back" onclick="showTab('chats')">← All chats</button>
 <div class="row"><div class="avatar" id="thAvatar">T</div><div class="grow"><b id="thTitle"></b><div class="mut small" id="thSub"></div></div>
@@ -700,7 +700,7 @@ function closeMeetupAccess(meetupId,message){
   $("chatBar").style.display="none";
   $("thClosed").innerHTML='<div class="banner"><b>'+
    (m&&isCancelled(m)?"This meetup was cancelled.":"This meetup has ended.")+"</b>"+
-   '<div class="mut small">The group chat is read-only now. Past messages are kept for a limited time for safety and moderation.</div></div>'}
+   '<div class="mut small">Sending is off. Planned rule, not live yet: history stays read-only for the host and accepted people for 30 days from the end or cancellation, then it is permanently deleted.</div></div>'}
  if(message){toast(message);announce(message)}
  renderDiscover();renderChats();rerenderVisiblePage()}
 
@@ -840,7 +840,7 @@ function renderDiscover(){
    '<button class="btn terra block" onclick="openCreate()">See how hosting works</button></div>';return}
  if(!state.user){ /* login wall — no guest browsing */
   $("meetupList").innerHTML='<div class="card empty-state"><b>Meetups are for members.</b>'+
-   '<p class="mut">Tribe is 18+ and free. Log in to see meetups near you.</p>'+
+   '<p class="mut">Tribe is planned for adults 18+ — age is self-declared, not verified — and free. Log in to see meetups near you.</p>'+
    '<button class="btn terra block" onclick="go(\'login\')">Log in to Tribe</button>'+
    '<button class="textlink" onclick="go(\'signup\')">New here? Create my free account</button></div>';return}
  if(state.loading&&!state.meetups.length){
@@ -1138,7 +1138,7 @@ function pageProfile(){
   (hosted.length?hosted.map(meetupMiniRow).join(""):'<p class="mut">You have not hosted yet.</p>')+
   '<button class="btn terra block" style="margin-top:12px" onclick="openCreate()">Create a free meetup</button>'+
   '<h3 class="sec">Past</h3>'+
-  (past.length?past.map(meetupMiniRow).join(""):'<p class="mut">Past and cancelled meetups appear here. Their chats stay closed.</p>')}
+  (past.length?past.map(meetupMiniRow).join(""):'<p class="mut">Past and cancelled meetups appear here. Planned rule, not live yet: their chats stay read-only for 30 days after ending or cancellation, then are permanently deleted.</p>')}
 function editProfile(){
  state.page="editprofile";var p=state.profile||{};state.myInterests=(p.interests||[]).slice();
  $("pageBody").innerHTML='<h2 class="title">Edit profile</h2>'+
@@ -1146,7 +1146,7 @@ function editProfile(){
   '<label for="pfBio">Short bio</label><textarea id="pfBio" maxlength="240">'+esc(p.bio||"")+"</textarea>"+
   '<label for="pfArea">Neighbourhood</label><input id="pfArea" maxlength="60" value="'+esc(p.neighbourhood||p.area||"")+'">'+
   '<h3 class="sec">Interests (pick at least 2)</h3><div class="wrap" id="pfInterests"></div>'+
-  (adultAttested()?"":'<label class="checkrow"><input type="checkbox" id="pfAge"><span>I am 18 or older, and I agree to the Terms and Privacy Policy.</span></label>')+
+  (adultAttested()?"":'<label class="checkrow"><input type="checkbox" id="pfAge"><span>I am 18 or older (self-declared — Tribe does not verify my age), and I agree to the Terms and Privacy Policy.</span></label>')+
   '<div class="err" id="pfErr" role="alert"></div>'+
   '<div class="thumbbar"><button class="btn terra block" id="pfBtn" onclick="saveProfile()">Save my profile</button></div>';
  renderInterestChips("pfInterests");go("page")}
@@ -1179,7 +1179,7 @@ function pageSettings(){
     return '<div class="listrow">'+avatarHTML(profileName(id),"sm")+
      '<span class="grow"><b>'+esc(profileName(id))+'</b></span>'+
      '<button class="btn ghost sm" onclick="unblock(\''+qid(id)+'\',this)">Unblock</button></div>'}).join("")
-   :'<p class="mut small">You have not blocked anyone.</p>')+
+   :'<p class="mut">Blocking is planned, not live in this preview — nobody can be blocked yet while the backend is disconnected.</p>')+
   '<h3 class="sec">Account</h3>'+
   (state.user?
    '<button class="btn ghost block" onclick="logout()">Log out</button>'+
@@ -1197,33 +1197,37 @@ function openSheet(kind){
    '<button onclick="openSheet(\'privacypolicy\')">Privacy Policy</button>'+
    '<button onclick="openSheet(\'safety\')">Safety</button>'+
    '<button onclick="openSheet(\'help\')">Help &amp; support</button></div>'+
-   '<p class="lede">Tribe is 18+ and free. Exact spot and chat are private to the host and accepted people.</p>');return}
+   '<p class="lede">Tribe is planned for adults 18+ and free. Age is self-declared only — not verified — and report, block and chat deletion are planned, not live, while the backend is disconnected.</p>');return}
  if(kind==="terms"){
   openSheetHTML('<h2 class="title">Terms</h2><div class="policy-box">'+
-   '<p><b>1. Who can use Tribe.</b> Adults aged 18 or older, starting in Bengaluru, India.</p>'+
+   '<p><b>1. Who can use Tribe.</b> Adults aged 18 or older, starting in Bengaluru, India. In this preview, age is self-declared by ticking a box only — Tribe does not verify age, and no account can be created while the backend is disconnected.</p>'+
    '<p><b>2. Free.</b> Hosting and joining cost nothing. No tickets or tokens. You pay for your own food and travel.</p>'+
    '<p><b>3. Host approval.</b> Every meetup requires host approval. Hosts may accept or reject requests and may cancel a meetup.</p>'+
-   '<p><b>4. Respect.</b> No harassment, spam or scams. Report and block are on every meetup.</p>'+
+   '<p><b>4. Respect.</b> No harassment, spam or scams. Report and block are planned for every meetup, but they are preview-only and do not work yet — no report can be sent, received or reviewed while the backend is disconnected.</p>'+
    '<p><b>5. Your safety.</b> Meet in public, tell someone where you are going. Emergency: call 112.</p>'+
    '<p class="mut small"><b>Draft — not final.</b> Final legal text, and a support/grievance contact, are not available yet and must be confirmed before public launch.</p></div>');return}
  if(kind==="privacypolicy"){
   openSheetHTML('<h2 class="title">Privacy Policy</h2><div class="policy-box">'+
    '<p><b>Public:</b> name, initials, bio, neighbourhood, interests, and each meetup’s title, time, area and description.</p>'+
    '<p><b>Private:</b> exact meeting point and group chat — host and accepted people only.</p>'+
-   '<p><b>Chats close</b> when a meetup ends or is cancelled, are kept briefly for safety, then deleted.</p>'+
+   '<p><b>Chat retention — planned rule, not live yet:</b> when a meetup ends or is cancelled, sending stops at once and the chat history stays read-only for the host and accepted people for 30 days from the end or cancellation, then it is permanently deleted. The backend is disconnected (BLOCKED / NOT TESTED), so this read-only period and deletion mechanism are not built or tested, and no chats exist to keep or delete.</p>'+
+   '<p><b>Age:</b> Tribe is planned for adults 18+. Age is self-declared by ticking a box only — Tribe does not verify age and does not collect ID or date of birth in this preview.</p>'+
+   '<p><b>Report and block:</b> planned only, not live. No report can be sent, received or reviewed, and nobody can be blocked, while the backend is disconnected.</p>'+
    '<p><b>Fonts:</b> this preview loads Playfair Display and DM Sans from Google Fonts, so your browser contacts Google’s servers, which may receive your IP and device details under Google’s policy. There is no Tribe account data to send.</p>'+
    '<p><b>Your data:</b> profile editing and account deletion are draft features — not available yet in this preview.</p>'+
    '<p class="mut small"><b>Draft — not final.</b> Final legal text and a support/grievance contact are not available yet and must be confirmed before public launch.</p></div>');return}
  if(kind==="safety"){
   openSheetHTML('<h2 class="title">Safety</h2>'+
    '<p class="lede">Meet in public. Tell a friend where you are going. Leave anytime.</p>'+
-   '<p class="mut">Hosts approve everyone before the exact spot is shared. Report and Block are on every meetup.</p>'+
+   '<p class="mut">Planned: hosts approve everyone before the exact spot is shared. Report and Block are planned for every meetup but are preview-only — they do not work yet while the backend is disconnected, so do not rely on them for safety.</p>'+
    '<a class="btn red block" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="tel:112">Emergency? Call 112</a>');return}
  if(kind==="help"){
   openSheetHTML('<h2 class="title">Help &amp; support</h2>'+
    '<details><summary>Is Tribe really free?</summary><p class="mut">Yes — join and host free. You pay only for your own coffee, food or travel.</p></details>'+
    '<details><summary>Why can’t I see the exact location?</summary><p class="mut">Only the neighbourhood is public. Exact spot and chat open after the host accepts you.</p></details>'+
-   '<details><summary>When a meetup ends or is cancelled?</summary><p class="mut">Requests stop, the exact spot hides, and chat closes at once.</p></details>'+
+   '<details><summary>When a meetup ends or is cancelled?</summary><p class="mut">Planned rule, not live yet: requests stop, the exact spot hides, and chat sending stops at once. Chat history then stays read-only for the host and accepted people for 30 days from the end or cancellation, after which it is permanently deleted. The backend is disconnected (BLOCKED / NOT TESTED), so this read-only period and deletion mechanism are not built or tested, and no chats exist to keep or delete.</p></details>'+
+   '<details><summary>Do report and block work?</summary><p class="mut">Not yet. Report and block are planned and shown in this preview only — no report can be sent, received or reviewed, and nobody can be blocked, while the backend is disconnected.</p></details>'+
+   '<details><summary>Is my age verified?</summary><p class="mut">No. Tribe is planned for adults 18+, but age is self-declared by ticking a box only. Tribe does not verify age and does not collect ID or date of birth in this preview.</p></details>'+
    '<details><summary>What if key details change?</summary><p class="mut">Date, time, area, exact address or instructions changing — even a typo fix — holds your seat until 24 hours or the start, but hides the new spot and chat until you reconfirm or leave. Then it expires. Under 2 hours to start, such changes are rejected.</p></details>'+
    '<details><summary>Is there a waitlist?</summary><p class="mut">No. Full means requests close. A freed seat reopens requests; nobody is auto-promoted.</p></details>'+
    '<details><summary>How do I host?</summary><p class="mut">Tap + Create, add details and the exact spot, publish free, then approve requests in Host.</p></details>'+

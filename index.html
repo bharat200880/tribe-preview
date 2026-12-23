@@ -405,21 +405,28 @@ body:has(#scr-splash.on) .app::before,body:has(#scr-splash.on) .promo::before{co
 </main></div>
 <script>
 /* =====================================================================
-   TRIBE — view-only preview build.
+   TRIBE — frontend scaffold, view-only preview build.
 
-   No backend is connected and no external service is used by this
-   page: there are no accounts, meetups, requests or chats behind it
-   yet, and nothing typed here is saved or shared. The screens show
-   the intended core flow — Discover -> Request -> Get accepted ->
+   Status: frontend scaffold with guards prepared in the page only.
+   Backend: BLOCKED / NOT TESTED — no backend is connected, so there
+   are no accounts, meetups, requests or chats behind this page yet,
+   and nothing typed here is saved or shared. The screens show the
+   intended core flow — Discover -> Request -> Get accepted ->
    Meet -> Chat — with honest empty states and disabled actions
    wherever a live backend would be required. No sample meetups or
    fake people are shown as real.
 
+   External service disclosure: this page loads its Playfair Display
+   and DM Sans typefaces from Google Fonts, so the browser contacts
+   Google's font servers when the page opens (see the Privacy Policy
+   draft in Legal & Help). No Tribe account or meetup data exists in
+   this preview to send anywhere.
+
    Tribe goes online only in a future build once its backend is set
-   up and connected; until then this preview stays view-only.
+   up, connected and tested; until then this preview stays view-only.
    ===================================================================== */
 var $=function(id){return document.getElementById(id)};
-var BACKEND_READY = false; /* view-only preview: backend not connected */
+var BACKEND_READY = false; /* frontend scaffold; backend BLOCKED / NOT TESTED */
 
 var CATS=["All","Coffee","Outdoors","Books","Games","Food","Fitness","Music","Other"];
 var INTERESTS=["Coffee","Books","Trekking","Board games","Photography","Music","Food","Running","Art","Startups"];
@@ -547,18 +554,18 @@ function fmtWhen(m){
 function fmtTime(iso){var d=new Date(iso);if(isNaN(d))return "";
  return d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST"}
 function pendingBannerHTML(){
- return '<div class="banner" role="status"><b>Backend setup pending — Tribe is not online yet.</b>'+
- '<div class="mut small" style="margin-top:4px">This is a view-only preview. Accounts, meetups, requests and chats '+
- 'switch on once Tribe’s backend is connected in a future build. Until then nothing here is saved or shared, '+
- 'and no sample meetups are shown as real.</div></div>'}
+ return '<div class="banner" role="status"><b>Status: frontend scaffold — backend BLOCKED / NOT TESTED.</b>'+
+ '<div class="mut small" style="margin-top:4px">Tribe is not online yet. This view-only preview has its screens '+
+ 'and page guards prepared, but no backend is connected or tested, so accounts, meetups, requests and chats do not '+
+ 'work yet. Nothing here is saved or shared, and no sample meetups are shown as real.</div></div>'}
 function setBanner(id){var el=$(id);if(el)el.innerHTML=BACKEND_READY?"":pendingBannerHTML()}
 function requireBackend(){if(BACKEND_READY)return true;openSetupSheet();return false}
 function requireUser(){if(!requireBackend())return false;
  if(state.user)return true;toast("Log in or create a free account first ✦");go("login");return false}
 function openSetupSheet(){
  openSheetHTML('<h2 class="title">Not online yet</h2>'+
- '<p class="mut">Tribe’s backend has not been connected yet, so accounts, meetups, requests and chats cannot be saved or shared between people. This preview is view-only.</p>'+
- '<p class="mut">Once the backend is set up and connected in a future build, these same screens become fully live — no redesign needed.</p>'+
+ '<p class="mut"><b>Status: frontend scaffold, guards prepared. Backend: BLOCKED / NOT TESTED.</b></p>'+
+ '<p class="mut">No backend is connected, so accounts, meetups, requests and chats cannot be saved or shared between people. This preview is view-only, and the backend still has to be set up and tested before any of it can go live.</p>'+
  '<div class="thumbbar"><button class="btn terra block" onclick="closeOverlays()">Got it</button></div>')}
 function fieldError(inputId,errId,msg){var i=$(inputId),e=$(errId);
  if(i){i.setAttribute("aria-invalid","true");i.focus()}if(e)e.textContent=msg}
@@ -572,7 +579,7 @@ function go(id){document.querySelectorAll(".screen").forEach(function(s){s.class
  var el=$("scr-"+id);if(el)el.classList.add("on");closeOverlays();decorateHeadings()}
 function enterApp(){
  showTab("discover");
- toast("Backend setup pending — Tribe is not online yet.")}
+ toast("Frontend scaffold only — backend BLOCKED / NOT TESTED. Tribe is not online yet.")}
 function showTab(t){
  if(t==="host"){openPage("host");return}
  if(t==="profile"){openPage("profile");return}
@@ -784,7 +791,7 @@ function seatHTML(m){
 function requestButtonHTML(m,block){
  var cls="btn terra"+(block?" block":" sm");
  if(!BACKEND_READY)return '<button class="'+cls+'" disabled>'+
-   "Backend setup pending</button>";
+   "Not available — backend BLOCKED / NOT TESTED</button>";
  if(isCancelled(m))return '<button class="'+cls+'" disabled>Meetup cancelled</button>';
  if(isEnded(m))return '<button class="'+cls+'" disabled>Meetup ended</button>';
  if(isHost(m))return '<button class="'+cls+'" onclick="openPage(\'host\')">Manage requests</button>';
@@ -825,15 +832,15 @@ function renderDiscover(){
   return '<button class="chip'+(state.cat===c?" sel":"")+'" aria-pressed="'+(state.cat===c)+
    '" onclick="setCat(\''+c+'\')">'+c+"</button>"}).join("");
  var list=visibleMeetups();
- $("discoverCount").textContent=!BACKEND_READY?"not online yet":
+ $("discoverCount").textContent=!BACKEND_READY?"frontend scaffold · backend BLOCKED / NOT TESTED":
   !state.user?"members only — log in to see meetups":
   state.loading?"loading…":list.length+(cardCache.hasMore?"+":"")+
   " upcoming meetup"+(list.length===1&&!cardCache.hasMore?"":"s");
- $("landCount").textContent=!BACKEND_READY?"Backend setup pending":
+ $("landCount").textContent=!BACKEND_READY?"Backend BLOCKED / NOT TESTED":
   state.meetups.filter(function(m){return !isCancelled(m)&&!isEnded(m)}).length+" meetups in Bengaluru";
  if(!BACKEND_READY){
   $("meetupList").innerHTML='<div class="card empty-state"><b>No meetups to show yet — honestly.</b>'+
-   '<p class="mut">Tribe is not online until its backend is connected, so we are not filling this page with sample meetups pretending to be real people.</p>'+
+   '<p class="mut">This is a frontend scaffold with guards prepared; the backend is BLOCKED / NOT TESTED, so we are not filling this page with sample meetups pretending to be real people.</p>'+
    '<button class="btn terra" onclick="openCreate()">Preview creating a meetup</button></div>';return}
  if(!state.user){ /* login wall — no guest browsing */
   $("meetupList").innerHTML='<div class="card empty-state"><b>Meetups are for members.</b>'+
@@ -960,7 +967,7 @@ function openCreate(editId){
   '<div class="err" id="cmErr" role="alert"></div>'+
   '<div class="thumbbar"><button class="btn terra block" id="publishBtn" '+(BACKEND_READY?"":"disabled")+
    ' onclick="publishMeetup()">'+(BACKEND_READY?(m?"Save changes":"Publish meetup"):
-    "Backend setup pending")+"</button></div>";
+    "Not available — backend BLOCKED / NOT TESTED")+"</button></div>";
  go("page")}
 function publishMeetup(){requireBackend()}
 
@@ -974,11 +981,11 @@ function renderChats(){
  var chats=myChatMeetups();
  var active=chats.filter(function(m){return isApproved(m)&&!isEnded(m)&&!isCancelled(m)});
  var closed=chats.filter(function(m){return !isApproved(m)||isEnded(m)||isCancelled(m)});
- $("chatCount").textContent=!BACKEND_READY?"Not online yet":
+ $("chatCount").textContent=!BACKEND_READY?"Frontend scaffold · backend BLOCKED / NOT TESTED":
   !state.user?"Log in to see your group chats":
   active.length+" active chat"+(active.length===1?"":"s");
  if(!BACKEND_READY){
-  $("chatList").innerHTML='<div class="card empty-state"><b>Chats switch on with the backend.</b>'+
+  $("chatList").innerHTML='<div class="card empty-state"><b>Chats are not available yet.</b>'+
    '<p class="mut">When Tribe is online, a group chat appears here only after a host accepts you — never before.</p></div>';return}
  if(!state.user){
   $("chatList").innerHTML='<div class="card empty-state"><b>Log in to see your chats.</b>'+
@@ -1185,9 +1192,11 @@ function pageSettings(){
   '<h3 class="sec">Account</h3>'+
   (state.user?
    '<button class="btn ghost block" onclick="logout()">Log out</button>'+
-   '<p class="mut small" style="margin-top:12px">Account deletion removes your profile, requests and messages according to the privacy policy. '+
-   'It switches on with the backend’s deletion function — until then, contact support from Legal &amp; Help and we will delete your data manually.</p>'+
-   '<button class="btn ghost block" disabled>Delete account (backend setup pending)</button>'
+   '<p class="mut small" style="margin-top:12px"><b>Account deletion — draft, not available yet.</b> '+
+   'There is no working deletion function and no support or grievance contact available yet, so no deletion '+
+   'request can be made or promised right now. This section is a draft placeholder until the backend is '+
+   'connected and tested and a real contact is published.</p>'+
+   '<button class="btn ghost block" disabled>Delete account (draft — not available)</button>'
    :'<button class="btn terra block" onclick="go(\'login\')">Log in</button>')}
 
 /* ---------- legal & help (one grouped entry) ---------- */
@@ -1207,14 +1216,15 @@ function openSheet(kind){
    '<p><b>3. Host approval.</b> Every meetup requires host approval. Hosts may accept or reject requests and may cancel a meetup.</p>'+
    '<p><b>4. Respect.</b> No harassment, spam, scams or unsafe behaviour. Report and block tools are available on every meetup.</p>'+
    '<p><b>5. Your responsibility.</b> Meet in public places, tell someone where you are going, and use your judgement. In an emergency call 112.</p>'+
-   '<p class="mut small">Final legal text to be confirmed before public launch.</p></div>');return}
+   '<p class="mut small"><b>Draft — not final.</b> Final legal text, and a support/grievance contact, are not available yet and must be confirmed before public launch.</p></div>');return}
  if(kind==="privacypolicy"){
   openSheetHTML('<h2 class="title">Privacy Policy</h2><div class="policy-box">'+
    '<p><b>What is public:</b> your name, initials, bio, neighbourhood, interests, and meetup title, category, time, neighbourhood and description.</p>'+
    '<p><b>What is private:</b> the exact meeting point and group chat — visible only to the host and accepted participants, enforced by private-access rules.</p>'+
    '<p><b>Chats close</b> when a meetup ends or is cancelled. Closed chats are retained for a limited period for safety and moderation, then deleted.</p>'+
-   '<p><b>Your data:</b> you can edit your profile anytime and request account deletion from Settings.</p>'+
-   '<p class="mut small">Final legal text and grievance contact to be confirmed before public launch.</p></div>');return}
+   '<p><b>Fonts (external service):</b> this preview loads its Playfair Display and DM Sans typefaces from Google Fonts, so when the page opens your browser contacts Google’s font servers, which may receive your IP address and browser/device details under Google’s own privacy policy. This preview has no Tribe account or meetup data to send.</p>'+
+   '<p><b>Your data:</b> profile editing and account deletion are draft features — not available yet in this preview.</p>'+
+   '<p class="mut small"><b>Draft — not final.</b> Final legal text and a support/grievance contact are not available yet and must be confirmed before public launch.</p></div>');return}
  if(kind==="safety"){
   openSheetHTML('<h2 class="title">Safety</h2>'+
    '<p class="mut">Meet in a public place, keep the first meetup in a group, tell a friend where you are going, and trust your instincts — you can leave anytime.</p>'+
@@ -1228,7 +1238,7 @@ function openSheet(kind){
    '<details><summary>What if the host changes material details?</summary><p class="mut">If the date, time, area, exact address or private instructions change — even fixing a typo in the exact address — your seat stays reserved until the earlier of 24 hours or meetup start, but the new exact spot and chat stay hidden until you reconfirm or leave. After the deadline, your state becomes Expired and the seat is released. If the meetup starts in less than 2 hours, material edits are rejected instead: the host must keep the original details or cancel and create a new meetup.</p></details>'+
    '<details><summary>Is there a waitlist?</summary><p class="mut">No. When a meetup is full, requests close. If a seat opens before the meetup starts, requests reopen for new people; pending requests are not promoted automatically.</p></details>'+
    '<details><summary>How do I host?</summary><p class="mut">Tap + Create, add the details and exact spot, publish, then approve requests from your Host dashboard.</p></details>'+
-   '<p class="mut small" style="margin-top:14px">Support contact will be published here at launch.</p>');return}}
+   '<p class="mut small" style="margin-top:14px"><b>Support/grievance contact: not available yet.</b> There is no working support channel right now, including for account deletion, which is also draft and not available.</p>');return}}
 
 /* ---------- onboarding interests ---------- */
 function renderInterestChips(elId){
@@ -1251,7 +1261,7 @@ function finishOnboard(){requireBackend()}
 function renderAll(){renderDiscover();renderChats();syncIdentity();
  ["landingBanner","loginBanner","signupBanner","resetBanner"].forEach(setBanner);
  $("promoStatus").textContent=
-  "Backend setup pending — Tribe is not online yet. This is a view-only preview; no sample data is shown as real.";
+  "Status: frontend scaffold, guards prepared. Backend: BLOCKED / NOT TESTED — Tribe is not online yet, and no sample data is shown as real.";
  ["loginBtn","signupBtn","resetBtn","onboardBtn"].forEach(function(id){
   var b=$(id);if(b)b.disabled=!BACKEND_READY})}
 function init(){

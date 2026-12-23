@@ -33,9 +33,9 @@
  --paper:#FFFFFF;--bg:#F2F2F0;--line:#E3E3E0;--line-strong:#C9C9C6;--r:20px;
  --shadow:0 10px 30px rgba(31,33,35,.07);
  --safe:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-html{background:#E7E7E4;overflow:hidden}
+html{background:#E7E7E4}
 body{font-family:"DM Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);
- background:var(--paper);-webkit-font-smoothing:antialiased;overflow:hidden;height:100dvh}
+ background:var(--paper);-webkit-font-smoothing:antialiased;height:100dvh}
 button,input,select,textarea{font:inherit}em,i{font-style:normal}
 button{cursor:pointer;min-height:40px;-webkit-tap-highlight-color:transparent}
 ::placeholder{color:var(--faint)}::selection{background:var(--line);color:var(--ink)}
@@ -56,14 +56,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 .top-context{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 .menubtn{margin-left:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);
  border-radius:999px;padding:7px 16px;font-size:14.5px;font-weight:600;min-height:40px}
-/* 3. strict alignment grid: consistent 24px margins, one screen, never scrolls */
-.screen{display:none;flex:1;min-height:0;overflow:hidden;
+/* 3. strict alignment grid: consistent 24px margins; screens scroll when content needs it */
+.screen{display:none;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+ -webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;
  padding:18px 24px calc(84px + var(--safe))}
 .screen.on{display:flex;flex-direction:column}
-#scr-home{padding-bottom:calc(34px + var(--safe))}
+#scr-home{padding-bottom:calc(88px + var(--safe))}
 @media(min-width:760px){.screen{padding:24px 40px calc(88px + var(--safe))}
- #scr-home{padding-bottom:calc(20px + var(--safe))}.topbar{padding:12px 40px}}
-.wrap-narrow{max-width:620px;width:100%;display:flex;flex-direction:column;flex:1;min-height:0}
+.topbar{padding:12px 40px}}
+.wrap-narrow{max-width:620px;width:100%;display:flex;flex-direction:column;flex:0 0 auto}
 /* 5/7/8. hierarchy by size, weight, colour, line-height; titles stand out, never shout */
 h1.mega{font-weight:700;letter-spacing:-.025em;
  font-size:clamp(34px,min(9.5vw,7.5vh),54px);line-height:1.08;margin:10px 0 10px}
@@ -92,7 +93,7 @@ h3.sec{font-weight:650;font-size:clamp(19px,min(5.5vw,3.6vh),24px);line-height:1
 .hostline span{font-size:14px;color:var(--mut)}
 /* 15. main action: refined, sentence case, never aggressive */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;
- padding:10px 19px;font-size:15.5px;font-weight:600;line-height:1.2;min-height:44px;
+ padding:9px 16px;font-size:15px;font-weight:600;line-height:1.2;min-height:40px;
  background:var(--accent);color:#fff;border:1px solid var(--accent);text-decoration:none;
  transition:background .15s ease,border-color .15s ease}
 .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
@@ -116,7 +117,7 @@ h3.sec{font-weight:650;font-size:clamp(19px,min(5.5vw,3.6vh),24px);line-height:1
 .actionbar{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
  background:var(--paper);flex:none}
 .actionbar .btns{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
-.actionbar .btn{white-space:nowrap;padding:9px 12px;font-size:15px;min-height:42px}
+.actionbar .btn{white-space:nowrap;padding:8px 12px;font-size:14.5px;min-height:40px}
 .actionbar .btns.single{grid-template-columns:1fr}
 .actionbar .under{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:8px}
 .actionbar .under .cta-note{margin:0;text-align:left}
@@ -132,32 +133,12 @@ h3.sec{font-weight:650;font-size:clamp(19px,min(5.5vw,3.6vh),24px);line-height:1
 .qty .qty-val{min-width:58px;text-align:center;font-size:14px;font-weight:650}
 .qty .qty-val small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;
  text-transform:uppercase;color:var(--faint)}
-.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;flex:none}
-.pager span{font-weight:600;font-size:13.5px;color:var(--mut);min-width:86px;text-align:center}
-/* no pictures: big clear buttons fill the space photos used to take */
-.pickrow{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;margin-top:16px;flex:1;min-height:0}
-.pick{position:relative;border:1px solid var(--line);border-radius:var(--r);
- padding:16px;text-align:left;background:var(--bg);color:var(--ink);min-height:0;overflow:hidden;
- display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
-.pick b{font-size:clamp(21px,min(6vw,3.6vh),27px);font-weight:700;letter-spacing:-.015em;line-height:1.1;white-space:nowrap}
-.pick .sub{font-size:14px;line-height:1.4;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.pick .pick-arrow{position:absolute;top:12px;right:12px;width:32px;height:32px;
- display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--ink);
- border:1px solid var(--line);font-size:15px;font-weight:600}
-.pick.lead{background:var(--ink);border-color:var(--ink);color:#fff}
-.pick.lead .sub{color:rgba(255,255,255,.8)}
-.pick.lead .pick-arrow{border-color:transparent}
-@media(min-width:760px){.pickrow{grid-template-columns:repeat(4,1fr)}}
-.textband{border-radius:var(--r);margin:16px 0 0;flex:1;min-height:0;overflow:hidden;
+.textband{border-radius:var(--r);margin:16px 0 0;flex:none;min-height:190px;
  padding:20px;background:var(--bg);border:1px solid var(--line);
  display:flex;flex-direction:column}
 .textband-title{font-size:clamp(24px,min(7vw,4.6vh),32px);font-weight:700;
  letter-spacing:-.02em;line-height:1.15;margin:0;max-width:16ch}
 .textband .steps{margin-top:auto}
-.ideabuttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:16px}
-.ideabuttons button{display:flex;align-items:center;justify-content:space-between;gap:8px;
- background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;
- font-size:15px;font-weight:650;color:var(--ink);text-align:left;min-height:52px}
 /* home steps: 11/12. soft dividers, spacing shows what belongs together */
 .steps{margin-top:6px;flex:none}
 .step{display:flex;gap:14px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line)}
@@ -174,17 +155,19 @@ h3.sec{font-weight:650;font-size:clamp(19px,min(5.5vw,3.6vh),24px);line-height:1
  .trustrow{gap:8px;margin-top:10px}
  .trustrow>div{padding:8px 9px;font-size:12px;line-height:1.3}
  .trustrow svg{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin:0 4px 0 0}
- .pickrow{margin-top:12px;gap:10px}
- .pick{padding:9px 12px}.pick b{font-size:19px}
- .pick .sub{font-size:12px;line-height:1.35}
- .pick .pick-arrow{width:26px;height:26px;top:8px;right:8px;font-size:13px}
  .step{padding:5px 2px;gap:11px}
  .step .num{width:26px;height:26px;font-size:13px}
  .step p{font-size:13.5px}
  .step>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;flex:1;min-width:0}
  .step p{flex:1 1 160px;min-width:0}
- #scr-home{padding-top:12px;padding-bottom:calc(16px + var(--safe))}
+ #scr-home{padding-top:12px;padding-bottom:calc(88px + var(--safe))}
  .topbar{padding-top:7px;padding-bottom:7px}
+ #scr-home .kindcard{min-height:0;padding:16px;margin-top:12px}
+ #scr-home .kindcard h2{font-size:22px}
+ #scr-home .kindcard p{font-size:14px;line-height:1.45}
+ #scr-home .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+ #scr-home .step{flex-direction:column;gap:6px;border-bottom:0;padding:2px 0}
+ #scr-home .step h3{font-size:14px;line-height:1.3}
 }
 .panel{border-radius:18px;padding:18px;margin:16px 0 0;flex:none;background:var(--paper);border:1px solid var(--line)}
 .panel h3{font-weight:650;font-size:clamp(20px,min(6vw,4vh),26px);line-height:1.2;margin:0 0 6px}
@@ -193,14 +176,13 @@ h3.sec{font-weight:650;font-size:clamp(19px,min(5.5vw,3.6vh),24px);line-height:1
  font-size:15px;line-height:1.55;color:var(--mut)}
 .note-panel b{color:var(--ink);font-weight:650}
 /* discover */
-#discoverBody,#chatsBody,#pageBody{display:flex;flex-direction:column;flex:1;min-height:0}
-.filterrow{display:flex;align-items:center;gap:10px;margin:14px 0 4px;flex:none}
-.filterrow label{margin:0}
-.filterrow select{flex:1;min-width:0;width:auto}
-.catgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.15fr 1fr 1fr;
- gap:12px;margin:6px 0 14px;flex:1;min-height:0}
-.catgrid .pick.wide{grid-column:1/-1}
-.catgrid .pick.sel{outline:3px solid var(--ink);outline-offset:2px}
+#discoverBody,#chatsBody,#pageBody{display:flex;flex-direction:column;flex:1 0 auto}
+.screen>*{flex:none}
+#thMsgs{flex:1 1 auto}
+#sheetBody>*{flex:none}
+#scr-home .kindcard,#discoverBody .kindcard{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:170px}
+#chatsBody .textband,#pageBody .textband{flex:1 0 auto}
+#scr-onboard .wrap-narrow,#pageBody>.wrap-narrow{flex:1 0 auto}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;flex:none}
 .chip{border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:7px 14px;
  min-height:38px;font-size:14.5px;font-weight:600;color:var(--ink)}
@@ -208,9 +190,34 @@ h3.sec{font-weight:650;font-size:clamp(19px,min(5.5vw,3.6vh),24px);line-height:1
 .row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
 .wrapflex{display:flex;flex-wrap:wrap;gap:8px;flex:none;align-items:center}
 /* improvement: soft rounded card, subtle shadow, image and details in their own space */
-.meet{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;
- box-shadow:var(--shadow);flex:1;min-height:0;display:flex;flex-direction:column;margin-top:12px}
-.meet .meet-body{padding:18px 20px 16px;display:flex;flex-direction:column;flex:1;min-height:0}
+.cardstack{display:grid;gap:16px;margin-top:16px}
+@media(min-width:820px){.cardstack.two{grid-template-columns:1fr 1fr;align-items:start}}
+.meet{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;
+ box-shadow:var(--shadow);display:flex;flex-direction:column}
+.meet-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+ background:var(--bg);border-bottom:1px solid var(--line);padding:13px 18px}
+.kindtag{display:inline-flex;align-items:center;background:var(--ink);color:#fff;
+ border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;letter-spacing:.03em;
+ max-width:100%;overflow-wrap:anywhere}
+.meet-head .meet-cap{margin-left:auto}
+.meet .meet-body{padding:18px 20px 16px;display:flex;flex-direction:column}
+.meet-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.meet-actions .btn{flex:1;white-space:nowrap}
+.cardrow{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:#fff;
+ border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+ padding:16px 18px;color:var(--ink);font-size:15.5px}
+.cardrow b{font-size:17px;font-weight:650}
+.kindcard{border:1px solid var(--line);border-radius:24px;background:var(--bg);
+ padding:20px;margin-top:16px;flex:none}
+.kindcard h2{font-size:clamp(24px,min(7vw,4.6vh),32px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:8px 0 8px;max-width:18ch}
+.kindcard p{font-size:15.5px;line-height:1.55;color:var(--mut);margin:0;max-width:46ch}
+.kindcard p b{color:var(--ink);font-weight:650}
+.mapwrap{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg);margin-top:14px;flex:none}
+.mapwrap svg{display:block;width:100%;height:auto}
+.mapcard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+ padding:16px 18px;margin-top:14px;flex:none}
+.mapcard b{font-size:18px;font-weight:650}
+.mapcard p{margin:5px 0 0;color:var(--mut);font-size:15px;line-height:1.55}
 .meet-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;flex:none}
 .meet-note{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:14px;
  font-size:14.5px;line-height:1.5;color:var(--mut);flex:none}
@@ -223,7 +230,7 @@ h3.sec{font-weight:650;font-size:clamp(19px,min(5.5vw,3.6vh),24px);line-height:1
  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meet .actionbar{padding-top:13px}
 /* 10. feature icons: one style, one colour, one spacing, everywhere */
-.factline{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:13px;font-size:15px;font-weight:600}
+.factline{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:14px;font-size:15px;font-weight:600;background:var(--bg);border-radius:16px;padding:13px 15px}
 .factline span{display:inline-flex;align-items:center;gap:9px}
 .factline svg{width:32px;height:32px;padding:7px;flex:none;color:var(--ink);
  background:var(--bg);border-radius:50%}
@@ -245,7 +252,7 @@ label{display:block;font-weight:700;font-size:12.5px;letter-spacing:.07em;text-t
  color:var(--mut);margin:15px 0 6px}
 input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line-strong);border-radius:12px;
  padding:10px 14px;background:#FAFAF9;color:var(--ink);font-size:16px;line-height:1.4}
-textarea{min-height:64px;height:64px;resize:none}
+textarea{min-height:84px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;
  box-shadow:0 0 0 3px var(--line)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -262,21 +269,11 @@ input[type=checkbox]:checked::after{content:"✓";color:#fff;font-weight:700;fon
 input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{
  border-color:var(--red);box-shadow:0 0 0 3px #FBEDE9}
 .opt{font-weight:600;color:var(--faint);font-size:11.5px;letter-spacing:.05em}
-.formsec{font-weight:650;font-size:21px;line-height:1.2;margin:4px 0 2px}
-.stepnote{font-weight:700;color:var(--mut);font-size:12.5px;letter-spacing:.09em;
- text-transform:uppercase;margin:12px 0 4px;flex:none}
-.cstep{display:none;flex:1;min-height:0}
-.cstep.on{display:block}
-.formnav{display:flex;gap:10px;margin-top:14px;flex:none}
-.formnav .btn{flex:1;white-space:nowrap;padding:9px 10px;font-size:15px;min-height:42px}
-.recap{background:var(--bg);border-radius:16px;padding:16px 18px;margin-top:16px;
- font-size:15px;line-height:1.6;color:var(--mut)}
-.recap b{font-size:19px;font-weight:650;color:var(--ink)}
+.formnav{display:flex;gap:10px;margin-top:18px;flex:none;position:sticky;
+ bottom:calc(76px + var(--safe));background:var(--paper);padding:12px 0 4px;
+ border-top:1px solid var(--line);z-index:5}
+.formnav .btn{flex:1;white-space:nowrap;padding:8px 10px;font-size:14.5px;min-height:40px}
 .preset-note{font-size:13.5px;color:var(--mut);margin:7px 0 0;line-height:1.4}
-.cstep label{margin-top:12px}
-.cstep .chips{margin:4px 0 2px}
-.searchrow{margin:12px 0 2px}
-.searchrow input{border-radius:999px;padding-left:20px}
 /* bottom tabs — smaller, quiet */
 .tabs{display:none;position:fixed;left:50%;transform:translateX(-50%);z-index:25;
  width:min(420px,calc(100% - 24px));padding:5px;border-radius:999px;
@@ -292,7 +289,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
 .scrim{display:none;position:fixed;inset:0;background:rgba(31,33,35,.45);z-index:30}
 .scrim.on{display:block}
 .drawer{position:fixed;top:0;left:0;bottom:0;width:min(330px,88vw);z-index:31;display:none;
- background:#fff;color:var(--ink);padding:16px 24px calc(24px + var(--safe));overflow:hidden;
+ background:#fff;color:var(--ink);padding:16px 24px calc(24px + var(--safe));overflow-y:auto;
  box-shadow:16px 0 40px rgba(31,33,35,.14)}
 .drawer.on{display:block;animation:drawerIn .18s ease-out 1}
 @keyframes drawerIn{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}
@@ -311,14 +308,13 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
  padding:12px 24px calc(20px + var(--safe));box-shadow:0 -12px 40px rgba(31,33,35,.16)}
 .sheet.on{display:flex;flex-direction:column;animation:sheetIn .2s ease-out 1}
 @keyframes sheetIn{from{transform:translate(-50%,26px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
-#sheetBody{display:flex;flex-direction:column;min-height:0;overflow:hidden;flex:1}
+#sheetBody{display:flex;flex-direction:column;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;flex:1;padding-bottom:2px}
 .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 14px;flex:none}
 .sheet-close{position:absolute;top:14px;right:14px;width:40px;height:40px;min-height:40px;border-radius:50%;
  border:1px solid var(--line);background:var(--bg);color:var(--ink);
  font-weight:600;font-size:18px;z-index:2}
 .sheet h2.title{font-size:clamp(26px,min(7vw,5.4vh),36px);margin:10px 0 6px}
-.sheet .lede{font-size:16px;display:-webkit-box;-webkit-line-clamp:3;
- -webkit-box-orient:vertical;overflow:hidden}
+.sheet .lede{font-size:16px}
 .sheet p{font-size:15.5px}
 .policy{font-size:15.5px;line-height:1.6;color:var(--mut)}
 .policy p{margin:0 0 12px}
@@ -333,7 +329,7 @@ details p{margin:2px 0 14px;font-size:15.5px;line-height:1.55;color:var(--mut)}
  box-shadow:0 12px 32px rgba(31,33,35,.25)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* chat */
-#thMsgs{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;margin-top:12px}
+#thMsgs{flex:1;min-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;justify-content:flex-start;margin-top:12px;padding-right:2px}
 .bubble{max-width:84%;padding:10px 15px;border-radius:18px;margin:4px 0;font-size:15.5px;
  line-height:1.5;overflow-wrap:anywhere;flex:none}
 .bubble.me{margin-left:auto;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
@@ -341,11 +337,10 @@ details p{margin:2px 0 14px;font-size:15.5px;line-height:1.55;color:var(--mut)}
 .bubble .who{font-size:12px;font-weight:700;letter-spacing:.05em;display:block;opacity:.75}
 .chatbar{display:flex;gap:9px;margin-top:12px;flex:none}
 .chatbar input{flex:1;border-radius:14px;min-width:0}
-.bio{font-size:16.5px;line-height:1.55;color:var(--mut);margin:14px 0 0;
- display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.bio{font-size:16.5px;line-height:1.55;color:var(--mut);margin:14px 0 0;flex:none}
 #scr-onboard h2.title{font-size:clamp(27px,min(7.5vw,5.6vh),38px)}
 #scr-onboard label{margin-top:12px}
-#scr-onboard textarea{min-height:54px;height:54px}
+#scr-onboard textarea{min-height:72px}
 #scr-onboard h3.sec{margin:14px 0 2px;font-size:19px}
 #scr-onboard .chips{gap:7px;margin:6px 0}
 #scr-onboard .chip{padding:6px 12px;min-height:36px;font-size:14px}
@@ -357,13 +352,9 @@ details p{margin:2px 0 14px;font-size:15.5px;line-height:1.55;color:var(--mut)}
  h2.title{font-size:clamp(25px,min(7vw,5.6vh),36px)}
  .lede{font-size:15.5px;line-height:1.45}
  label{margin-top:11px}
- textarea{min-height:52px;height:52px}
+ textarea{min-height:64px}
  .step{padding:8px 2px}
- .pick{padding:10px 13px}.pick b{font-size:19px}
- .pick .sub{font-size:12.5px;line-height:1.3}
- .pick .pick-arrow{width:26px;height:26px;top:8px;right:8px}
  .textband{padding:16px}.textband-title{font-size:22px}
- .ideabuttons button{min-height:46px;padding:10px 13px}
  .panel{padding:14px 16px}
  .listrow{padding:10px 2px}
  .avatar.lg{width:54px;height:54px;font-size:25px}
@@ -382,17 +373,16 @@ details p{margin:2px 0 14px;font-size:15.5px;line-height:1.55;color:var(--mut)}
 <section class="screen on" id="scr-home">
 <div class="trustline"><span class="tag free">Free</span><span>Bengaluru</span></div>
 <h1 class="mega">Meet people near you, in person.</h1>
-<p class="lede">Coffee, walks, books, games — small groups.</p>
+<p class="lede">Any kind of meetup — small groups, in person.</p>
 <div class="trustrow">
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Host approves everyone</div>
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Exact spot stays private</div>
 <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.8"/></svg>Adults 18+ only</div>
 </div>
-<div class="pickrow" aria-label="Pick an interest">
-<button class="pick lead" onclick="pickCat('Coffee')"><span class="pick-arrow" aria-hidden="true">→</span><b>Coffee</b><span class="sub">Cafe tables</span></button>
-<button class="pick" onclick="pickCat('Outdoors')"><span class="pick-arrow" aria-hidden="true">→</span><b>Walks</b><span class="sub">Parks and lakes</span></button>
-<button class="pick" onclick="pickCat('Books')"><span class="pick-arrow" aria-hidden="true">→</span><b>Books</b><span class="sub">One book, one table</span></button>
-<button class="pick" onclick="pickCat('Games')"><span class="pick-arrow" aria-hidden="true">→</span><b>Games</b><span class="sub">Board games</span></button>
+<div class="kindcard">
+<p class="eyebrow">Any kind of meetup</p>
+<h2>You name the kind of meetup.</h2>
+<p>No fixed list to pick from. <b>Write your own kind</b> — sunrise photography, a language exchange, a founders breakfast, anything small and in person.</p>
 </div>
 <div class="steps">
 <div class="step"><span class="num">1</span><div><h3>Pick a meetup</h3></div></div>
@@ -425,6 +415,7 @@ details p{margin:2px 0 14px;font-size:15.5px;line-height:1.55;color:var(--mut)}
 <button class="back" onclick="showTab('chats')">← All chats</button>
 <h2 class="title" id="thTitle"></h2>
 <p class="lede" id="thSub"></p>
+<div class="cta-row"><button class="btn white sm" onclick="openMap(state.chatId)">See this meetup on the map</button></div>
 <div id="thMsgs"></div>
 <div class="chatbar"><input id="thInput" aria-label="Message the group" placeholder="Message the group…"
  onkeydown="if(event.key==='Enter')sendMsg()">
@@ -440,9 +431,9 @@ details p{margin:2px 0 14px;font-size:15.5px;line-height:1.55;color:var(--mut)}
 <h2 class="title" id="obTitle">What should people call you?</h2>
 <p class="lede">Hosts see this when you request to join.</p>
 <label for="obNick">Your name</label><input id="obNick" placeholder="e.g. Bharat" maxlength="40">
-<label for="obBio">Short bio <span class="opt">(optional)</span></label><textarea id="obBio" maxlength="240" placeholder="New to Indiranagar, here for coffee and book clubs."></textarea>
+<label for="obBio">Short bio <span class="opt">(optional)</span></label><textarea id="obBio" maxlength="240" placeholder="New to Indiranagar, here to meet people nearby."></textarea>
 <label for="obArea">Neighbourhood <span class="opt">(optional)</span></label><input id="obArea" placeholder="e.g. Indiranagar" maxlength="60">
-<h3 class="sec">What are you into? <span class="opt">(optional)</span></h3><div class="chips" id="obInterests"></div>
+<label for="obInterestsText">What are you into? <span class="opt">(optional, your own words)</span></label><input id="obInterestsText" maxlength="120" placeholder="e.g. photography, running, languages">
 <label class="checkrow"><input type="checkbox" id="obAge" aria-label="I am 18 or older, and I agree to the Terms and Privacy Policy"><span>I am 18 or older, and I agree to the <a href="#" onclick="openSheet('terms');return false">Terms</a> and <a href="#" onclick="openSheet('privacy');return false">Privacy Policy</a>.</span></label>
 <div class="err" id="obErr" role="alert"></div>
 <div class="actionbar"><div class="btns single"><button class="btn" id="obBtn" onclick="finishOnboard()">Save profile · Free</button></div>
@@ -481,10 +472,8 @@ details p{margin:2px 0 14px;font-size:15.5px;line-height:1.55;color:var(--mut)}
 /* Tribe design build. Flows run in this tab only; nothing is saved
    between visits. See the remembered-for-backend list at the top. */
 var $=function(id){return document.getElementById(id)};
-var CATS=["Coffee","Outdoors","Books","Games","Food","Fitness","Music","Other"];
-var INTERESTS=["Coffee","Books","Trekking","Board games","Photography","Music","Food","Running","Art","Startups"];
-var state={profile:null,meetups:[],messages:{},requests:{},cat:"All",tab:"discover",
- interests:[],editingId:null,chatId:null,detailId:null,onboardMode:"new",discPage:0,chatPage:0,hostPage:0,profPage:0,msgOffset:0,createStep:1,createCat:"Coffee",reqSpots:1};
+var state={profile:null,meetups:[],messages:{},requests:{},tab:"discover",
+ editingId:null,chatId:null,detailId:null,onboardMode:"new",reqSpots:1};
 var nextId=1;
 
 var ICON={
@@ -511,7 +500,7 @@ function fmtWhen(m){
 /* ---------- navigation ---------- */
 function go(id){document.querySelectorAll(".screen").forEach(function(s){
  s.classList.remove("on")});
- var el=$("scr-"+id);if(el)el.classList.add("on");
+ var el=$("scr-"+id);if(el){el.classList.add("on");el.scrollTop=0}
  var ctx={home:"",discover:"Discover",chats:"Chats",thread:"Chats",onboard:"Profile"};
  $("topContext").textContent=id==="page"?
   ({host:"Host",profile:"Profile"}[state.tab]||""):(ctx[id]||"");
@@ -560,33 +549,26 @@ document.addEventListener("keydown",function(e){
   e.preventDefault();first.focus()}});
 
 
-function pagerHTML(page,total,fn,label){
- if(total<=1)return "";
- return '<div class="pager"><button class="btn white sm" '+(page<=0?"disabled":"")+
-  ' onclick="'+fn+'('+(page-1)+')">← Prev</button><span>'+label+" "+(page+1)+" of "+total+
-  '</span><button class="btn white sm" '+(page>=total-1?"disabled":"")+
-  ' onclick="'+fn+'('+(page+1)+')">Next →</button></div>'}
-function setDiscPage(n){state.discPage=n;renderDiscover()}
-function setChatPage(n){state.chatPage=n;renderChats()}
-function setHostPage(n){state.hostPage=n;pageHost()}
-function setProfPage(n){state.profPage=n;pageProfile()}
-function setMsgOffset(n){state.msgOffset=Math.max(0,n);renderMessages()}
 document.addEventListener("click",function(e){
  var sum=e.target.closest?e.target.closest("summary"):null;if(!sum)return;
  var det=sum.parentElement;
  det.parentElement.querySelectorAll("details").forEach(function(d){if(d!==det)d.removeAttribute("open")})});
 
 /* ---------- discover ---------- */
-function setCat(c){state.cat=c;state.discPage=0;renderDiscover()}
-function pickCat(c){state.cat=c;state.discPage=0;showTab("discover")}
-function meetupCard(m,i){
+/* No fixed categories: every meetup carries the host's own free-text
+   "kind of meetup", shown on its card. */
+function kindOf(m){return (m.kind||"").trim()||"Meetup"}
+function isAccepted(m){
+ return !!m.mine||!!(state.requests[m.id]&&state.requests[m.id].accepted)}
+function meetupCard(m){
  var status=m.mine?'<span class="tag dark">You host this</span>':
   state.requests[m.id]?'<span class="tag dark">Request sent</span>':"";
- return '<article class="meet"><div class="meet-body">'+
-  '<div class="meet-top"><span class="wrapflex"><span class="tag free">Free</span>'+
-  '<span class="tag">'+esc(m.category)+'</span>'+status+'</span>'+
+ return '<article class="meet">'+
+  '<div class="meet-head"><span class="kindtag">'+esc(kindOf(m))+'</span>'+
+  '<span class="tag free">Free</span>'+status+
   '<span class="meet-cap">'+m.capacity+' guest spots</span></div>'+
-  '<div class="meet-title">'+esc(m.title)+'</div>'+
+  '<div class="meet-body">'+
+  '<div class="meet-title" style="margin-top:0">'+esc(m.title)+'</div>'+
   '<div class="hostline"><span class="avatar sm" aria-hidden="true">'+initialOf(m.host)+
   '</span><span><b>Hosted by '+esc(m.host)+'</b><br><span>'+
   (m.mine?"You approve everyone who comes.":"Approves everyone before the spot opens.")+
@@ -595,44 +577,23 @@ function meetupCard(m,i){
   '<span>'+ICON.where+esc(m.area)+', Bengaluru</span></div>'+
   (m.desc?'<p class="meet-desc">'+esc(m.desc)+'</p>':"")+
   '<div class="meet-note"><b>Exact spot stays private.</b> '+
-  (m.mine?"Only people you accept see it, with the group chat.":
-   "It opens, with the group chat, after the host accepts you.")+'</div>'+
-  '<div class="actionbar"><div class="btns single"><button class="btn" onclick="openDetail('+m.id+')">'+
+  (m.mine?"Only people you accept see it, with the group chat and the map.":
+   "It opens, with the group chat and the map, after the host accepts you.")+'</div>'+
+  '<div class="meet-actions"><button class="btn sm" onclick="openDetail('+m.id+')">'+
   (m.mine?"See your meetup":state.requests[m.id]?"See your request":"Request to join · Free")+
-  '</button></div></div></div></article>'}
-function catBlocks(){
- return '<div class="catgrid">'+
-  '<button class="pick lead wide'+(state.cat==="Coffee"?" sel":"")+'" onclick="setCat(\'Coffee\')">'+
-  '<span class="pick-arrow" aria-hidden="true">→</span><b>Coffee</b><span class="sub">Cafe tables</span></button>'+
-  '<button class="pick'+(state.cat==="Outdoors"?" sel":"")+'" onclick="setCat(\'Outdoors\')">'+
-  '<span class="pick-arrow" aria-hidden="true">→</span><b>Walks</b><span class="sub">Parks and lakes</span></button>'+
-  '<button class="pick'+(state.cat==="Books"?" sel":"")+'" onclick="setCat(\'Books\')">'+
-  '<span class="pick-arrow" aria-hidden="true">→</span><b>Books</b><span class="sub">One book, one table</span></button>'+
-  '<button class="pick'+(state.cat==="Games"?" sel":"")+'" onclick="setCat(\'Games\')">'+
-  '<span class="pick-arrow" aria-hidden="true">→</span><b>Games</b><span class="sub">Board games</span></button>'+
-  '<button class="pick'+(state.cat==="All"?" sel":"")+'" onclick="setCat(\'All\')">'+
-  '<span class="pick-arrow" aria-hidden="true">→</span><b>Everything</b><span class="sub">All of Bengaluru</span></button>'+
-  '</div>'}
+  '</button>'+
+  (isAccepted(m)?'<button class="btn white sm" onclick="openMap('+m.id+')">Map</button>':"")+
+  '</div></div></article>'}
 function renderDiscover(){
- var list=state.meetups.filter(function(m){
-  return state.cat==="All"||m.category===state.cat});
- if(state.discPage>=list.length)state.discPage=Math.max(0,list.length-1);
  var html="";
  if(state.meetups.length){
-  html+='<div class="filterrow"><label for="catFilter">Category</label>'+
-   '<select id="catFilter" onchange="setCat(this.value)">'+
-   ["All"].concat(CATS).map(function(c){
-    return '<option value="'+c+'"'+(state.cat===c?" selected":"")+'>'+
-     (c==="All"?"Everything":c)+'</option>'}).join("")+'</select>'+
-   '<button class="btn white sm" onclick="openCreate()">Host · Free</button></div>'}
- if(list.length){
-  html+=meetupCard(list[state.discPage],state.discPage)+
-   pagerHTML(state.discPage,list.length,"setDiscPage","Meetup")}
+  html+='<div class="cardstack two">'+state.meetups.map(meetupCard).join("")+'</div>'+
+   '<div class="cta-row"><button class="btn white sm" onclick="openCreate()">Host a meetup · Free</button>'+
+   '<p class="cta-note">Any kind of meetup — you name it.</p></div>'}
  else{
-  html+='<h3 class="sec" style="margin-top:14px">'+(state.cat==="All"?"No meetups yet.":
-     "No "+esc(state.cat.toLowerCase())+" meetups yet.")+'</h3>'+
-   '<p class="lede">Host the first one — pick a cafe, a park, a table in Bengaluru.</p>'+
-   '<h3 class="sec">Browse by interest</h3>'+catBlocks()+
+  html+='<div class="kindcard"><p class="eyebrow">No meetups yet</p>'+
+   '<h2>Host the first one.</h2>'+
+   '<p>Pick a place in Bengaluru and <b>name your own kind of meetup</b> — there is no fixed list to choose from.</p></div>'+
    '<div class="actionbar"><div class="btns single">'+
    '<button class="btn" onclick="openCreate()">Host a meetup · Free</button></div>'+
    note("Takes about a minute. You approve everyone.")+'</div>'}
@@ -641,11 +602,15 @@ function renderDiscover(){
 /* ---------- meetup detail ---------- */
 function openDetail(id){
  var m=findMeetup(id);if(!m)return;state.detailId=id;state.reqSpots=1;
- var requested=!!state.requests[id];
+ var requested=!!state.requests[id],accepted=isAccepted(m);
  var action=m.mine?
-  '<div class="btns single"><button class="btn" onclick="closeOverlays();openChat('+m.id+')">Open group chat</button></div>'+
+  '<div class="btns"><button class="btn" onclick="closeOverlays();openChat('+m.id+')">Open group chat</button>'+
+  '<button class="btn white" onclick="openMap('+m.id+')">See on map</button></div>'+
   '<div class="row" style="margin-top:10px"><button class="btn white sm grow" onclick="closeOverlays();openCreate('+m.id+')">Edit meetup</button>'+
   '<button class="btn white sm grow" onclick="cancelMeetup('+m.id+')">Cancel meetup</button></div>'
+  :accepted?
+  '<div class="btns"><button class="btn" onclick="closeOverlays();openChat('+m.id+')">Open group chat</button>'+
+  '<button class="btn white" onclick="openMap('+m.id+')">See on map</button></div>'
   :requested?
   '<div class="btns single"><button class="btn quiet" onclick="closeOverlays()">Request sent — the host decides</button></div>'+
   '<button class="textlink" onclick="withdrawRequest('+m.id+')">Withdraw my request</button>'
@@ -656,8 +621,9 @@ function openDetail(id){
    '<button class="btn" onclick="requestToJoin('+m.id+')">Request to join · Free</button></div>';
  openSheetHTML(
   '<div class="meet-top" style="margin-top:4px;padding-right:52px"><span class="wrapflex">'+
-  '<span class="tag free">Free</span><span class="tag">'+esc(m.category)+'</span>'+
+  '<span class="kindtag">'+esc(kindOf(m))+'</span><span class="tag free">Free</span>'+
   (m.mine?'<span class="tag dark">You host this</span>':
+   accepted?'<span class="tag dark">You are in</span>':
    requested?'<span class="tag dark">Request sent</span>':"")+'</span>'+
   '<span class="meet-cap">'+m.capacity+' guest spots</span></div>'+
   '<h2 class="title">'+esc(m.title)+'</h2>'+
@@ -669,19 +635,53 @@ function openDetail(id){
   '<div class="factline"><span>'+ICON.when+esc(fmtWhen(m))+'</span>'+
   '<span>'+ICON.where+esc(m.area)+', Bengaluru</span></div>'+
   '<div class="note-panel"><b>The exact spot stays private.</b> '+
-  (m.mine?"You and the people you accept see it, with the group chat.":
-   "It opens, with the group chat, after the host accepts you.")+
-  (m.mine&&m.exact?'<br><b>Your exact spot:</b> '+esc(m.exact):"")+'</div>'+
-  '<div class="actionbar">'+action+(m.mine?"":
-   requested?note("The exact spot and chat open if the host accepts you."):
-   note("The host approves you first — then the exact spot and chat open."))+'</div>')}
+  (accepted?"You are in, so the map below shows this meetup — and only this meetup.":
+   "The exact spot, the group chat and the map open after the host accepts you. The map then shows only this meetup, no other meetups.")+
+  (accepted&&m.exact?'<br><b>Exact spot:</b> '+esc(m.exact):"")+'</div>'+
+  '<div class="actionbar">'+action+(accepted?"":
+   requested?note("The exact spot, chat and map open if the host accepts you."):
+   note("The host approves you first — then the exact spot, chat and map open."))+'</div>')}
+
+/* ---------- map: accepted meetup only ----------
+   After acceptance the map shows that one meetup and no other meetup:
+   a single pin, a single label. Before acceptance there is no map. */
+function openMap(id){
+ var m=findMeetup(id);if(!m)return;
+ if(!isAccepted(m)){toast("The map opens after the host accepts you.");return}
+ openSheetHTML(
+  '<p class="eyebrow">Your accepted meetup</p>'+
+  '<h2 class="title">'+esc(m.title)+'</h2>'+
+  '<p class="lede"><b>Only this meetup is on your map.</b> No other meetups are shown here.</p>'+
+  '<div class="mapwrap" role="img" aria-label="Map showing only '+esc(m.title)+' in '+esc(m.area)+', Bengaluru">'+
+  '<svg viewBox="0 0 640 420" aria-hidden="true">'+
+  '<rect width="640" height="420" fill="#F2F2F0"/>'+
+  '<path d="M0 110 H640 M0 250 H640 M0 355 H640" stroke="#FFFFFF" stroke-width="26"/>'+
+  '<path d="M120 0 V420 M320 0 V420 M500 0 V420" stroke="#FFFFFF" stroke-width="26"/>'+
+  '<path d="M0 180 C180 150 420 215 640 165" stroke="#FFFFFF" stroke-width="18" fill="none"/>'+
+  '<path d="M210 420 C260 300 240 140 300 0" stroke="#FFFFFF" stroke-width="14" fill="none"/>'+
+  '<path d="M0 110 H640 M0 250 H640 M120 0 V420 M320 0 V420 M500 0 V420" stroke="#E3E3E0" stroke-width="2"/>'+
+  '<rect x="352" y="272" width="118" height="62" rx="16" fill="#E3E3E0"/>'+
+  '<rect x="28" y="28" width="62" height="52" rx="14" fill="#E3E3E0"/>'+
+  '<circle cx="320" cy="205" r="46" fill="#17616B" opacity="0.14"/>'+
+  '<path d="M320 262s-34-27-34-55a34 34 0 0 1 68 0c0 28-34 55-34 55Z" fill="#17616B"/>'+
+  '<circle cx="320" cy="207" r="13" fill="#FFFFFF"/>'+
+  '</svg></div>'+
+  '<div class="mapcard"><span class="kindtag">'+esc(kindOf(m))+'</span>'+
+  '<p style="margin-top:10px"><b>'+esc(m.title)+'</b></p>'+
+  '<p>'+esc(fmtWhen(m))+' · '+esc(m.area)+', Bengaluru</p>'+
+  (m.exact?'<p><b>Exact spot:</b> '+esc(m.exact)+'</p>':"")+
+  '<p>Hosted by '+esc(m.host)+' · '+m.capacity+' guest spots · Free</p></div>'+
+  '<div class="actionbar"><div class="btns">'+
+  '<button class="btn" onclick="closeOverlays();openChat('+m.id+')">Open group chat</button>'+
+  '<button class="btn white" onclick="openDetail('+m.id+')">Meetup details</button></div>'+
+  note("Only this accepted meetup appears on the map.")+'</div>')}
 function changeQty(d,cap){
  state.reqSpots=Math.min(cap,Math.max(1,state.reqSpots+d));
  var n=$("qtyNum");if(n)n.textContent=state.reqSpots;
  var small=n&&n.parentElement.querySelector("small");
  if(small)small.textContent=state.reqSpots===1?"spot":"spots"}
 function requestToJoin(id){
- state.requests[id]={spots:state.reqSpots};closeOverlays();renderDiscover();
+ state.requests[id]={spots:state.reqSpots,accepted:false};closeOverlays();renderDiscover();
  toast("Request sent for "+state.reqSpots+(state.reqSpots===1?" spot":" spots")+". The host decides who comes.")}
 function withdrawRequest(id){
  delete state.requests[id];closeOverlays();renderDiscover();
@@ -693,8 +693,8 @@ function cancelMeetup(id){
  if(state.tab==="host")showTab("host");else renderDiscover()}
 
 /* ---------- create / edit ---------- */
-function openCreateIdea(cat,title){
- openCreate();state.createCat=cat;renderCatChips();$("cmTitle").value=title}
+/* One scrollable form: scroll down to fill every detail. The kind of
+   meetup is free text written by the host — no fixed categories. */
 function openCreate(editId){
  state.editingId=editId||null;
  var m=editId?findMeetup(editId):null;
@@ -708,15 +708,15 @@ function openCreate(editId){
   '<button class="back" onclick="showTab(\'host\')">← Back</button>'+
   '<p class="eyebrow">'+(m?"Edit meetup":"Free to host")+'</p>'+
   '<h2 class="title">'+(m?"Edit your meetup":"Host a meetup")+'</h2>'+
-  '<p class="lede">You approve everyone. The exact spot stays private until you accept them.</p>'+
-  '<p class="stepnote" id="cmStepNote"></p>'+
-  '<div class="cstep" data-step="1"><h3 class="formsec">What is it?</h3>'+
+  '<p class="lede">Scroll down and fill in the details. You approve everyone, and the exact spot stays private until you accept them.</p>'+
   '<label for="cmTitle">Meetup title</label>'+
-  '<input id="cmTitle" maxlength="80" placeholder="e.g. Indiranagar Coffee Crawl" value="'+esc(m?m.title:"")+'">'+
+  '<input id="cmTitle" maxlength="80" placeholder="e.g. Sunrise photography in Cubbon Park" value="'+esc(m?m.title:"")+'">'+
+  '<label for="cmKind">Kind of meetup</label>'+
+  '<input id="cmKind" maxlength="40" placeholder="Write your own — e.g. photography, language exchange, founders breakfast" value="'+esc(m?kindOf(m):"")+'">'+
+  '<p class="preset-note">Any kind at all. This is shown on your meetup card.</p>'+
   '<label for="cmDesc">What will you do? <span class="opt">(optional)</span></label>'+
-  '<textarea id="cmDesc" maxlength="600" placeholder="Coffee, introductions, and a slow walk after. Come as you are.">'+esc(m?m.desc:"")+'</textarea>'+
-  '<label id="cmCatLabel">Category</label><div class="chips" id="cmCats" role="group" aria-labelledby="cmCatLabel"></div></div>'+
-  '<div class="cstep" data-step="2"><h3 class="formsec">When and where?</h3>'+
+  '<textarea id="cmDesc" maxlength="600" placeholder="Introductions, the plan, and what to bring. Come as you are.">'+esc(m?m.desc:"")+'</textarea>'+
+  '<h3 class="sec">When and where?</h3>'+
   '<div class="grid2"><div><label for="cmDate">Date</label>'+
   '<input id="cmDate" type="date" aria-label="Date" value="'+esc(m?m.date:"")+'"></div>'+
   '<div><label for="cmArea">Neighbourhood</label>'+
@@ -730,39 +730,18 @@ function openCreate(editId){
   '<div><label for="cmEnd">Ends <span class="opt">(optional)</span></label>'+
   '<input id="cmEnd" type="time" aria-label="End time" value="'+esc(m?m.end:"")+'"></div></div>'+
   '<label for="cmExact">Exact meeting point</label>'+
-  '<input id="cmExact" maxlength="240" placeholder="Cafe name, street, landmark…" value="'+esc(m?m.exact:"")+'">'+
-  '</div>'+
-  '<div class="cstep" data-step="3"><h3 class="formsec">How many people?</h3>'+
+  '<input id="cmExact" maxlength="240" placeholder="Place name, street, landmark…" value="'+esc(m?m.exact:"")+'">'+
+  '<p class="preset-note">Private. Only people you accept see it — on a map that shows only this meetup.</p>'+
+  '<h3 class="sec">How many people?</h3>'+
   '<label id="cmCapLabel">Guest spots</label><div class="chips" id="cmCaps" role="group" aria-labelledby="cmCapLabel"></div>'+
   '<label for="cmCap">Or your own number</label>'+
   '<input id="cmCap" type="number" aria-label="Guest spots" min="1" max="50" step="1" value="'+(m?m.capacity:8)+'" oninput="renderCapChips()">'+
-  '<div class="recap" id="cmRecap"></div></div>'+
   '<div class="err" id="cmErr" role="alert"></div>'+
-  '<div class="formnav"><button class="btn white" id="cmBack" onclick="createBack()">Back</button>'+
-  '<button class="btn" id="cmNext" onclick="createNext()">Next</button></div>'+
+  '<div class="formnav"><button class="btn white" onclick="showTab(\'host\')">Cancel</button>'+
+  '<button class="btn" onclick="publishMeetup()">'+(m?"Save changes":"Publish meetup · Free")+'</button></div>'+
   note("You can edit or cancel anytime.")+'</div>';
- state.createCat=m?m.category:"Coffee";
- go("page");renderCatChips();renderCapChips();showCreateStep(1)}
-function showCreateStep(n){
- state.createStep=n;
- document.querySelectorAll(".cstep").forEach(function(el){
-  el.classList.toggle("on",+el.dataset.step===n)});
- var names=["What is it?","When and where?","How many people?"];
- $("cmStepNote").textContent="Step "+n+" of 3 · "+names[n-1];
- $("cmBack").style.visibility=n===1?"hidden":"visible";
- $("cmNext").textContent=n===3?(state.editingId?"Save changes":"Publish meetup · Free"):"Next";
- if(n===3){
-  var t=$("cmTitle").value.trim()||"Your meetup";
-  $("cmRecap").innerHTML="<b>"+esc(t)+"</b><br>"+esc(state.createCat)+" · Free · "+
-   esc($("cmCap").value)+" guest spots<br>"+esc($("cmDate").value)+" · "+
-   esc($("cmStart").value)+"<br>"+esc($("cmArea").value)+
-   ", Bengaluru · exact spot private until you accept people."}}
-function renderCatChips(){
- $("cmCats").innerHTML=CATS.map(function(c){
-  var sel=state.createCat===c;
-  return '<button type="button" class="chip'+(sel?" sel":"")+'" aria-pressed="'+sel+
-   '" onclick="setCreateCat(\''+c+'\')">'+c+'</button>'}).join("")}
-function setCreateCat(c){state.createCat=c;renderCatChips()}
+ go("page");renderCapChips();
+ var scr=$("scr-page");if(scr)scr.scrollTop=0}
 function renderCapChips(){
  var cur=parseInt($("cmCap").value,10);
  $("cmCaps").innerHTML=[4,6,8,12].map(function(n){
@@ -774,37 +753,23 @@ function setTimePreset(start,end,btn){
  $("cmStart").value=start;$("cmEnd").value=end;
  document.querySelectorAll("#cmTimes .chip").forEach(function(c){c.classList.remove("sel")});
  if(btn)btn.classList.add("sel")}
-function createBack(){if(state.createStep>1)showCreateStep(state.createStep-1)}
-function createNext(){
- $("cmErr").textContent="";
- if(state.createStep===1){
-  if($("cmTitle").value.trim().length<4)
-   return fieldErr("cmTitle","cmErr","Give your meetup a title people understand.");
-  showCreateStep(2);return}
- if(state.createStep===2){
-  if(!$("cmDate").value)return fieldErr("cmDate","cmErr","Pick a date.");
-  if(!$("cmArea").value.trim())return fieldErr("cmArea","cmErr","Add the neighbourhood people will see.");
-  if(!$("cmStart").value)return fieldErr("cmStart","cmErr","Add a start time.");
-  if($("cmEnd").value&&$("cmEnd").value<=$("cmStart").value)
-   return fieldErr("cmEnd","cmErr","The end time must be after the start time.");
-  if(!$("cmExact").value.trim())
-   return fieldErr("cmExact","cmErr","Add the exact meeting point. Only accepted people see it.");
-  showCreateStep(3);return}
- publishMeetup()}
 function fieldErr(id,errId,msg){
- var stepOf={cmTitle:1,cmDesc:1,cmDate:2,cmArea:2,cmStart:2,cmEnd:2,cmExact:2,cmCap:3};
- if(stepOf[id]&&$("cmStepNote"))showCreateStep(stepOf[id]);
- var i=$(id);if(i){i.setAttribute("aria-invalid","true");i.focus({preventScroll:true})}
+ var i=$(id);
+ if(i){i.setAttribute("aria-invalid","true");
+  i.scrollIntoView({block:"center",behavior:"smooth"});
+  i.focus({preventScroll:true})}
  $(errId).textContent=msg}
 function publishMeetup(){
- var title=$("cmTitle").value.trim(),desc=$("cmDesc").value.trim(),
-  cat=state.createCat,date=$("cmDate").value,area=$("cmArea").value.trim(),
+ var title=$("cmTitle").value.trim(),kind=$("cmKind").value.trim(),
+  desc=$("cmDesc").value.trim(),
+  date=$("cmDate").value,area=$("cmArea").value.trim(),
   start=$("cmStart").value,end=$("cmEnd").value,exact=$("cmExact").value.trim(),
   cap=parseInt($("cmCap").value,10);
- ["cmTitle","cmDate","cmArea","cmStart","cmEnd","cmExact","cmCap"].forEach(function(id){
+ ["cmTitle","cmKind","cmDate","cmArea","cmStart","cmEnd","cmExact","cmCap"].forEach(function(id){
   $(id).removeAttribute("aria-invalid")});
  $("cmErr").textContent="";
  if(title.length<4)return fieldErr("cmTitle","cmErr","Give your meetup a title people understand.");
+ if(kind.length<2)return fieldErr("cmKind","cmErr","Write the kind of meetup — any kind at all, in your own words.");
  if(!date)return fieldErr("cmDate","cmErr","Pick a date.");
  if(!area)return fieldErr("cmArea","cmErr","Add the neighbourhood people will see.");
  if(!start)return fieldErr("cmStart","cmErr","Add a start time.");
@@ -813,70 +778,60 @@ function publishMeetup(){
  if(!(cap>=1&&cap<=50))return fieldErr("cmCap","cmErr","Guest spots must be between 1 and 50.");
  if(state.editingId){
   var m=findMeetup(state.editingId);
-  Object.assign(m,{title:title,desc:desc,category:cat,date:date,area:area,
+  Object.assign(m,{title:title,kind:kind,desc:desc,date:date,area:area,
    start:start,end:end,exact:exact,capacity:cap});
   toast("Your meetup is updated.");showTab("host");return}
- state.meetups.unshift({id:nextId++,title:title,desc:desc,category:cat,date:date,
+ state.meetups.unshift({id:nextId++,title:title,kind:kind,desc:desc,date:date,
   area:area,start:start,end:end,exact:exact,capacity:cap,mine:true,host:myName()});
- state.cat="All";toast("Your meetup is on Discover.");showTab("discover")}
+ toast("Your meetup is on Discover.");showTab("discover")}
 
 /* ---------- host ---------- */
 function pageHost(){
  var mine=state.meetups.filter(function(m){return m.mine});
- if(state.hostPage>=mine.length)state.hostPage=Math.max(0,mine.length-1);
  $("pageBody").innerHTML=
   '<p class="eyebrow">Free to host</p>'+
   '<h2 class="title">Host a meetup</h2>'+
   '<p class="lede">You pick the place and <b>approve everyone</b> who comes.</p>'+
   (mine.length?'<h3 class="sec">Your meetups</h3>'+
-    meetupCard(mine[state.hostPage],state.hostPage)+
-    pagerHTML(state.hostPage,mine.length,"setHostPage","Meetup")+
-    '<div class="cta-row"><button class="btn white" onclick="openCreate()">Host another · Free</button></div>'
-   :'<div class="textband"><p class="textband-title">Coffee for six is enough.</p>'+
-    '<p class="lede" style="margin-top:8px">Tap an idea to start — you approve everyone who comes.</p>'+
-    '<div class="ideabuttons">'+
-    '<button onclick="openCreateIdea(\'Coffee\',\'Coffee for six\')">Coffee for six<span aria-hidden="true">→</span></button>'+
-    '<button onclick="openCreateIdea(\'Outdoors\',\'Morning walk together\')">Morning walk<span aria-hidden="true">→</span></button>'+
-    '<button onclick="openCreateIdea(\'Books\',\'One book, one table\')">One book, one table<span aria-hidden="true">→</span></button>'+
-    '<button onclick="openCreateIdea(\'Games\',\'Board games night\')">Board games night<span aria-hidden="true">→</span></button>'+
-    '</div></div>'+
+    '<div class="cardstack">'+mine.map(meetupCard).join("")+'</div>'+
+    '<div class="cta-row"><button class="btn white sm" onclick="openCreate()">Host another · Free</button></div>'
+   :'<div class="kindcard"><p class="eyebrow">Any kind of meetup</p>'+
+    '<h2>Start with your own idea.</h2>'+
+    '<p>There is no fixed list to pick from. <b>Name the kind of meetup yourself</b> — sunrise photography, a language exchange, a founders breakfast, anything small and in person.</p></div>'+
     '<div class="panel"><h3>Start small.</h3>'+
-    '<p>A morning walk. One book, one table. That is a Tribe meetup.</p></div>'+
+    '<p>A few people, one place, one plan. That is a Tribe meetup.</p></div>'+
     '<div class="actionbar"><div class="btns single">'+
     '<button class="btn" onclick="openCreate()">Create a meetup · Free</button></div>'+
-    note("Takes about a minute. You approve everyone.")+'</div>')}
+    note("Scroll through one short form. You approve everyone.")+'</div>')}
 
 /* ---------- chats ---------- */
 function renderChats(){
- var mine=state.meetups.filter(function(m){return m.mine});
- if(!mine.length){
+ var accepted=state.meetups.filter(isAccepted);
+ if(!accepted.length){
   $("chatsBody").innerHTML=
    '<h3 class="sec" style="margin-top:8px">No chats yet.</h3>'+
-   '<p class="lede">A group chat opens after a host accepts you — never before.</p>'+
+   '<p class="lede">A group chat opens after a host accepts you — never before. The map then shows only that accepted meetup.</p>'+
    '<div class="textband"><p class="textband-title">One chat per meetup.</p>'+
    '<div class="steps">'+
    '<div class="step"><span class="num">1</span><div><h3>Request to join</h3><p>Pick a meetup near you.</p></div></div>'+
-   '<div class="step"><span class="num">2</span><div><h3>Host accepts you</h3><p>Only then does the chat open.</p></div></div>'+
+   '<div class="step"><span class="num">2</span><div><h3>Host accepts you</h3><p>Only then do the chat and map open.</p></div></div>'+
    '<div class="step"><span class="num">3</span><div><h3>Plan together</h3><p>Exact spot and details, in one place.</p></div></div>'+
    '</div></div>'+
    '<div class="actionbar"><div class="btns single">'+
    '<button class="btn" onclick="showTab(\'discover\')">See meetups · Free</button></div>'+
    note("The host approves you first.")+'</div>';
   return}
- var per=5,pages=Math.ceil(mine.length/per);
- if(state.chatPage>=pages)state.chatPage=pages-1;
  $("chatsBody").innerHTML='<p class="lede">Say hello and plan the details.</p>'+
-  '<div style="margin-top:8px">'+
-  mine.slice(state.chatPage*per,state.chatPage*per+per).map(function(m){
+  '<div class="cardstack">'+accepted.map(function(m){
    var msgs=state.messages[m.id]||[];
    var last=msgs.length?msgs[msgs.length-1].body:fmtWhen(m)+" · "+m.area;
-   return '<button class="listrow" onclick="openChat('+m.id+')">'+
+   return '<button class="cardrow" onclick="openChat('+m.id+')">'+
     '<span class="avatar sm" aria-hidden="true">'+initialOf(m.title)+'</span>'+
-    '<span class="grow"><b>'+esc(m.title)+'</b><br><span class="mut">'+esc(last)+
-    '</span></span><span aria-hidden="true">›</span></button>'}).join("")+'</div>'+
-  pagerHTML(state.chatPage,pages,"setChatPage","Page")}
+    '<span class="grow"><span class="kindtag" style="font-size:11.5px;padding:3px 10px">'+esc(kindOf(m))+'</span><br>'+
+    '<b>'+esc(m.title)+'</b><br><span class="mut">'+esc(last)+
+    '</span></span><span aria-hidden="true">›</span></button>'}).join("")+'</div>'}
 function openChat(id){
- var m=findMeetup(id);if(!m)return;state.chatId=id;state.msgOffset=0;state.tab="chats";
+ var m=findMeetup(id);if(!m)return;state.chatId=id;state.tab="chats";
  document.querySelectorAll("#tabs button").forEach(function(b){
   var on=b.dataset.tab==="chats";b.classList.toggle("sel",on);
   b.setAttribute("aria-selected",on?"true":"false")});
@@ -885,25 +840,15 @@ function openChat(id){
  renderMessages();go("thread")}
 function renderMessages(){
  var msgs=state.messages[state.chatId]||[];
- var per=6,end=msgs.length-state.msgOffset;
- if(end<0){state.msgOffset=0;end=msgs.length}
- var start=Math.max(0,end-per);
- var nav="";
- if(msgs.length>per){
-  nav='<div class="pager" style="margin:0 0 6px">'+
-   '<button class="btn white sm" '+(start<=0?"disabled":"")+
-   ' onclick="setMsgOffset('+(state.msgOffset+per)+')">← Earlier</button>'+
-   '<span>'+(start+1)+"–"+end+" of "+msgs.length+'</span>'+
-   '<button class="btn white sm" '+(state.msgOffset<=0?"disabled":"")+
-   ' onclick="setMsgOffset('+(state.msgOffset-per)+')">Later →</button></div>'}
- $("thMsgs").innerHTML=nav+(msgs.length?msgs.slice(start,end).map(function(msg){
+ $("thMsgs").innerHTML=msgs.length?msgs.map(function(msg){
   return '<div class="bubble me"><span class="who">You</span>'+esc(msg.body)+'</div>'}).join("")
-  :'<p class="lede">No messages yet. Say hello and plan the details.</p>')}
+  :'<p class="lede">No messages yet. Say hello and plan the details.</p>';
+ var box=$("thMsgs");box.scrollTop=box.scrollHeight}
 function sendMsg(){
  var input=$("thInput"),body=input.value.trim();
  if(!body||!state.chatId)return;
  (state.messages[state.chatId]=state.messages[state.chatId]||[]).push({body:body});
- input.value="";state.msgOffset=0;renderMessages()}
+ input.value="";renderMessages()}
 
 /* ---------- profile ---------- */
 function pageProfile(){
@@ -916,7 +861,7 @@ function pageProfile(){
    '<div class="steps">'+
    '<div class="step"><span class="num">1</span><div><h3>Your name</h3><p>Hosts see it when you request to join.</p></div></div>'+
    '<div class="step"><span class="num">2</span><div><h3>Bio &amp; neighbourhood</h3><p>Optional — add them anytime.</p></div></div>'+
-   '<div class="step"><span class="num">3</span><div><h3>Interests</h3><p>Coffee, books, walks — your picks.</p></div></div>'+
+   '<div class="step"><span class="num">3</span><div><h3>What you are into</h3><p>Your own words — anything at all.</p></div></div>'+
    '</div></div>'+
    '<div class="actionbar"><div class="btns single">'+
    '<button class="btn" onclick="startProfile()">Create profile · Free</button></div>'+
@@ -924,8 +869,6 @@ function pageProfile(){
   return}
  var p=state.profile;
  var mine=state.meetups.filter(function(m){return m.mine});
- var per=3,pages=Math.max(1,Math.ceil(mine.length/per));
- if(state.profPage>=pages)state.profPage=pages-1;
  $("pageBody").innerHTML='<div class="wrap-narrow">'+
   '<div class="row"><span class="avatar lg" aria-hidden="true">'+
   initialOf(p.name)+'</span><div class="grow"><h2 class="title" style="margin:0">'+esc(p.name)+'</h2>'+
@@ -933,18 +876,13 @@ function pageProfile(){
   (p.bio?'<p class="bio">'+esc(p.bio)+'</p>':"")+
   (p.interests.length?'<div class="chips">'+p.interests.map(function(i){
    return '<span class="tag">'+esc(i)+'</span>'}).join("")+'</div>':"")+
-  '<div class="cta-row"><button class="btn white" onclick="editProfile()">Edit profile</button></div>'+
+  '<div class="cta-row"><button class="btn white sm" onclick="editProfile()">Edit profile</button></div>'+
   '<h3 class="sec">Your meetups</h3>'+
-  (mine.length?mine.slice(state.profPage*per,state.profPage*per+per).map(function(m){
-    return '<button class="listrow" onclick="openDetail('+m.id+')">'+
-     '<span class="avatar sm" aria-hidden="true">'+initialOf(m.title)+'</span>'+
-     '<span class="grow"><b>'+esc(m.title)+'</b><br><span class="mut">'+
-     esc(fmtWhen(m))+' · '+esc(m.area)+'</span></span><span aria-hidden="true">›</span></button>'}).join("")+
-   pagerHTML(state.profPage,pages,"setProfPage","Page")
+  (mine.length?'<div class="cardstack" style="margin-top:8px">'+mine.map(meetupCard).join("")+'</div>'
    :'<p class="lede">Nothing hosted yet.</p>'+
-    '<div class="cta-row"><button class="btn" onclick="openCreate()">Host a meetup · Free</button>'+
+    '<div class="cta-row"><button class="btn sm" onclick="openCreate()">Host a meetup · Free</button>'+
     '<p class="cta-note">You approve everyone.</p></div>')+
-  '<div style="margin-top:auto;border-top:1px solid var(--line)">'+
+  '<div style="margin-top:auto;padding-top:22px;border-top:1px solid var(--line)">'+
   '<button class="listrow" onclick="openSheet(\'legal\')"><span class="grow"><b>Legal &amp; help</b></span><span aria-hidden="true">›</span></button>'+
   '</div></div>'}
 function editProfile(){
@@ -953,9 +891,10 @@ function editProfile(){
  $("obBtn").textContent="Save profile";
  $("obNick").value=state.profile.name;$("obBio").value=state.profile.bio||"";
  $("obArea").value=state.profile.area||"";
- state.interests=state.profile.interests.slice();$("obAge").checked=true;renderInterests();go("onboard")}
+ $("obInterestsText").value=state.profile.interests.join(", ");
+ $("obAge").checked=true;go("onboard")}
 function logout(){
- state.profile=null;state.interests=[];
+ state.profile=null;
  toast("Logged out. See you soon.");goHome()}
 
 /* ---------- profile setup ---------- */
@@ -964,25 +903,16 @@ function startProfile(){
  $("obTitle").textContent="What should people call you?";
  $("obBtn").textContent="Save profile · Free";
  $("obNick").value="";$("obBio").value="";$("obArea").value="";
- $("obAge").checked=false;
- state.interests=[];renderInterests();go("onboard")}
-function renderInterests(){
- $("obInterests").innerHTML=INTERESTS.map(function(i){
-  var sel=state.interests.indexOf(i)>-1;
-  return '<button class="chip'+(sel?" sel":"")+'" aria-pressed="'+sel+
-   '" onclick="toggleInterest(\''+i+'\')">'+i+'</button>'}).join("")}
-function toggleInterest(i){
- var k=state.interests.indexOf(i);
- if(k>-1)state.interests.splice(k,1);else state.interests.push(i);
- renderInterests()}
+ $("obInterestsText").value="";$("obAge").checked=false;go("onboard")}
 function finishOnboard(){
  var name=$("obNick").value.trim();
  $("obErr").textContent="";
  if(name.length<2)return fieldErr("obNick","obErr","Tell people what to call you.");
  if(!$("obAge").checked){$("obErr").textContent="Tribe is for adults. Confirm you are 18 or older.";return}
-
+ var interests=$("obInterestsText").value.split(",").map(function(x){
+  return x.trim()}).filter(Boolean).slice(0,8);
  state.profile={name:name,bio:$("obBio").value.trim(),area:$("obArea").value.trim(),
-  interests:state.interests.slice()};
+  interests:interests};
  state.meetups.forEach(function(m){if(m.mine)m.host=name});
  toast(state.onboardMode==="edit"?"Profile saved.":"Welcome to Tribe, "+name+".");
  if(state.onboardMode==="edit")showTab("profile");else showTab("discover")}
@@ -1008,8 +938,8 @@ function openSheet(kind){
    '<p class="mut">Draft terms — final legal text is confirmed before public launch.</p></div>');return}
  if(kind==="privacy"){
   openSheetHTML('<p class="eyebrow">Legal &amp; help</p><h2 class="title">Privacy Policy</h2><div class="policy">'+
-   '<p><b>Public:</b> your name, bio, neighbourhood, interests, and each meetup title, time, area and description.</p>'+
-   '<p><b>Private:</b> the exact meeting point and group chat — host and accepted people only.</p>'+
+   '<p><b>Public:</b> your name, bio, neighbourhood, what you are into, and each meetup title, kind of meetup, time, area and description.</p>'+
+   '<p><b>Private:</b> the exact meeting point, group chat and map — host and accepted people only. The map shows only that accepted meetup, no other meetups.</p>'+
    '<p><b>Age:</b> self-declared 18+. Tribe does not collect ID or date of birth.</p>'+
    '<p><b>Fonts:</b> this page loads its typefaces from Google Fonts, so your browser contacts Google servers when it opens.</p>'+
    '<p class="mut">Draft policy — final legal text is confirmed before public launch.</p></div>');return}
@@ -1021,8 +951,8 @@ function openSheet(kind){
    note("Free, anywhere in India, day or night.")+'</div>');return}
  if(kind==="help"){
   openSheetHTML('<p class="eyebrow">Legal &amp; help</p><h2 class="title">Help</h2>'+
-   '<details><summary>Is Tribe really free?</summary><p>Yes. Join free, host free. You pay only for your own coffee, food or travel.</p></details>'+
-   '<details><summary>Why can I not see the exact location?</summary><p>Only the neighbourhood is public. The exact spot and chat open after the host accepts you.</p></details>'+
-   '<details><summary>How do I host?</summary><p>Tap Host, add the details and exact spot, publish free, then approve requests.</p></details>'+
+   '<details><summary>Is Tribe really free?</summary><p>Yes. Join free, host free. You pay only for your own food or travel.</p></details>'+
+   '<details><summary>Why can I not see the exact location?</summary><p>Only the neighbourhood is public. The exact spot, chat and map open after the host accepts you — and the map then shows only that meetup, no other meetups.</p></details>'+
+   '<details><summary>How do I host?</summary><p>Tap Host, scroll through the form, write your own kind of meetup, add the details and exact spot, publish free, then approve requests.</p></details>'+
    '<details><summary>Is there a waitlist?</summary><p>No. Full means requests close. If a spot frees up, requests reopen.</p></details>');return}}
 </script></body></html>

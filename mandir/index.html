@@ -213,6 +213,28 @@ address{font-style:normal;font-size:1.15rem;line-height:1.7}
 .dh-head{padding:72px 0 10px;text-align:center}
 .dh-head h2{font-size:clamp(2.1rem,7vw,5rem);text-transform:uppercase}
 .dh-back{text-align:center;padding:44px 0 84px}
+/* dharamshala videos: same plain direct-src muted loop playsinline
+   autoplay, no controls, no JavaScript touches them — as Version 31 */
+.dh-section{padding:56px 0 8px}
+.dh-section .kicker{margin-bottom:10px}
+.dh-section h3{font-size:clamp(2rem,4.6vw,3.2rem)}
+.dh-location-details{font-size:1.16rem;margin:14px 0 28px;max-width:62ch}
+.dh-video-frame{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#191007}
+.dh-video-frame video{width:100%;aspect-ratio:16/9;max-height:min(74vh,660px);
+  object-fit:cover;display:block;background:#191007}
+.dh-glance{margin:64px 0 8px;background:var(--ink);color:var(--paper);
+  border:2px solid var(--ink);border-radius:24px;padding:56px 48px 48px;text-align:center}
+.dh-glance .kicker{color:var(--orange-soft)}
+.dh-glance .kicker::before{background:var(--orange-soft)}
+.dh-glance h3{font-size:clamp(2.4rem,5.6vw,4rem);color:var(--paper)}
+.dh-glance .dh-glance-lead{max-width:56ch;margin:16px auto 32px;color:#f3e3cb;font-size:1.12rem}
+.dh-glance .dh-video-frame{border-color:var(--orange-soft);border-radius:18px;text-align:left}
+.dh-glance .dh-glance-caption{margin:18px 0 0;color:#f3e3cb;font-size:.98rem}
+@media(max-width:760px){
+  .dh-section{padding:40px 0 4px}
+  .dh-glance{margin-top:44px;padding:40px 18px 32px;border-radius:20px}
+  .dh-video-frame{border-radius:16px}
+}
 
 footer{background:var(--ink);color:#f3e3cb;padding:64px 0 44px}
 footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:44px}
@@ -948,6 +970,33 @@ section.seva{padding:56px 0}
       <p style="max-width:56ch;margin:18px auto 0">For devotees travelling from afar, the temple's
         Dharamshala offers a place to stay close to darshan.</p>
     </div>
+
+    <section class="dh-section" aria-labelledby="dh-location-heading">
+      <p class="kicker">Dharamshala</p>
+      <h3 id="dh-location-heading">Location</h3>
+      <p class="dh-location-details">Shri Ram Mandir, New Town, Kolkata, near Eco Park Gate 4.</p>
+      <div class="dh-video-frame">
+        <video src="https://bharat200880.github.io/tribe-preview/mandir-videos/dharamshala-location.mp4"
+               width="1280" height="720"
+               controls loop playsinline preload="auto"
+               aria-label="Location video for the Dharamshala at Shri Ram Mandir, New Town, Kolkata, near Eco Park Gate 4"></video>
+      </div>
+    </section>
+
+    <section class="dh-glance" aria-labelledby="dh-glance-heading">
+      <p class="kicker">Dharamshala</p>
+      <h3 id="dh-glance-heading">A Glance at Dharamshala</h3>
+      <p class="dh-glance-lead">A glimpse of the Dharamshala, close to darshan — watch and see
+        the place that awaits devotees travelling from afar.</p>
+      <div class="dh-video-frame">
+        <video src="https://bharat200880.github.io/tribe-preview/mandir-videos/dharamshala-glance.mp4"
+               width="1280" height="720"
+               controls loop playsinline preload="metadata"
+               aria-label="Video giving a glance at the Dharamshala at Shri Ram Mandir, New Town, Kolkata"></video>
+      </div>
+      <p class="dh-glance-caption">जय श्री राम · Jai Shri Ram</p>
+    </section>
+
     <div class="dh-back">
       <a class="btn solid" href="#home" data-nav="home">← Back to Shri Ram Mandir</a>
     </div>
@@ -988,7 +1037,7 @@ section.seva{padding:56px 0}
     <p class="fine">Shri Ram Mandir, New Town, Kolkata — temple near Eco Park, with Shri Shyam Mandir, Shree Jeen Mata
       Mandir, Shri Babosa Mandir and Hanuman Mandir. Darshan hours and ratings are as listed by their sources when
       checked in December 2026 and may change.<br>
-      <span class="site-version">Version 31 · 30 December 2026</span></p>
+      <span class="site-version">Version 33 · 31 December 2026</span></p>
   </div>
 </footer>
 
